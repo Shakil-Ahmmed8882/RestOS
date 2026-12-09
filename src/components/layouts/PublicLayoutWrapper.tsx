@@ -83,7 +83,7 @@ function AuthModalPortal() {
                   animate="center"
                   exit="exit"
                   tabIndex={-1}
-                  className={`relative w-full rounded-2xl p-7 bg-background pointer-events-auto my-auto outline-none ${activePage.props.maxWidth ?? "max-w-[750px]"}`}
+                  className={`relative w-full rounded-3xl bg-background p-5 shadow-2xl ring-1 ring-zinc-200/60 pointer-events-auto my-auto outline-none dark:ring-white/[0.05] sm:p-7 ${activePage.props.maxWidth ?? "max-w-[750px]"}`}
                   onClick={(e: React.MouseEvent) => e.stopPropagation()}
                 >
                   {canGoBack && activePage.props.backTitle && (

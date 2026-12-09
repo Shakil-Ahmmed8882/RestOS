@@ -28,7 +28,9 @@ export function DashboardSidebar({
 }) {
   const pathname = usePathname();
   return (
-    <aside className="hidden h-screen sticky top-0 w-64 shrink-0 flex-col border-r border-gray-200 dark:border-gray-800 bg-card md:flex">
+    <aside
+      className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col rounded-r-2xl bg-card shadow-sm ring-1 ring-zinc-200/60 md:flex dark:ring-white/[0.04]"
+    >
       <Logo/>
 
       <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
@@ -42,8 +44,11 @@ export function DashboardSidebar({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition",
-                    active ? "bg-primary text-white" : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                    "flex items-center gap-3 px-3 py-2 text-sm font-medium transition",
+                    "rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+                    active
+                      ? "bg-primary/10 text-primary"
+                      : "text-muted-foreground hover:bg-primary/5 hover:text-primary",
                   )}
                 >
                   <Icon icon={item.icon} className="h-4 w-4" />
@@ -55,8 +60,19 @@ export function DashboardSidebar({
         ))}
       </nav>
 
-      <div className="border-t border-gray-200 dark:border-gray-800 px-4 py-4">
-        <Link href="/" className="flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground">
+      <div
+        className={cn(
+          "px-4 py-4",
+          "shadow-[0_-1px_0_0_rgba(24,24,27,0.06)] dark:shadow-[0_-1px_0_0_rgba(255,255,255,0.04)]",
+        )}
+      >
+        <Link
+          href="/"
+          className={cn(
+            "flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground",
+            "rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+          )}
+        >
           <Icon icon="solar:home-2-linear" className="h-4 w-4" />
           Back to website
         </Link>

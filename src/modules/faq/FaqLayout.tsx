@@ -3,7 +3,7 @@ import { FaqAccordion } from "@/modules/faq/sections/FaqAccordion";
 
 export function FaqLayout() {
   return (
-    <Container className="py-14">
+    <Container className="py-12 sm:py-16">
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <p className="text-sm font-medium text-primary">Help center</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">Frequently asked questions</h1>

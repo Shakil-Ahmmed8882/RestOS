@@ -38,12 +38,12 @@ export function BlogListCard(props: Props) {
   };
 
   return (
-    <article className="group relative rounded-2xl overflow-hidden bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] shadow-[0_1px_3px_rgba(0,0,0,0.05)] transition-all hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]">
+    <article className="group relative overflow-hidden rounded-2xl bg-card ring-1 ring-zinc-200/60 shadow-sm shadow-zinc-900/5 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md hover:shadow-zinc-900/10 dark:ring-white/[0.04] dark:shadow-black/20 dark:hover:shadow-black/30">
       <div className="relative">
         <button
           type="button"
           onClick={handleCardClick}
-          className="relative block w-full h-52 sm:h-56 overflow-hidden text-left"
+          className="relative block h-48 w-full overflow-hidden text-left ring-1 ring-inset ring-zinc-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60 dark:ring-white/10 sm:h-52"
         >
           <BaseImage
             src={image}
@@ -60,7 +60,7 @@ export function BlogListCard(props: Props) {
         ) : null}
       </div>
 
-      <div className="p-5 sm:p-6 space-y-3">
+      <div className="space-y-3 p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             {category && (
@@ -79,7 +79,7 @@ export function BlogListCard(props: Props) {
               onOpenComments(blog);
             }}
             aria-label="Open comments"
-            className="group/comments inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-semibold text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+            className="group/comments inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <span className="relative inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover/comments:bg-primary group-hover/comments:text-white">
               <Icon
@@ -94,7 +94,7 @@ export function BlogListCard(props: Props) {
         <button
           type="button"
           onClick={handleCardClick}
-          className="block text-left w-full"
+          className="block w-full rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <h3 className="text-base sm:text-lg font-bold leading-snug text-foreground line-clamp-2 group-hover:text-primary transition-colors">
             {title}
@@ -109,7 +109,7 @@ export function BlogListCard(props: Props) {
         <button
           type="button"
           onClick={handleCardClick}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           Learn More
           <Icon icon="solar:arrow-right-linear" className="h-4 w-4" />

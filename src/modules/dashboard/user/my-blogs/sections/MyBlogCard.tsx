@@ -19,7 +19,7 @@ const STATUS_STYLES: Record<
 > = {
   approved: {
     label: "Approved",
-    className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    className: "bg-emerald-500/10 text-emerald-700/80 dark:text-emerald-300/80",
     icon: "solar:check-circle-bold",
   },
   pending: {
@@ -60,9 +60,9 @@ export function MyBlogCard({ blog }: Props) {
 
   return (
     <>
-      <article className="group overflow-hidden rounded-2xl bg-white ring-1 ring-zinc-200/60 transition-shadow hover:ring-primary/30 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
-        <Link href={`/blogs/${blog._id}`} className="block">
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800/40">
+      <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.03] ring-1 ring-zinc-200/60 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md hover:shadow-zinc-900/10 dark:ring-white/[0.04] dark:shadow-black/20">
+        <Link href={`/blogs/${blog._id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60">
+          <div className="relative h-36 w-full overflow-hidden bg-muted ring-1 ring-inset ring-zinc-950/10 dark:ring-white/10">
             <BaseImage
               src={blog?.image ?? ""}
               alt={blog?.title ?? "My blog"}
@@ -87,7 +87,7 @@ export function MyBlogCard({ blog }: Props) {
         <div className="space-y-3 p-4">
           <Link
             href={`/blogs/${blog._id}`}
-            className="line-clamp-2 block text-sm font-semibold text-foreground transition-colors hover:text-primary"
+            className="line-clamp-2 block rounded-sm text-sm font-semibold text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {blog?.title ?? "Untitled"}
           </Link>
@@ -95,7 +95,7 @@ export function MyBlogCard({ blog }: Props) {
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1">
-                <Icon icon="solar:arrow-up-bold" className="h-3.5 w-3.5 text-emerald-500" />
+                <Icon icon="solar:arrow-up-bold" className="h-3.5 w-3.5 text-emerald-600/80 dark:text-emerald-400/80" />
                 <span className="tabular-nums">{blog?.upvotes ?? 0}</span>
               </span>
               <span className="inline-flex items-center gap-1">
@@ -107,7 +107,7 @@ export function MyBlogCard({ blog }: Props) {
             <div className="flex items-center gap-1.5">
               <Link
                 href={`/blogs/${blog._id}/edit`}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-zinc-100 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary dark:bg-white/[0.06]"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                 aria-label="Edit blog"
                 title="Edit"
               >
@@ -117,7 +117,7 @@ export function MyBlogCard({ blog }: Props) {
                 type="button"
                 onClick={() => setConfirmOpen(true)}
                 disabled={deleting}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/15 disabled:opacity-60"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60"
                 aria-label="Delete blog"
                 title="Delete"
               >

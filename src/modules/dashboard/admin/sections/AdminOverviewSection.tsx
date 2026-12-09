@@ -28,17 +28,17 @@ import { cn } from "@/lib/utils";
 
 // ─── design tokens ─────────────────────────────────────────────────────────────
 // Primary ≈ hsl(336 100% 63%) — rose/pink. All accents branch from this.
-const PRIMARY = "hsl(336 100% 63%)";
-const PRIMARY_80 = "hsl(336 100% 71%)";
-const PRIMARY_50 = "hsl(336 100% 80%)";
+const PRIMARY = "hsl(var(--primary))";
+const PRIMARY_80 = "hsl(var(--primary) / 0.8)";
+const PRIMARY_50 = "hsl(var(--primary) / 0.6)";
 
 // Semantic colours kept minimal — only for status badges where meaning matters
 const STATUS_HEX: Record<string, string> = {
-  pending: "#f59e0b",
-  confirmed: "#10b981",
-  preparing: "#3b82f6",
-  delivered: "#8b5cf6",
-  cancelled: "#ef4444",
+  pending: PRIMARY_80,
+  confirmed: "rgba(16, 185, 129, 0.65)",
+  preparing: PRIMARY_50,
+  delivered: PRIMARY,
+  cancelled: "hsl(var(--muted-foreground))",
 };
 const STATUS_ICON: Record<string, string> = {
   pending: "solar:clock-circle-bold-duotone",
@@ -52,10 +52,10 @@ const ROLE_HEX: Record<string, string> = { USER: PRIMARY, ADMIN: PRIMARY_80 };
 // Engagement uses a primary-adjacent palette
 const ENG_HEX: Record<string, string> = {
   upvote: PRIMARY,
-  downvote: "#ef4444",
+  downvote: "hsl(var(--muted-foreground))",
   comment: PRIMARY_80,
   blog: PRIMARY_50,
-  "unsave-blog": "#8b5cf6",
+  "unsave-blog": PRIMARY_80,
 };
 
 // ─── helpers ───────────────────────────────────────────────────────────────────
@@ -82,7 +82,7 @@ function fmtDate(s?: string) {
   });
 }
 function fallback(map: Record<string, string>, k: string, i: number) {
-  const d = [PRIMARY, PRIMARY_80, PRIMARY_50, "#8b5cf6", "#ef4444", "#10b981"];
+  const d = [PRIMARY, PRIMARY_80, PRIMARY_50, PRIMARY, "hsl(var(--muted-foreground))", "rgba(16, 185, 129, 0.65)"];
   return map[k] ?? d[i % d.length];
 }
 
@@ -95,7 +95,7 @@ function DCard({
   className?: string;
 }) {
   return (
-    <div className={cn("dash-card overflow-hidden dark:bg-zinc-900/50", className)}>{children}</div>
+    <div className={cn("overflow-hidden rounded-2xl bg-card ring-1 ring-zinc-200/60 dark:ring-white/[0.04]", className)}>{children}</div>
   );
 }
 
@@ -115,7 +115,7 @@ function DHead({
         <p className="text-[18px] font-bold text-foreground leading-tight">
           {title}
         </p>
-        {sub && <p className="mt-1 text-sm text-gray-500 dark:text-gray-300">{sub}</p>}
+        {sub && <p className="mt-1 text-sm text-muted-foreground">{sub}</p>}
       </div>
       {action}
     </div>
@@ -406,8 +406,8 @@ function RecentOrders({
                 variant="secondary"
                 className="h-4 px-1.5 text-[9px] capitalize font-semibold leading-none"
                 style={{
-                  backgroundColor: `${STATUS_HEX[o.status] ?? "#6b7280"}18`,
-                  color: STATUS_HEX[o.status] ?? "#6b7280",
+                  backgroundColor: `color-mix(in srgb, ${STATUS_HEX[o.status] ?? "hsl(var(--muted-foreground))"} 12%, transparent)`,
+                  color: STATUS_HEX[o.status] ?? "hsl(var(--muted-foreground))",
                 }}
               >
                 {o.status}
@@ -570,12 +570,12 @@ export function AdminOverviewSection() {
 
 function OverviewErrorFallback({ onRetry }: { onRetry: () => void }) {
   return (
-    <div className="flex min-h-[180px] flex-col items-center justify-center gap-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 px-6 py-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
-      <div className="grid h-11 w-11 place-items-center rounded-full bg-zinc-100 dark:bg-zinc-800">
+    <div className="flex min-h-[180px] flex-col items-center justify-center gap-3 rounded-2xl bg-card px-6 py-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+      <div className="grid h-11 w-11 place-items-center rounded-full bg-muted">
         <Icon icon="solar:shield-warning-bold-duotone" className="h-6 w-6 text-muted-foreground" />
       </div>
       <div className="space-y-1">
-        <p className="text-sm font-semibold text-foreground">Couldn't load dashboard</p>
+        <p className="text-sm font-semibold text-foreground">Couldn&apos;t load dashboard</p>
         <p className="text-xs text-muted-foreground">Check your connection and try again.</p>
       </div>
       <button
@@ -624,14 +624,14 @@ function AdminOverviewContent({
           value={confirmedCnt}
           icon="solar:check-circle-bold-duotone"
           loading={loading}
-          accent="#10b981"
+          accent="rgba(16, 185, 129, 0.65)"
         />
         <StatCard
           label="Pending"
           value={pendingCnt}
           icon="solar:clock-circle-bold-duotone"
           loading={loading}
-          accent="#f59e0b"
+          accent={PRIMARY_80}
         />
         <StatCard
           label="Total Users"
@@ -654,14 +654,14 @@ function AdminOverviewContent({
           value={`${m?.avgRating ?? 0}/5`}
           icon="solar:star-bold-duotone"
           loading={loading}
-          accent="#f59e0b"
+          accent={PRIMARY}
         />
         <StatCard
           label="Total Revenue"
           value={fmt$(m?.totalRevenue ?? 0)}
           icon="solar:wallet-money-bold-duotone"
           loading={loading}
-          accent="#10b981"
+          accent="rgba(16, 185, 129, 0.65)"
         />
         <StatCard
           label="Engagement"

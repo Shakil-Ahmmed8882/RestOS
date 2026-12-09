@@ -12,6 +12,7 @@ import { RelatedFoodsGrid } from "./sections/RelatedFoodsGrid";
 import { toast } from "sonner";
 import { DataBoundary } from "@/components/rest-os-ui/layouts/wrapper/DataBoundary";
 import { BaseSkeleton } from "@/components/rest-os-ui/placeholder/skeletons/BaseSkeleton";
+import { BaseImage } from "@/components/rest-os-ui/images/BaseImage";
 import type { FoodDetailResponse, FoodItem } from "@/modules/dashboard/admin/food/types/food.types";
 
 type Props = {
@@ -127,14 +128,8 @@ function FoodDetailContent({
         {/* Image and Info */}
         <div className="lg:col-span-2 space-y-6">
           {/* Image */}
-          <div className="bg-gray-100 dark:bg-zinc-800 rounded-xl overflow-hidden h-80">
-            {foodImage ? (
-              <img src={foodImage} alt={foodName} className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center">
-                <Icon icon="solar:image-broken-linear" className="h-16 w-16 opacity-30" />
-              </div>
-            )}
+          <div className="relative h-80 overflow-hidden rounded-3xl bg-muted ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+            <BaseImage src={foodImage ?? null} alt={foodName} sizes="(min-width: 1024px) 60vw, 100vw" />
           </div>
 
           {/* Food Name and Meta */}
@@ -153,9 +148,9 @@ function FoodDetailContent({
             </div>
 
             {/* Rating and Stats */}
-            <div className="flex items-center gap-6 pt-4 border-t">
+            <div className="flex items-center gap-6 pt-4 shadow-[0_-1px_0_0_rgba(24,24,27,0.06)] dark:shadow-[0_-1px_0_0_rgba(255,255,255,0.04)]">
               <div className="flex items-center gap-2">
-                <Icon icon="solar:star-bold" className="h-5 w-5 text-yellow-500" />
+                <Icon icon="solar:star-bold" className="h-5 w-5 text-primary" />
                 <span className="font-semibold">{rating.toFixed(1)}</span>
                 <span className="text-muted-foreground">({reviews.length} reviews)</span>
               </div>
@@ -174,25 +169,25 @@ function FoodDetailContent({
             {/* Details */}
             <div className="grid grid-cols-2 gap-4 pt-4">
               {food.preparationTime && (
-                <div className="p-3 bg-gray-50 dark:bg-zinc-900/30 rounded-lg">
+                <div className="rounded-xl bg-muted/60 p-3">
                   <p className="text-xs text-muted-foreground">Prep Time</p>
                   <p className="font-semibold">{food.preparationTime} min</p>
                 </div>
               )}
               {food.cuisine && (
-                <div className="p-3 bg-gray-50 dark:bg-zinc-900/30 rounded-lg">
+                <div className="rounded-xl bg-muted/60 p-3">
                   <p className="text-xs text-muted-foreground">Cuisine</p>
                   <p className="font-semibold">{food.cuisine}</p>
                 </div>
               )}
               {food.isVeg !== undefined && (
-                <div className="p-3 bg-gray-50 dark:bg-zinc-900/30 rounded-lg">
+                <div className="rounded-xl bg-muted/60 p-3">
                   <p className="text-xs text-muted-foreground">Type</p>
                   <p className="font-semibold">{food.isVeg ? "Vegetarian" : "Non-Veg"}</p>
                 </div>
               )}
               {food.isSpicy !== undefined && (
-                <div className="p-3 bg-gray-50 dark:bg-zinc-900/30 rounded-lg">
+                <div className="rounded-xl bg-muted/60 p-3">
                   <p className="text-xs text-muted-foreground">Spice Level</p>
                   <p className="font-semibold">{food.isSpicy ? "Spicy" : "Mild"}</p>
                 </div>
@@ -236,7 +231,7 @@ function FoodDetailContent({
       </div>
 
       {/* Reviews Section */}
-      <div className="space-y-6 border-t pt-8">
+      <div className="space-y-6 pt-8 shadow-[0_-1px_0_0_rgba(24,24,27,0.06)] dark:shadow-[0_-1px_0_0_rgba(255,255,255,0.04)]">
         <div>
           <h2 className="text-2xl font-bold mb-2">Reviews</h2>
           <p className="text-muted-foreground">Customer feedback</p>
@@ -247,7 +242,7 @@ function FoodDetailContent({
         {reviews.length > 0 ? (
           <ReviewsList reviews={reviews} />
         ) : (
-          <div className="text-center py-8 bg-gray-50 dark:bg-zinc-900/30 rounded-xl">
+          <div className="rounded-2xl bg-card py-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
             <p className="text-muted-foreground">No reviews yet</p>
           </div>
         )}
@@ -255,7 +250,7 @@ function FoodDetailContent({
 
       {/* Related Foods */}
       {relatedFoods.length > 0 && (
-        <div className="space-y-6 border-t pt-8">
+        <div className="space-y-6 pt-8 shadow-[0_-1px_0_0_rgba(24,24,27,0.06)] dark:shadow-[0_-1px_0_0_rgba(255,255,255,0.04)]">
           <div>
             <h2 className="text-2xl font-bold mb-2">Related Foods</h2>
             <p className="text-muted-foreground">{foodDetail?.message}</p>

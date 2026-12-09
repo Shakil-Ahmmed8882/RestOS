@@ -1,6 +1,7 @@
 "use client";
 
 import { Icon } from "@iconify/react";
+import { BaseInput } from "@/components/rest-os-ui/forms/BaseInput";
 
 type Props = {
   value: string;
@@ -15,11 +16,11 @@ export function CategorySearchBar(props: Props) {
         icon="solar:magnifer-linear"
         className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
       />
-      <input
+      <BaseInput
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Search categories..."
-        className="w-full h-10 pl-10 pr-3 rounded-full bg-white dark:bg-zinc-900/60 text-sm placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/30"
+        className="h-10 rounded-full bg-card pl-10 pr-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
       />
     </div>
   );

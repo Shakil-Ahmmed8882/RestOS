@@ -142,15 +142,15 @@ function AllUsersSectionInner() {
             onClick={() => handleViewUser(row.original._id)}
             onMouseEnter={() => prefetchUser(row.original._id)}
             onFocus={() => prefetchUser(row.original._id)}
-            className="flex items-center gap-3 hover:opacity-80 transition-opacity w-full text-left"
+            className="flex w-full items-center gap-3 rounded-xl text-left transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <Avatar className="h-8 w-8">
               <AvatarImage src={row.original.photo} />
               <AvatarFallback>{row.original.name?.[0]?.toUpperCase() ?? "U"}</AvatarFallback>
             </Avatar>
             <div>
-              <p className="font-medium text-gray-900 dark:text-white">{row.original.name}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">{row.original.email}</p>
+              <p className="font-medium text-foreground">{row.original.name}</p>
+              <p className="text-xs text-muted-foreground">{row.original.email}</p>
             </div>
           </button>
         ),
@@ -189,9 +189,9 @@ function AllUsersSectionInner() {
               onMouseEnter={() => prefetchUser(row.original._id)}
               onFocus={() => prefetchUser(row.original._id)}
               title="View details"
-              className="h-8 w-8 hover:bg-gray-100 dark:hover:bg-white/[0.08]"
+              className="h-8 w-8 hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/50"
             >
-              <Icon icon="solar:eye-linear" className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+              <Icon icon="solar:eye-linear" className="h-4 w-4 text-muted-foreground" />
             </Button>
             <Button
               variant="ghost"
@@ -209,11 +209,11 @@ function AllUsersSectionInner() {
               }}
               disabled={deleting}
               title="Delete user"
-              className="h-8 w-8 hover:bg-red-50 dark:hover:bg-red-500/10"
+              className="h-8 w-8 hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary/50"
             >
               <Icon
                 icon="solar:trash-bin-trash-linear"
-                className="h-4 w-4 text-red-500 dark:text-red-400"
+                className="h-4 w-4 text-primary"
               />
             </Button>
           </div>
@@ -230,7 +230,7 @@ function AllUsersSectionInner() {
       <div className="flex justify-end mb-6">
         <Button
           onClick={() => setAddUserOpen(true)}
-          className="rounded-full text-white shadow-sm hover:shadow-md transition-all"
+          className="rounded-full text-white transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary/50"
         >
           <Icon icon="solar:plus-circle-linear" className="h-4 w-4 mr-2" />
           Add User
@@ -252,7 +252,7 @@ function AllUsersSectionInner() {
       />
 
       {isLoadingMore && (
-        <div className="mt-3 flex items-center justify-center gap-3 rounded-xl bg-white dark:bg-zinc-900/50 px-4 py-3">
+        <div className="mt-3 flex items-center justify-center gap-3 rounded-xl bg-card px-4 py-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
           <BaseSkeleton className="h-4 w-4 rounded-full" />
           <span className="text-xs text-muted-foreground">Loading more users...</span>
         </div>

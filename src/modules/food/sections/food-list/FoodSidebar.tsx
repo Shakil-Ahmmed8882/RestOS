@@ -75,17 +75,25 @@ export function FoodSidebarContent({ onApply }: { onApply?: () => void }) {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-7">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <h3 className="text-sm font-bold text-foreground tracking-wide">Filters</h3>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-primary/10 text-primary">
+            <Icon icon="solar:tuning-2-bold-duotone" className="h-5 w-5" />
+          </span>
+          <div className="space-y-0.5">
+            <h3 className="text-base font-bold leading-none tracking-tight text-foreground">Filters</h3>
+            <p className="text-xs text-muted-foreground">Refine your results</p>
+          </div>
+        </div>
         {hasActive && (
           <button
             onClick={() => {
               reset();
               onApply?.();
             }}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary/80"
+            className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/15"
           >
             <Icon icon="solar:restart-linear" className="h-3.5 w-3.5" />
             Reset
@@ -101,7 +109,7 @@ export function FoodSidebarContent({ onApply }: { onApply?: () => void }) {
             return (
               <label
                 key={opt.value}
-                className={`flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 transition-colors ${
+                className={`flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 transition-colors ${
                   active
                     ? "bg-primary/10 text-primary"
                     : "hover:bg-silk-with-hover text-foreground"
@@ -113,13 +121,13 @@ export function FoodSidebarContent({ onApply }: { onApply?: () => void }) {
                   value={opt.value}
                   checked={active}
                   onChange={() => setSort(opt.value)}
-                  className="h-3.5 w-3.5 accent-primary"
+                  className="h-4 w-4 accent-primary focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 />
                 <Icon
                   icon={opt.icon}
-                  className={`h-3.5 w-3.5 ${active ? "text-primary" : "text-muted-foreground"}`}
+                  className={`h-4 w-4 ${active ? "text-primary" : "text-muted-foreground"}`}
                 />
-                <span className="text-xs font-medium">{opt.label}</span>
+                <span className="text-sm font-medium">{opt.label}</span>
               </label>
             );
           })}
@@ -184,7 +192,7 @@ export function FoodSidebarContent({ onApply }: { onApply?: () => void }) {
               onChange={(e) => setMinPriceLocal(e.target.value)}
               onBlur={commitPrice}
               onKeyDown={(e) => e.key === "Enter" && commitPrice()}
-              className="w-full h-10 px-3 rounded-xl bg-silk-with-hover text-sm text-foreground outline-none border-0 focus:ring-0"
+              className="h-10 w-full rounded-xl border-0 bg-silk-with-hover px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             />
             <span className="text-xs text-muted-foreground">to</span>
             <input
@@ -197,7 +205,7 @@ export function FoodSidebarContent({ onApply }: { onApply?: () => void }) {
               onChange={(e) => setMaxPriceLocal(e.target.value)}
               onBlur={commitPrice}
               onKeyDown={(e) => e.key === "Enter" && commitPrice()}
-              className="w-full h-10 px-3 rounded-xl bg-silk-with-hover text-sm text-foreground outline-none border-0 focus:ring-0"
+              className="h-10 w-full rounded-xl border-0 bg-silk-with-hover px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             />
           </div>
           {priceBounds.max > 0 && (
@@ -218,13 +226,13 @@ export function FoodSidebarContent({ onApply }: { onApply?: () => void }) {
                 key={d.key}
                 type="button"
                 onClick={() => toggleDietary(d.key, !active)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-colors ${
                   active
                     ? "bg-primary text-primary-foreground"
-                    : "bg-silk-with-hover text-foreground"
+                    : "bg-silk-with-hover text-foreground hover:text-primary"
                 }`}
               >
-                <Icon icon={d.icon} className="h-3.5 w-3.5" />
+                <Icon icon={d.icon} className="h-4 w-4" />
                 {d.label}
               </button>
             );
@@ -243,13 +251,13 @@ export function FoodSidebarContent({ onApply }: { onApply?: () => void }) {
                 key={r}
                 type="button"
                 onClick={() => setMinRating(active ? null : r)}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold transition-colors ${
                   active
                     ? "bg-primary text-primary-foreground"
-                    : "bg-silk-with-hover text-foreground"
+                    : "bg-silk-with-hover text-foreground hover:text-primary"
                 }`}
               >
-                <Icon icon="solar:star-bold" className="h-3.5 w-3.5" />
+                <Icon icon="solar:star-bold" className="h-4 w-4" />
                 {r}+
               </button>
             );
@@ -274,13 +282,13 @@ function CategoryChip(props: CategoryChipProps) {
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-colors ${
         active
           ? "bg-primary text-primary-foreground"
-          : "bg-silk-with-hover text-foreground"
+          : "bg-silk-with-hover text-foreground hover:text-primary"
       }`}
     >
-      <Icon icon={icon} className="h-3.5 w-3.5" />
+      <Icon icon={icon} className="h-4 w-4" />
       <span className="max-w-[10rem] truncate">{label}</span>
     </button>
   );
@@ -296,10 +304,12 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-1.5">
-        <Icon icon={icon} className="h-3.5 w-3.5 text-muted-foreground" />
-        <h4 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+    <div className="space-y-3">
+      <div className="flex items-center gap-2">
+        <span className="grid h-6 w-6 place-items-center rounded-lg bg-primary/10 text-primary">
+          <Icon icon={icon} className="h-3.5 w-3.5" />
+        </span>
+        <h4 className="text-xs font-bold uppercase tracking-wider text-foreground/80">
           {title}
         </h4>
       </div>
@@ -315,9 +325,11 @@ function Section({
  */
 export function FoodSidebar() {
   return (
-    <aside className="w-72 flex-shrink-0 bg-background dark:bg-background">
-      <div className="max-h-[calc(100vh-7rem)] overflow-y-auto pr-2 pb-6 scrollbar-thin">
-        <FoodSidebarContent />
+    <aside className="w-80 shrink-0">
+      <div className="rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+        <div className="max-h-[calc(100vh-9rem)] overflow-y-auto pr-1 scrollbar-hidden">
+          <FoodSidebarContent />
+        </div>
       </div>
     </aside>
   );

@@ -36,8 +36,8 @@ export function RelatedFoodCard({ food }: { food: FoodItem }) {
   };
 
   return (
-    <Link href={`/food-details/${food._id}`} className="group">
-      <div className="relative overflow-hidden rounded-2xl bg-card">
+    <Link href={`/food-details/${food._id}`} className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+      <div className="relative overflow-hidden rounded-2xl bg-card ring-1 ring-zinc-200/60 transition-shadow duration-300 group-hover:shadow-md dark:ring-white/[0.04]">
         {/* Image */}
         <div className="relative block overflow-hidden rounded-2xl">
           <BaseImage
@@ -51,18 +51,18 @@ export function RelatedFoodCard({ food }: { food: FoodItem }) {
           {/* Badges */}
           <div className="absolute left-3 top-3 space-y-2">
             {food?.discountPercent && food.discountPercent > 0 && (
-              <Badge variant="destructive" className="text-xs">
+              <Badge variant="secondary" className="bg-primary/10 text-xs text-primary">
                 {food.discountPercent}% OFF
               </Badge>
             )}
             {food?.isVeg && (
-              <Badge className="bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-200 text-xs">
+              <Badge className="bg-emerald-500/10 text-xs text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300">
                 <Icon icon="solar:leaf-linear" className="mr-1 h-3 w-3" />
                 Veg
               </Badge>
             )}
             {food?.isSpicy && (
-              <Badge className="bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200 text-xs">
+              <Badge className="bg-primary/10 text-xs text-primary">
                 <Icon icon="solar:fire-linear" className="mr-1 h-3 w-3" />
               </Badge>
             )}
@@ -80,7 +80,7 @@ export function RelatedFoodCard({ food }: { food: FoodItem }) {
           {/* Rating */}
           {displayRating > 0 && (
             <div className="flex items-center gap-1 text-xs">
-              <Icon icon="solar:star-bold" className="h-3 w-3 text-yellow-500" />
+            <Icon icon="solar:star-bold" className="h-3 w-3 text-primary" />
               <span className="font-semibold">{displayRating.toFixed(1)}</span>
               <span className="text-muted-foreground">({food.orders || 0})</span>
             </div>
@@ -99,7 +99,7 @@ export function RelatedFoodCard({ food }: { food: FoodItem }) {
             <Button
               size="sm"
               onClick={handleAddToCart}
-              className="h-8 px-3 bg-primary text-primary-foreground"
+              className="h-8 px-3 focus-visible:ring-2 focus-visible:ring-primary/50"
             >
               <Icon icon="solar:bag-3-linear" className="h-4 w-4" />
             </Button>
@@ -114,7 +114,7 @@ export function RelatedFoodCard({ food }: { food: FoodItem }) {
               </span>
             )}
             {food.quantity > 0 && (
-              <span className="text-green-600 dark:text-green-400 font-medium">In Stock</span>
+              <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 font-medium text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300">In Stock</span>
             )}
           </div>
         </div>

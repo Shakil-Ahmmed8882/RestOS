@@ -44,14 +44,14 @@ export function CommentsSection() {
   }, [isIntersecting, hasMore, comments.length]);
 
   return (
-    <div className="space-y-6 ">
+    <div className="space-y-6">
       <CommentsHeader />
       <CommentComposer />
 
       {isLoading ? (
         <CommentsSkeleton count={4} />
       ) : comments.length === 0 ? (
-        <div className="rounded-2xl bg-silk !p-14 text-center">
+        <div className="rounded-2xl bg-muted/50 p-10 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-14">
           <Icon
             icon="solar:chat-round-dots-linear"
             className="h-12 w-12 mx-auto mb-3 text-primary/40"

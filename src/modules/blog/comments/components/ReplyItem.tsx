@@ -12,6 +12,7 @@ import {
 import { useCommentsSelector } from "../context/CommentsContext";
 import { useIsOwner } from "../hooks/useOwnership";
 import type { BlogReply, BlogAuthor } from "@/modules/blog/types/blog.types";
+import { BaseTextarea } from "@/components/rest-os-ui/forms/BaseTextarea";
 
 type Props = {
   reply: BlogReply | null | undefined;
@@ -100,7 +101,7 @@ export function ReplyItem(props: Props) {
       <div className="flex-1 min-w-0">
         <div
           className={`max-w-full rounded-2xl rounded-tl-md px-3 py-1.5 align-top ${
-            editing ? "block bg-transparent px-0 py-0" : "inline-block bg-silk"
+            editing ? "block bg-transparent px-0 py-0" : "inline-block bg-muted/60"
           }`}
         >
           {!editing && (
@@ -113,18 +114,18 @@ export function ReplyItem(props: Props) {
 
           {editing ? (
             <div className="space-y-2">
-              <textarea
+              <BaseTextarea
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 rows={2}
-                className="w-full rounded-xl bg-silk text-[13px] leading-snug text-foreground p-2.5 border-0 outline-none focus:ring-0 resize-none"
+                className="w-full resize-none rounded-xl border-0 bg-silk p-2.5 text-[13px] leading-snug text-foreground outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-primary/50"
               />
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={handleSave}
                   disabled={saving}
-                  className="h-8 px-3 rounded-full bg-primary text-white text-xs font-semibold disabled:opacity-60"
+                  className="h-8 rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60"
                 >
                   {saving ? "Saving…" : "Save"}
                 </button>
@@ -134,7 +135,7 @@ export function ReplyItem(props: Props) {
                     setEditing(false);
                     setDraft(initialText);
                   }}
-                  className="h-8 px-3 rounded-full text-xs font-medium text-muted-foreground hover:bg-zinc-100 dark:hover:bg-white/[0.06]"
+                  className="h-8 rounded-full px-3 text-xs font-medium text-muted-foreground hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                 >
                   Cancel
                 </button>

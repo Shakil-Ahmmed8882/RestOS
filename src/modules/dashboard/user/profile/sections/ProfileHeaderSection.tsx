@@ -26,7 +26,7 @@ export function ProfileHeaderSection(props: Props) {
           src={withCacheBust(user?.photo, user?.updatedAt)}
           name={user?.name}
           size="xl"
-          className="!size-24 ring-4 ring-white dark:ring-zinc-900 shadow-sm"
+          className="!size-24 shadow-sm ring-4 ring-card"
         />
         <ShowIf condition={isAdmin}>
           <span className="absolute -bottom-0.5 -right-0.5 inline-flex size-6 items-center justify-center rounded-full bg-primary text-white shadow-sm ring-2 ring-white dark:ring-zinc-900">
@@ -142,7 +142,7 @@ function SocialPills({ socialMedia }: { socialMedia?: ProfileSocial }) {
           href={normalizeUrl(l.value!)}
           target="_blank"
           rel="noreferrer noopener"
-          className="inline-flex size-6 items-center justify-center rounded-full text-primary/80 hover:bg-primary/10 hover:text-primary transition-colors"
+          className="inline-flex size-6 items-center justify-center rounded-full text-primary/80 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           aria-label={l.key}
         >
           <Icon icon={l.icon} className="size-3.5" />

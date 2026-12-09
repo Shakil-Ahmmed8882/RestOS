@@ -13,7 +13,7 @@ function BlogAnalyticsSkeleton() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="rounded-2xl bg-white dark:bg-zinc-900/60 p-5 space-y-3"
+            className="space-y-3 rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
           >
             <div className="flex items-center gap-3">
               <BaseSkeleton className="h-10 w-10 rounded-xl" />
@@ -62,22 +62,22 @@ function BlogAnalyticsContent({ data }: { data: unknown }) {
           label="Total comments"
           value={a?.totalComments ?? 0}
           icon="solar:chat-square-bold-duotone"
-          tone="info"
+          tone="primary"
         />
         <StatCard
           label="Total votes"
           value={a?.totalVotes ?? 0}
           icon="solar:like-bold-duotone"
-          tone="success"
+          tone="primary"
         />
         <StatCard
           label="Saves"
           value={a?.totalSaves ?? 0}
           icon="solar:bookmark-bold-duotone"
-          tone="warning"
+          tone="primary"
         />
       </div>
-      <Card className="p-6">
+      <Card className="rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
         <h3 className="mb-1 text-sm font-semibold">Engagement over time</h3>
         <p className="mb-6 text-xs text-muted-foreground">Last 30 days</p>
         <div className="flex h-56 items-end gap-1">

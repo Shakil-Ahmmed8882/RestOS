@@ -87,7 +87,7 @@ export function AllBlogsSection() {
                 }}
                 className={`inline-flex items-center gap-1.5 h-9 px-4 rounded-full transition-colors ${
                   isActive
-                    ? "bg-white dark:bg-zinc-900 text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
+                    ? "bg-background text-primary shadow-sm ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -113,7 +113,7 @@ export function AllBlogsSection() {
         skeleton={<AllBlogsSkeleton />}
       >
         {blogs.length === 0 ? (
-          <div className="rounded-2xl bg-white dark:bg-zinc-900/60 p-12 text-center">
+          <div className="rounded-2xl bg-card p-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-12">
             <Icon
               icon={
                 tab === "pending"
@@ -136,7 +136,7 @@ export function AllBlogsSection() {
             </p>
           </div>
         ) : (
-          <div className="rounded-2xl bg-white dark:bg-zinc-900/60 p-3 sm:p-4 space-y-2 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+          <div className="space-y-2 rounded-2xl bg-card p-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-4">
             {blogs.map((blog) =>
               blog?._id ? (
                 <BlogRow
@@ -171,7 +171,7 @@ export function AllBlogsSection() {
               type="button"
               disabled={page === 1 || isFetching}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="h-9 w-9 rounded-full flex items-center justify-center bg-white dark:bg-zinc-900/60 text-muted-foreground hover:text-foreground disabled:opacity-40"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-card text-muted-foreground ring-1 ring-zinc-200/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-40 dark:ring-white/[0.04]"
             >
               <Icon icon="solar:alt-arrow-left-linear" className="h-4 w-4" />
             </button>
@@ -182,7 +182,7 @@ export function AllBlogsSection() {
               type="button"
               disabled={page >= totalPages || isFetching}
               onClick={() => setPage((p) => p + 1)}
-              className="h-9 w-9 rounded-full flex items-center justify-center bg-white dark:bg-zinc-900/60 text-muted-foreground hover:text-foreground disabled:opacity-40"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-card text-muted-foreground ring-1 ring-zinc-200/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-40 dark:ring-white/[0.04]"
             >
               <Icon icon="solar:alt-arrow-right-linear" className="h-4 w-4" />
             </button>

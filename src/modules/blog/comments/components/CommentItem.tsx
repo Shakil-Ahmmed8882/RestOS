@@ -16,6 +16,8 @@ import { useIsOwner } from "../hooks/useOwnership";
 import { ReplyComposer } from "./ReplyComposer";
 import { ReplyItem } from "./ReplyItem";
 import type { BlogAuthor, BlogComment } from "@/modules/blog/types/blog.types";
+import { BaseTextarea } from "@/components/rest-os-ui/forms/BaseTextarea";
+import { BaseImage } from "@/components/rest-os-ui/images/BaseImage";
 
 type Props = {
   comment: BlogComment | null | undefined;
@@ -223,7 +225,7 @@ export function CommentItem(props: Props) {
       <div className="flex-1 min-w-0">
         <div
           className={`max-w-full rounded-2xl rounded-tl-md px-3.5 py-2 align-top ${
-            editing ? "block bg-transparent px-0 py-0" : "inline-block bg-silk"
+            editing ? "block bg-transparent px-0 py-0" : "inline-block bg-muted/60"
           }`}
         >
           {!editing && (
@@ -236,19 +238,19 @@ export function CommentItem(props: Props) {
 
           {editing ? (
             <div className="space-y-3">
-              <textarea
+              <BaseTextarea
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 rows={3}
-                className="w-full rounded-xl bg-silk text-[14px] leading-snug text-foreground p-3 border-0 outline-none focus:ring-0 resize-none"
+                className="w-full resize-none rounded-xl border-0 bg-silk text-[14px] leading-snug text-foreground p-3 outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-primary/50"
               />
 
               {editImageSrc && (
-                <div className="relative w-full max-w-[360px]">
-                  <img
+                <div className="relative aspect-[4/3] w-full max-w-[360px] overflow-hidden rounded-xl">
+                  <BaseImage
                     src={editImageSrc}
                     alt="comment attachment"
-                    className="w-full max-h-[280px] object-cover rounded-xl"
+                    className="h-full w-full"
                   />
                   <button
                     type="button"
@@ -265,7 +267,7 @@ export function CommentItem(props: Props) {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium text-foreground bg-primary/5 dark:bg-primary/20 border border-primary/40 hover:bg-primary/10 transition-colors"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary/10 px-3 text-xs font-medium text-primary ring-1 ring-primary/30 transition-colors hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                 >
                   <Icon icon="solar:gallery-add-linear" className="h-4 w-4" />
                   {editImageSrc ? "Change photo" : "Add photo"}
@@ -283,7 +285,7 @@ export function CommentItem(props: Props) {
                     type="button"
                     onClick={handleSave}
                     disabled={saving}
-                    className="h-9 px-4 rounded-full bg-primary text-white text-xs font-semibold disabled:opacity-60 inline-flex items-center gap-1.5"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60"
                   >
                     {saving ? (
                       <>
@@ -301,7 +303,7 @@ export function CommentItem(props: Props) {
                     type="button"
                     onClick={resetEditState}
                     disabled={saving}
-                    className="h-9 px-4 rounded-full text-xs font-medium text-muted-foreground hover:bg-zinc-100 dark:hover:bg-white/[0.06]"
+                    className="h-9 rounded-full px-4 text-xs font-medium text-muted-foreground hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                   >
                     Cancel
                   </button>
@@ -320,13 +322,14 @@ export function CommentItem(props: Props) {
             href={comment.image}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative inline-block mt-1.5 max-w-[300px] overflow-hidden rounded-2xl ring-1 ring-zinc-200/60 dark:ring-white/[0.06] group/img"
+            className="group/img relative mt-1.5 inline-block aspect-[4/3] w-full max-w-[300px] overflow-hidden rounded-2xl ring-1 ring-zinc-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.06]"
           >
-            <img
+            <BaseImage
               src={comment.image}
               alt="comment attachment"
               loading="lazy"
-              className="block w-full max-h-[320px] object-cover cursor-zoom-in transition-transform duration-200 group-hover/img:scale-[1.02]"
+              className="h-full w-full cursor-zoom-in"
+              imgClass="transition-transform duration-200 group-hover/img:scale-[1.02]"
             />
           </a>
         )}

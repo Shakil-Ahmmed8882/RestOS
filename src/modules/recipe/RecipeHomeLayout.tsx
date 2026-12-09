@@ -6,10 +6,10 @@ import { AddRecipeForm } from "@/modules/recipe/sections/add-recipe/AddRecipeFor
 export function RecipeHomeLayout() {
   return (
     <ErrorBoundary>
-      <div className="bg-background text-foreground dark:bg-background">
+      <div className="min-h-screen bg-background text-foreground">
         <RecipeGrid />
-        <Container className="pb-16">
-          <h2 className="mb-4 text-2xl font-bold tracking-tight text-foreground">Share your recipe</h2>
+        <Container className="space-y-5 pb-16">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">Share your recipe</h2>
           <AddRecipeForm />
         </Container>
       </div>

@@ -74,7 +74,7 @@ export function SignInForm() {
   const isBusy = loginLoading || demoLoadingLabel !== null;
 
   return (
-    <div className="w-full space-y-7 p-8 bg-theme rounded-2xl">
+    <div className="w-full space-y-6 p-1 sm:p-2">
       <div className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight text-foreground">Welcome back</h1>
         <p className="text-sm text-muted-foreground">Sign in to your RestOS account</p>
@@ -108,7 +108,7 @@ export function SignInForm() {
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
               aria-label={showPassword ? "Hide password" : "Show password"}
               disabled={isBusy}
             >
@@ -125,7 +125,7 @@ export function SignInForm() {
 
         <Button
           type="submit"
-          className="w-full text-white rounded-full"
+          className="w-full rounded-full text-white focus-visible:ring-2 focus-visible:ring-primary/50"
           loading={loginLoading}
           disabled={isBusy}
           size="lg"
@@ -136,9 +136,9 @@ export function SignInForm() {
 
       <div className="space-y-3">
         <div className="flex items-center gap-3">
-          <div className="h-px flex-1 bg-border" />
+          <div className="h-px flex-1 bg-muted" />
           <span className="text-xs text-muted-foreground">or try a demo account</span>
-          <div className="h-px flex-1 bg-border" />
+          <div className="h-px flex-1 bg-muted" />
         </div>
 
         <div className="grid grid-cols-2 gap-2">
@@ -152,7 +152,7 @@ export function SignInForm() {
                 disabled={isBusy}
                 loading={isLoading}
                 size="lg"
-                className="w-full bg-primary/10 hover:bg-primary/20 text-primary rounded-full border-0"
+                className="w-full rounded-xl border-0 bg-primary/10 text-primary transition-colors hover:bg-primary/15 focus-visible:ring-2 focus-visible:ring-primary/50"
               >
                 {!isLoading && <Icon icon={account.icon} className="h-4 w-4 mr-2" />}
                 {account.label}
@@ -167,7 +167,7 @@ export function SignInForm() {
             <button
               type="button"
               onClick={() => goTo("sign-up")}
-              className="font-medium text-primary hover:underline"
+              className="rounded-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
               disabled={isBusy}
             >
               Sign up
@@ -176,7 +176,7 @@ export function SignInForm() {
           <button
             type="button"
             onClick={() => goTo("forgot-password")}
-            className="text-sm text-primary hover:underline"
+            className="rounded-sm text-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
             disabled={isBusy}
           >
             Forgot password?

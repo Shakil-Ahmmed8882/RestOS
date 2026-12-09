@@ -47,7 +47,7 @@ export function UserBioDetailsSection(props: Props) {
   ];
 
   return (
-    <div className="rounded-2xl bg-white dark:bg-zinc-900/60 p-6 sm:p-8 flex flex-col gap-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] relative">
+    <div className="relative flex flex-col gap-6 rounded-3xl bg-card p-6 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-8">
       <div className="flex items-start justify-between gap-4">
         <h3 className="text-base sm:text-lg font-semibold text-foreground">
           Bio & other details
@@ -80,7 +80,7 @@ export function UserBioDetailsSection(props: Props) {
               Available for Collaboration
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 px-3 py-1 text-xs font-semibold text-zinc-500">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
               Currently Unavailable
             </span>
           )}
@@ -89,7 +89,7 @@ export function UserBioDetailsSection(props: Props) {
           <p className="text-[11px] sm:text-xs font-medium text-muted-foreground/80">
             Badges
           </p>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-500">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
             <Icon icon="solar:medal-ribbons-star-bold" className="h-3.5 w-3.5" />
             {isActive ? "Top Collaborator" : "New Member"}
           </span>

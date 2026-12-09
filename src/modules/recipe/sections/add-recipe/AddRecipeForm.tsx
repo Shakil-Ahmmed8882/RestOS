@@ -8,8 +8,8 @@ import { toast } from "sonner";
 import { Icon } from "@iconify/react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { BaseInput } from "@/components/rest-os-ui/forms/BaseInput";
+import { BaseTextarea } from "@/components/rest-os-ui/forms/BaseTextarea";
 import { Label } from "@/components/ui/label";
 import { ShowIf } from "@/components/common/ShowIf";
 import { useCreateRecipeMutation } from "@/redux/featureApi/recipeApi";
@@ -53,56 +53,56 @@ export function AddRecipeForm() {
   };
 
   return (
-    <Card className="p-6">
+    <Card className="border-0 bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
       <form onSubmit={handleSubmit(onSubmit)} className="grid gap-5">
         <div className="space-y-1.5">
           <Label htmlFor="title">Title</Label>
-          <Input id="title" placeholder="Garlic butter pasta" {...register("title")} />
-          <ShowIf condition={!!errors.title}><p className="text-xs text-destructive">{errors.title?.message}</p></ShowIf>
+          <BaseInput id="title" placeholder="Garlic butter pasta" {...register("title")} className="focus-visible:ring-2 focus-visible:ring-primary/50" />
+          <ShowIf condition={!!errors.title}><p className="text-xs text-primary">{errors.title?.message}</p></ShowIf>
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
           <div className="space-y-1.5">
             <Label htmlFor="prepTime">Prep (min)</Label>
-            <Input id="prepTime" type="number" {...register("prepTime")} />
+            <BaseInput id="prepTime" type="number" {...register("prepTime")} className="focus-visible:ring-2 focus-visible:ring-primary/50" />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="cookTime">Cook (min)</Label>
-            <Input id="cookTime" type="number" {...register("cookTime")} />
+            <BaseInput id="cookTime" type="number" {...register("cookTime")} className="focus-visible:ring-2 focus-visible:ring-primary/50" />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="servings">Servings</Label>
-            <Input id="servings" type="number" {...register("servings")} />
+            <BaseInput id="servings" type="number" {...register("servings")} className="focus-visible:ring-2 focus-visible:ring-primary/50" />
           </div>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="category">Category</Label>
-            <Input id="category" placeholder="Pasta, Salad…" {...register("category")} />
+            <BaseInput id="category" placeholder="Pasta, Salad…" {...register("category")} className="focus-visible:ring-2 focus-visible:ring-primary/50" />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="image">Image URL</Label>
-            <Input id="image" placeholder="https://…" {...register("image")} />
+            <BaseInput id="image" placeholder="https://…" {...register("image")} className="focus-visible:ring-2 focus-visible:ring-primary/50" />
           </div>
         </div>
 
         <div className="space-y-1.5">
           <Label htmlFor="description">Description</Label>
-          <Textarea id="description" rows={3} {...register("description")} />
-          <ShowIf condition={!!errors.description}><p className="text-xs text-destructive">{errors.description?.message}</p></ShowIf>
+          <BaseTextarea id="description" rows={3} {...register("description")} className="focus-visible:ring-2 focus-visible:ring-primary/50" />
+          <ShowIf condition={!!errors.description}><p className="text-xs text-primary">{errors.description?.message}</p></ShowIf>
         </div>
 
         <div className="space-y-1.5">
           <Label htmlFor="ingredients">Ingredients (one per line)</Label>
-          <Textarea id="ingredients" rows={5} placeholder={"200g pasta\n2 cloves garlic"} {...register("ingredients")} />
-          <ShowIf condition={!!errors.ingredients}><p className="text-xs text-destructive">{errors.ingredients?.message}</p></ShowIf>
+          <BaseTextarea id="ingredients" rows={5} placeholder={"200g pasta\n2 cloves garlic"} {...register("ingredients")} className="focus-visible:ring-2 focus-visible:ring-primary/50" />
+          <ShowIf condition={!!errors.ingredients}><p className="text-xs text-primary">{errors.ingredients?.message}</p></ShowIf>
         </div>
 
         <div className="space-y-1.5">
           <Label htmlFor="steps">Steps (one per line)</Label>
-          <Textarea id="steps" rows={6} placeholder={"Boil pasta\nMelt butter\nCombine"} {...register("steps")} />
-          <ShowIf condition={!!errors.steps}><p className="text-xs text-destructive">{errors.steps?.message}</p></ShowIf>
+          <BaseTextarea id="steps" rows={6} placeholder={"Boil pasta\nMelt butter\nCombine"} {...register("steps")} className="focus-visible:ring-2 focus-visible:ring-primary/50" />
+          <ShowIf condition={!!errors.steps}><p className="text-xs text-primary">{errors.steps?.message}</p></ShowIf>
         </div>
 
         <Button type="submit" size="lg" loading={isLoading}>

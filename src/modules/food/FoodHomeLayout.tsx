@@ -17,21 +17,21 @@ export function FoodHomeLayout() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-background text-foreground dark:bg-background scrollbar-thin">
+      <div className="min-h-screen bg-background text-foreground scrollbar-thin">
         <FoodFilterProvider>
           <FoodSearchBar
             showFilterTrigger
             onOpenFilters={() => setDrawerOpen(true)}
           />
 
-          <div className="flex gap-6 items-start pb-12">
+          <div className="mx-auto flex w-full items-start gap-5 pb-12 lg:gap-8">
             {/* Desktop sidebar — only at lg and up */}
-            <div className="hidden lg:block sticky top-32 self-start z-20">
+            <div className="sticky top-32 z-20 hidden self-start lg:block">
               <FoodSidebar />
             </div>
 
-            <div className="flex-1 min-w-0">
-              <div className="space-y-6 py-4 sm:py-6">
+            <div className="min-w-0 flex-1">
+              <div className="space-y-7 py-5 sm:space-y-8 sm:py-7">
                 <FoodBlogCtaSection />
                 <FoodGrid />
               </div>

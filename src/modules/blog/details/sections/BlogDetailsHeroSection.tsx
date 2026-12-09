@@ -54,7 +54,7 @@ export function BlogDetailsHeroSection(props: Props) {
 
   return (
     <section className="space-y-6">
-      <div className="flex items-center gap-2 flex-wrap text-[11px]">
+      <div className="flex flex-wrap items-center gap-2 text-[11px]">
         {category && (
           <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 text-primary px-2.5 py-0.5 font-semibold">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
@@ -66,7 +66,7 @@ export function BlogDetailsHeroSection(props: Props) {
         </span>
       </div>
 
-      <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
+      <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
         {blog?.title ?? "Untitled"}
       </h1>
 
@@ -93,7 +93,7 @@ export function BlogDetailsHeroSection(props: Props) {
           <button
             type="button"
             onClick={() => setShareOpen(true)}
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-silk-with-hover text-xs font-medium text-foreground hover:text-primary transition-colors"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-silk-with-hover px-3.5 text-xs font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <Icon icon="solar:share-linear" className="h-3.5 w-3.5" />
             Share
@@ -110,7 +110,7 @@ export function BlogDetailsHeroSection(props: Props) {
       </div>
 
       {image && (
-        <div className="relative overflow-hidden rounded-2xl h-72 sm:h-96">
+        <div className="relative h-64 overflow-hidden rounded-3xl bg-muted sm:h-80 lg:h-96">
           <BaseImage
             src={image}
             alt={blog?.title}

@@ -5,9 +5,9 @@ type Props = {
 };
 
 const STYLE: Record<string, string> = {
-  approved: "bg-emerald-500/10 text-emerald-500",
-  "test-approved": "bg-sky-500/10 text-sky-500",
-  pending: "bg-amber-500/10 text-amber-500",
+  approved: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+  "test-approved": "bg-primary/10 text-primary",
+  pending: "bg-primary/10 text-primary",
 };
 
 const LABEL: Record<string, string> = {

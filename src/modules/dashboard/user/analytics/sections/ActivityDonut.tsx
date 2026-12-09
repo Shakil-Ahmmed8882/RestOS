@@ -11,13 +11,13 @@ export function ActivityDonut({ activity }: Props) {
   const slices = [
     { name: "Comments", value: a?.commentsWritten ?? 0, fill: "hsl(var(--primary))" },
     { name: "Replies", value: a?.repliesWritten ?? 0, fill: "hsl(var(--primary) / 0.7)" },
-    { name: "Upvotes", value: a?.votesCast?.upvote ?? 0, fill: "#10b981" },
+    { name: "Upvotes", value: a?.votesCast?.upvote ?? 0, fill: "hsl(var(--primary) / 0.7)" },
     { name: "Downvotes", value: a?.votesCast?.downvote ?? 0, fill: "hsl(var(--primary) / 0.35)" },
     { name: "Saves", value: a?.savedBlogs ?? 0, fill: "hsl(var(--primary) / 0.5)" },
   ].filter((s) => s.value > 0);
 
   return (
-    <div className="rounded-2xl bg-white p-5 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+    <div className="rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-5">
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-sm font-semibold text-foreground">Your activity</h3>

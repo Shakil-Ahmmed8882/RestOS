@@ -1,0 +1,40 @@
+GOAL: Implement the already-generated UI variations as real, polished screens in D:\personal\projects\rest-os\RestOS-Client, visual layer ONLY, with light and dark themes perfectly in sync, one section at a time, with zero functional change. Do not stop until the DONE WHEN conditions are met or each remaining item is blocked and logged.
+
+Work fully autonomously. Do not ask questions and do not wait for the owner: decide, log the decision in design-reference/IMPLEMENT-LOG.md, continue.
+
+OWNER INTENT (verbatim in spirit): "I love those designs, clean views, without any breaking. Implement them, but don't touch the functionality, don't rework the data that is already there. Work only on the UI. Absolutely in sync with the dark theme and the light theme, one by one."
+
+INPUTS (read first)
+- design-reference/INDEX.md (all sheets + variant names), design-reference/lab/<section>/sheet-rN.png (look at the PNGs), design-reference/source/<section>-variants.mjs (exact HTML/CSS of every variant), design-reference/brand.md, design-reference/RUN-LOG.md.
+- Project rules: RestOS-Client/CLAUDE.md, RestOS-Client/.claude/commands/ui-system-instructions.md, src/styles/globals.css, tailwind.config.ts (darkMode: "class", theme tokens via CSS variables: --background, --foreground, --primary 336 100% 63% (dark 68%), --muted, --radius; helper class .bg-silk-with-hover).
+
+WHICH VARIANT TO IMPLEMENT (the owner did not pick numbers; you decide)
+For each section choose ONE variant from its sheet. Rules for choosing: (1) the one that changes the existing markup/structure the least while giving the cleanest result, (2) same family across sections (consistent feel), (3) must look right in both themes. Record the choice + one-line reason per section in IMPLEMENT-LOG.md so the owner can swap it later. The owner can always re-choose; keep each section's implementation isolated to its own component(s) so swapping is easy.
+
+ORDER (one section at a time; finish, verify, log, then the next)
+Tier 1: shared public header (PublicHeader.tsx), footer (PublicFooter.tsx), Home `/` sections (src/app/(public)/page.tsx and its modules), Food listing `/food` (src/modules/food/FoodHomeLayout.tsx, sections/food-list/*, food card, filters/controls, grid), Blog listing `/blog` (src/modules/blog/BlogHomeLayout.tsx, sections, blog card, controls, grid).
+Then, only for sections that have sheets in lab/: user dashboard (sidebar, topbar, overview stats/trends/activity, my-blogs, orders, purchases, saved, profile) in the order of design-reference/INDEX.md. Admin dashboard and other screens without sheets: do NOT redesign them.
+
+ABSOLUTE RULES (breaking any of these = revert that change)
+1. VISUAL ONLY. Change only JSX structure needed for layout and className/Tailwind/CSS. Do NOT change: data fetching/RTK Query hooks and their args, redux store/slices/optimistic helpers, props contracts/types of components that receive server data, event handlers, routing/hrefs/route names, form logic/validation, auth/middleware, API services, schemas, environment, server code (RestOs-server is read-only to you), next.config, package.json/lockfile (no new dependencies), tests' expectations of behavior.
+2. Keep every piece of existing behavior and every existing data field rendered (search, filters, sort, pagination/infinite scroll, save/like/vote, comments, cart, checkout links, loading/empty/error states, optional-chaining guards on server data). If a variant shows something the app has no data for, omit it; never invent data, fake badges, fake counts. Use only real fields already available.
+3. Follow RestOS-Client/CLAUDE.md: the ONLY accent is primary (pink) through tokens (`bg-primary`, `text-primary`, `bg-primary/10`...); no red/blue/amber accents (emerald only for semantic-positive at low opacity); no hard `border` (use `ring-1 ring-zinc-200/60 dark:ring-white/[0.04]` or silky tinted surfaces); images only via BaseImage; inputs via BaseInput/BaseTextarea; modals via MultipageModal; reuse components in src/components/rest-os-ui and src/components/ui instead of rebuilding.
+4. THEMES: every changed element must look correct in BOTH light and dark. Use semantic tokens (`bg-background`, `text-foreground`, `text-muted-foreground`, `bg-muted`, `bg-card` if defined) and explicit `dark:` variants only where a token does not exist. No raw hex that breaks one theme. Light: background #fff / foreground #1a1a1a; dark: background #1a1a1a / foreground #f5f5f5; primary adjusts automatically. Check contrast (readable text, visible focus rings, hover states) in both.
+5. Responsive: keep working at mobile (390), tablet (768), desktop (1440). Keep existing breakpoints behavior; do not break the mobile menu or drawers.
+6. No file renames/moves/deletions of existing files unless a component becomes unused after replacement (then leave it in place and note it; do not delete).
+7. The working tree already has the owner's uncommitted edits in src/modules/blog/comments/sections/CommentsDrawer.tsx, src/modules/food/sections/food-list/FoodSidebar.tsx and an untracked src/components/rest-os-ui/.gitignore. Before editing either of those two files, copy the current version to design-reference/_owner-wip-backup/ (keep the same filename), then build on top of that content (never revert or discard the owner's changes).
+8. Git: first create and switch to a new branch from the current one: `git switch -c ui/implement-variations`. Do NOT commit, push, merge or switch away (the owner reviews the working tree). Never print or edit .env files.
+9. The database used by the backend (RestOs-server/.env, Atlas) is the owner's data: READ-ONLY. No seeds, no POST/PUT/PATCH/DELETE except POST /auth/login for demo logins. Do not modify RestOs-server at all.
+10. Stay inside D:\personal\projects\rest-os\RestOS-Client (plus reading RestOs-server for API shapes). Only one dev server at a time, stopped when finished.
+
+VERIFICATION (per section, before moving on)
+- Always: `npx tsc --noEmit -p tsconfig.json` (or the project's typecheck) and `npx eslint <changed files>` must be clean for the files you changed. Free RAM on this machine is tight: do NOT run `next build` unless free memory is above 3 GB; check with PowerShell `(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory`.
+- Visual check when memory allows: the earlier run reported "Next.js fails its global CSS build". Investigate once (read the error, check postcss/tailwind config and src/styles/globals.css); if the cause is an environment/config problem fixable WITHOUT changing app behavior or dependencies, fix it minimally and log it; if not fixable, log it and fall back to verifying with the static mock sheets plus code review of both themes. When a page does run, capture desktop (1440) and mobile (390) screenshots in light AND dark (toggle by adding/removing the `dark` class on <html> or via the app's theme switch) into design-reference/implemented/<section>/{light,dark}-{desktop,mobile}.png and compare against the chosen sheet. Logged-in screens use the demo credentials from `.env.local` (NEXT_PUBLIC_DEMO_*; read from the file, never copy into logs).
+- Behavior parity: confirm by code diff that no handler/hook/prop-contract/route changed (`git diff` review). Run existing tests if any (`npm test` if defined) for the touched modules.
+
+DONE WHEN
+- [ ] Every Tier 1 section above is implemented, theme-correct, typechecked and linted, with its chosen variant + reason in IMPLEMENT-LOG.md.
+- [ ] User-dashboard sections that have sheets are implemented the same way (or logged as blocked with the reason).
+- [ ] `git diff` shows only visual changes (no logic); IMPLEMENT-LOG.md lists, per section: variant chosen, files changed, light/dark verification method and result, anything skipped and why, and "owner decisions" (e.g. which alternative variant to try).
+- [ ] No server/db/env/package changes; dev servers stopped; no commits.
+Finish with a final summary message listing sections done, blocked items, and the screenshots folder (if any).

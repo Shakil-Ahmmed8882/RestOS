@@ -47,14 +47,14 @@ export function PaymentDemoModal({ open, setOpen }: Props) {
           <div>
             <h2 className="text-lg font-semibold tracking-tight">Before you pay — quick heads-up</h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              You're about to be redirected to the SSLCommerz gateway. Here's the path so it doesn't feel unfamiliar.
+              You&apos;re about to be redirected to the SSLCommerz gateway. Here&apos;s the path so it doesn&apos;t feel unfamiliar.
             </p>
           </div>
           <button
             type="button"
             onClick={close}
             disabled={isLoading}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-zinc-100 disabled:opacity-50 dark:hover:bg-zinc-800/60"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-50"
             aria-label="Close"
           >
             <Icon icon="solar:close-circle-linear" className="h-5 w-5" />
@@ -69,26 +69,26 @@ export function PaymentDemoModal({ open, setOpen }: Props) {
         {/* Body — wallet hint + summary */}
         <div className="relative px-6 pb-2">
           {items.length === 0 ? (
-            <div className="rounded-2xl bg-zinc-50 px-4 py-6 text-center text-sm text-muted-foreground ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+            <div className="rounded-2xl bg-muted/50 px-4 py-6 text-center text-sm text-muted-foreground ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
               <Icon icon="solar:bag-cross-linear" className="mx-auto mb-2 h-8 w-8 text-muted-foreground" />
               Your cart was cleared — add items to continue.
             </div>
           ) : (
-          <div className="rounded-2xl bg-zinc-50 px-4 py-4 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+          <div className="rounded-2xl bg-muted/50 px-4 py-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
             <div className="flex items-start gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Icon icon="solar:smartphone-2-bold-duotone" className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-semibold">On SSLCommerz, pick "Mobile Banking"</p>
+                <p className="text-sm font-semibold">On SSLCommerz, pick &quot;Mobile Banking&quot;</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  Then choose any wallet you use — bKash, Nagad or Rocket. Complete on the gateway and you'll be returned here.
+                  Then choose any wallet you use — bKash, Nagad or Rocket. Complete on the gateway and you&apos;ll be returned here.
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {WALLETS.map((w) => (
                     <span
                       key={w.key}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-foreground ring-1 ring-zinc-200/60 dark:bg-zinc-950/60 dark:ring-white/[0.06]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-[11px] font-medium text-foreground ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
                     >
                       <Icon icon={w.icon} className="h-3.5 w-3.5 text-primary" />
                       {w.label}
@@ -111,7 +111,7 @@ export function PaymentDemoModal({ open, setOpen }: Props) {
         </div>
 
         {/* Footer */}
-        <div className="relative mt-3 flex items-center justify-between gap-2 border-t border-zinc-100 px-6 py-4 dark:border-white/[0.04]">
+        <div className="relative mt-3 flex items-center justify-between gap-2 px-6 py-4 shadow-[inset_0_1px_0_0_rgba(24,24,27,0.08)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
           <Button
             variant="ghost"
             onClick={close}

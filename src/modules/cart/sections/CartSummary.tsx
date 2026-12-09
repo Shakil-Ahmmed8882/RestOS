@@ -18,7 +18,7 @@ export function CartSummary() {
 
   return (
     <>
-      <Card className="space-y-4 p-6">
+      <Card className="space-y-4 border-0 bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
         <h2 className="text-lg font-semibold">Order summary</h2>
         <div className="space-y-2 text-sm">
           <div className="flex justify-between">

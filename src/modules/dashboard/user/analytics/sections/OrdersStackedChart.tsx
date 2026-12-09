@@ -23,7 +23,7 @@ export function OrdersStackedChart({ data }: Props) {
   );
 
   return (
-    <div className="rounded-2xl bg-white p-5 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+    <div className="rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-5">
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-sm font-semibold text-foreground">Orders per day</h3>
@@ -72,7 +72,7 @@ export function OrdersStackedChart({ data }: Props) {
                 itemStyle={{ color: "hsl(var(--foreground))" }}
               />
               <Legend wrapperStyle={{ fontSize: 11 }} />
-              <Bar dataKey="confirmed" stackId="s" fill="#10b981" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="confirmed" stackId="s" fill="hsl(var(--primary) / 0.8)" radius={[2, 2, 0, 0]} />
               <Bar dataKey="pending" stackId="s" fill="hsl(var(--primary))" fillOpacity={0.55} />
               <Bar dataKey="canceled" stackId="s" fill="hsl(var(--primary))" fillOpacity={0.2} radius={[0, 0, 2, 2]} />
             </BarChart>

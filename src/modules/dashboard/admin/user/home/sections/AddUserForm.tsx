@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { ShowIf } from "@/components/common/ShowIf";
 import { AuthInput } from "@/modules/auth/components/AuthInput";
+import { BaseImage } from "@/components/rest-os-ui/images/BaseImage";
 
 import { useMultipageModalSelector } from "@/components/rest-os-ui/modal/multipage-modal/provider/MultipageModalContext";
 import { useCreateUser, UseCreateUserCallbacks } from "../hooks/useCreateUser";
@@ -39,25 +40,25 @@ export function AddUserForm({ successPageId = "add-user-success", callbacks }: P
   });
 
   return (
-    <div className="w-full bg-theme rounded-2xl overflow-hidden  dark:border-white/[0.06]">
+    <div className="w-full overflow-hidden rounded-3xl bg-card ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
       {/* Header */}
-      <div className="relative flex flex-col items-center pt-10  bg-gradient-to-b from-gray-50 to-white dark:from-white/[0.03] dark:to-transparent border-b border-gray-100 dark:border-white/[0.06]">
+      <div className="relative flex flex-col items-center bg-muted/35 px-5 pt-8 pb-6 shadow-[0_1px_0_0_rgba(24,24,27,0.06)] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.04)]">
         <div className="relative mb-5">
           <div className="absolute inset-0 rounded-full bg-primary/10 blur-xl scale-150 opacity-60" />
           <div className="relative h-20 w-20 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 dark:from-primary/30 dark:to-primary/10 border-2 border-primary/20 dark:border-primary/30 flex items-center justify-center shadow-lg">
             <Icon icon="solar:user-plus-rounded-bold-duotone" className="h-9 w-9 text-primary/80" />
           </div>
         </div>
-        <h2 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground">
           Create New User
         </h2>
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        <p className="mt-1 text-sm text-muted-foreground">
           Add a new member to your platform
         </p>
       </div>
 
       {/* Form */}
-      <form onSubmit={handleSubmit(onSubmit)} className="px-8 py-7 space-y-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 px-5 py-6 sm:px-8 sm:py-7">
         {/* Name */}
         <div className="space-y-1.5">
           <Label htmlFor="name" className="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -138,16 +139,17 @@ export function AddUserForm({ successPageId = "add-user-success", callbacks }: P
 
           {photoPreview ? (
             <div className="relative group w-full rounded-xl overflow-hidden border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.03]">
-              <img
+              <BaseImage
                 src={photoPreview}
                 alt="Profile preview"
-                className="w-full h-60 object-cover object-top group-hover:translate-y-[-2px] transition-transform"
+                sizes="(min-width: 640px) 600px, 100vw"
+                className="h-60 w-full rounded-xl bg-muted transition-transform group-hover:-translate-y-0.5"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/90 text-gray-800 text-xs font-medium hover:bg-white transition-colors"
+                  className="flex items-center gap-1.5 rounded-lg bg-background/90 px-3 py-1.5 text-xs font-medium text-foreground shadow-sm transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                 >
                   <Icon icon="solar:pen-linear" className="h-3.5 w-3.5" />
                   Change
@@ -158,19 +160,19 @@ export function AddUserForm({ successPageId = "add-user-success", callbacks }: P
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="w-full rounded-xl border-2 border-dashed border-gray-200 dark:border-white/[0.08] bg-gray-50/50 dark:bg-white/[0.02] hover:border-primary/40 hover:bg-primary/[0.02] dark:hover:border-primary/30 transition-all duration-200 py-7 flex flex-col items-center justify-center gap-2.5 group"
+              className="group flex w-full flex-col items-center justify-center gap-2.5 rounded-2xl bg-muted/40 py-7 ring-1 ring-dashed ring-zinc-300/70 transition-all duration-200 hover:bg-primary/5 hover:ring-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.08]"
             >
-              <div className="h-10 w-10 rounded-full bg-gray-100 dark:bg-white/[0.05] group-hover:bg-primary/10 dark:group-hover:bg-primary/10 flex items-center justify-center transition-colors">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted transition-colors group-hover:bg-primary/10">
                 <Icon
                   icon="solar:cloud-upload-linear"
-                  className="h-5 w-5 text-gray-400 group-hover:text-primary transition-colors"
+                  className="h-5 w-5 text-muted-foreground transition-colors group-hover:text-primary"
                 />
               </div>
               <div className="text-center">
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">
+                <p className="text-sm font-medium text-muted-foreground transition-colors group-hover:text-primary">
                   Click to upload photo
                 </p>
-                <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   PNG, JPG up to 5MB
                 </p>
               </div>
@@ -184,7 +186,7 @@ export function AddUserForm({ successPageId = "add-user-success", callbacks }: P
             type="submit"
             loading={creating}
             disabled={creating}
-            className="w-full h-11 rounded-xl font-medium text-white transition-all duration-200 shadow-sm hover:shadow-md hover:opacity-90 active:scale-[0.99]"
+            className="h-11 w-full rounded-xl font-medium text-white transition-all duration-200 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-primary/50"
             size="lg"
           >
             {!creating && (

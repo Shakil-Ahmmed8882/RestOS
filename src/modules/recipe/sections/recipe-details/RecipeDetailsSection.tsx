@@ -27,19 +27,19 @@ export function RecipeDetailsSection({ id }: { id: string }) {
         }
       >
         {recipe ? (
-          <article className="mx-auto max-w-3xl space-y-6">
+          <article className="mx-auto max-w-xl space-y-6 rounded-3xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-7">
             {recipe.image ? (
               <BaseImage
                 src={recipe.image}
                 alt={recipe.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 768px"
-                containerClassName="aspect-[16/9] w-full rounded-2xl"
+                containerClassName="aspect-[16/9] w-full rounded-2xl bg-muted"
               />
             ) : null}
 
             <div className="space-y-3">
-              {recipe.category ? <Badge variant="secondary">{recipe.category}</Badge> : null}
+              {recipe.category ? <Badge variant="secondary" className="bg-primary/10 text-primary">{recipe.category}</Badge> : null}
               <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{recipe.title}</h1>
               <p className="text-muted-foreground">{recipe.description}</p>
               <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
@@ -61,8 +61,8 @@ export function RecipeDetailsSection({ id }: { id: string }) {
               </div>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-3">
-              <Card className="p-5 md:col-span-1">
+            <div className="grid gap-4 md:grid-cols-[0.8fr_1.2fr]">
+              <Card className="border-0 bg-muted/40 p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
                 <h2 className="mb-3 font-semibold">Ingredients</h2>
                 <ul className="space-y-2 text-sm">
                   {(recipe.ingredients ?? []).map((ing) => (
@@ -74,7 +74,7 @@ export function RecipeDetailsSection({ id }: { id: string }) {
                 </ul>
               </Card>
 
-              <Card className="p-5 md:col-span-2">
+              <Card className="border-0 bg-muted/40 p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
                 <h2 className="mb-3 font-semibold">Steps</h2>
                 <ol className="space-y-3 text-sm">
                   {(recipe.steps ?? []).map((step, i) => (

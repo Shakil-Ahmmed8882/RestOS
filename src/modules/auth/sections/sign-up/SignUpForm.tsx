@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { ShowIf } from "@/components/common/ShowIf";
 import { useSignUp } from "@/modules/auth/hooks/useSignUp";
 import { AuthInput } from "@/modules/auth/components/AuthInput";
+import { BaseImage } from "@/components/rest-os-ui/images/BaseImage";
 import { useMultipageModalSelector } from "@/components/rest-os-ui/modal/multipage-modal/provider/MultipageModalContext";
 
 export function SignUpForm() {
@@ -13,7 +14,7 @@ export function SignUpForm() {
   const { goTo } = useMultipageModalSelector();
 
   return (
-    <div className="w-full space-y-7 p-8 bg-theme rounded-2xl">
+    <div className="w-full space-y-6 p-1 sm:p-2">
       <div className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight text-foreground">Create account</h1>
         <p className="text-sm text-muted-foreground">Start your RestOS journey today — it&apos;s free.</p>
@@ -43,16 +44,16 @@ export function SignUpForm() {
           {photoPreview ? (
             <div className="space-y-2">
               <div className="relative ">
-                <img
+                <BaseImage
                   src={photoPreview}
                   alt="Profile preview"
-                  className="h-32 w-32 rounded-lg object-cover border border-gray-200 dark:border-gray-800"
+                  className="h-32 w-32 rounded-2xl bg-muted ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
                 />
               </div>
                <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="text-[12px] mt-3 p-3 py-2 rounded-full bg-primary/10  font-medium text-primary hover:underline"
+                className="mt-3 rounded-full bg-primary/10 px-3 py-2 text-[12px] font-medium text-primary transition-colors hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
               >
                 Change photo
               </button>
@@ -61,7 +62,7 @@ export function SignUpForm() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="w-full flex items-center justify-center gap-2 rounded-lg border-2 border-dashed border-gray-200 dark:border-gray-800 px-4 py-6 transition hover:border-primary hover:bg-muted"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-muted/50 px-4 py-6 ring-1 ring-dashed ring-zinc-300/70 transition-colors hover:bg-primary/5 hover:ring-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.08]"
             >
               <Icon icon="solar:cloud-upload-linear" className="h-5 w-5 text-muted-foreground" />
               <span className="text-sm font-medium text-muted-foreground">Upload photo</span>
@@ -81,7 +82,7 @@ export function SignUpForm() {
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
             >
               <Icon icon={showPassword ? "solar:eye-closed-linear" : "solar:eye-linear"} className="h-4 w-4" />
             </button>
@@ -91,7 +92,7 @@ export function SignUpForm() {
           </ShowIf>
         </div>
 
-        <Button type="submit" className="w-full text-white rounded-full" size="lg" loading={registerLoading}>
+        <Button type="submit" className="w-full rounded-full text-white focus-visible:ring-2 focus-visible:ring-primary/50" size="lg" loading={registerLoading}>
           Create account
         </Button>
       </form>
@@ -107,7 +108,7 @@ export function SignUpForm() {
           <button
             type="button"
             onClick={() => goTo("sign-in", { transition: "slide-right" })}
-            className="font-medium text-primary hover:underline"
+            className="rounded-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             Sign in
           </button>

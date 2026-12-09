@@ -36,7 +36,7 @@ export function UserProfileHomeLayout() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-3 sm:gap-4">
           {/* Main column */}
           <div className="space-y-3 sm:space-y-4 min-w-0">
-            <div className="rounded-2xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] p-4 sm:p-5">
+            <div className="rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-5">
               <ProfileHeaderSection
                 user={user}
                 stats={stats}
@@ -47,7 +47,7 @@ export function UserProfileHomeLayout() {
             <ProfileHighlightsRow highlights={highlights} onAdd={() => setEditOpen(true)} />
 
             {/* Tabs + content live in one shared panel */}
-            <div className="rounded-2xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] p-4 sm:p-5">
+            <div className="rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-5">
               <ProfileTabsStrip active={activeTab} stats={stats} onChange={setActiveTab} />
               <div className="pt-4">
                 <ProfileTabContent key={activeTab} tab={activeTab} />
@@ -92,7 +92,7 @@ function CompletenessCard({ user, onEdit }: { user: any; onEdit: () => void }) {
   if (pct === 100) return null;
 
   return (
-    <section className="rounded-2xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] p-4">
+    <section className="rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-sm font-semibold tracking-tight text-foreground">Complete profile</h2>
         <span className="text-xs font-semibold text-primary tabular-nums">{pct}%</span>
@@ -128,12 +128,12 @@ function CompletenessCard({ user, onEdit }: { user: any; onEdit: () => void }) {
 
 function ProfileNotFound({ onRetry }: { onRetry: () => void }) {
   return (
-    <div className="rounded-2xl bg-white dark:bg-zinc-900/60 p-10 text-center space-y-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+    <div className="space-y-4 rounded-2xl bg-card p-10 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
       <Icon icon="solar:user-cross-linear" className="size-12 mx-auto text-muted-foreground/60" />
       <div>
         <h3 className="text-lg font-semibold text-foreground">Profile unavailable</h3>
         <p className="text-sm text-muted-foreground mt-1">
-          We couldn't load your profile. Sign in again or retry.
+          We couldn&apos;t load your profile. Sign in again or retry.
         </p>
       </div>
       <BaseButton intent="primary" size="sm" className="rounded-full px-5" onClick={onRetry}>

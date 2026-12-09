@@ -1,5 +1,5 @@
 import { Icon } from "@iconify/react";
-import { Input } from "@/components/ui/input";
+import { BaseInput } from "@/components/rest-os-ui/forms/BaseInput";
 
 type Props = {
   value: string;
@@ -12,7 +12,7 @@ export function FoodSearchBar(props: Props) {
   return (
     <div className="relative">
       <Icon icon="solar:magnifer-linear" className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-      <Input
+      <BaseInput
         placeholder="Search foods..."
         value={value}
         onChange={(e) => onChange(e.target.value)}

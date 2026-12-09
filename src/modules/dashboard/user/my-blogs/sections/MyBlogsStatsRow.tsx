@@ -32,7 +32,7 @@ export function MyBlogsStatsRow({ blogs }: Props) {
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="rounded-2xl bg-white p-4 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]"
+          className="min-h-[142px] rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-5"
         >
           <div className="flex items-center justify-between">
             <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
@@ -40,7 +40,7 @@ export function MyBlogsStatsRow({ blogs }: Props) {
             </p>
             <Icon icon={stat.icon} className="h-4 w-4 text-primary" />
           </div>
-          <p className="mt-2 text-2xl font-bold tabular-nums tracking-tight text-foreground">
+          <p className="mt-5 text-2xl font-bold tabular-nums tracking-tight text-foreground">
             {stat.value}
           </p>
         </div>

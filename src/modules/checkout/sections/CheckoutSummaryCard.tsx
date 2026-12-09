@@ -28,7 +28,7 @@ export function CheckoutSummaryCard(props: Props) {
         : "Pay securely";
 
   return (
-    <aside className="space-y-4 self-start rounded-2xl bg-white p-6 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+    <aside className="space-y-4 self-start rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
       <div>
         <h2 className="text-sm font-semibold tracking-tight">Order summary</h2>
         <p className="mt-1 text-xs text-muted-foreground">
@@ -36,7 +36,7 @@ export function CheckoutSummaryCard(props: Props) {
         </p>
       </div>
 
-      <Separator />
+      <Separator className="bg-muted" />
 
       <div className="space-y-2 text-sm">
         <div className="flex items-center justify-between">
@@ -49,7 +49,7 @@ export function CheckoutSummaryCard(props: Props) {
         </div>
       </div>
 
-      <Separator />
+      <Separator className="bg-muted" />
 
       <div className="flex items-end justify-between">
         <span className="text-sm font-semibold">Total</span>
@@ -61,7 +61,7 @@ export function CheckoutSummaryCard(props: Props) {
       <Button
         type="button"
         size="lg"
-        className="w-full"
+        className="w-full focus-visible:ring-2 focus-visible:ring-primary/50"
         onClick={run}
         disabled={isLoading || items.length === 0}
       >
@@ -82,7 +82,7 @@ export function CheckoutSummaryCard(props: Props) {
       </Button>
 
       <ShowIf condition={multiOrder}>
-        <div className="flex gap-2 rounded-xl bg-primary/5 p-3 text-xs text-primary">
+        <div className="flex gap-2 rounded-xl bg-primary/10 p-3 text-xs text-primary">
           <Icon icon="solar:info-circle-bold-duotone" className="mt-0.5 h-4 w-4 shrink-0" />
           <p>
             Each item is paid separately. You’ll start with the first one — finish the rest

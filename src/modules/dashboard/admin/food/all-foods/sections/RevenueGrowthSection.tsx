@@ -40,7 +40,7 @@ export function RevenueGrowthSection(props: Props) {
   }, [foods]);
 
   return (
-    <div className="rounded-2xl p-5 sm:p-6 bg-white dark:bg-zinc-900/60 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+    <div className="rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
       <div className="flex items-start justify-between gap-3 flex-wrap mb-4">
         <div>
           <h3 className="text-sm font-semibold text-foreground">
@@ -55,7 +55,7 @@ export function RevenueGrowthSection(props: Props) {
             <span className="h-2 w-2 rounded-full bg-primary" />
             Revenue
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-white/[0.06] text-foreground">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-foreground">
             <Icon icon="solar:calendar-linear" className="h-3.5 w-3.5" />
             Last 7 months
           </span>

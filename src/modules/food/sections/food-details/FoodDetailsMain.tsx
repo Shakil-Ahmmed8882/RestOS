@@ -49,9 +49,9 @@ export function FoodDetailsMain({ id }: { id: string }) {
   return (
     <CustomSuspense isLoading={isLoading} fallback={<FoodDetailsSkeleton />}>
       {food ? (
-        <div className="grid gap-10 md:grid-cols-2">
+        <div className="grid gap-6 rounded-3xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] md:grid-cols-2 md:gap-10 md:p-8">
           {/* Image Section */}
-          <div className="relative">
+          <div className="relative overflow-hidden rounded-2xl bg-muted">
             <BaseImage
               src={displayImage}
               alt={displayName}
@@ -74,7 +74,7 @@ export function FoodDetailsMain({ id }: { id: string }) {
                   {food.foodCategory || "Uncategorized"}
                 </Badge>
                 {food.discountPercent > 0 && (
-                  <Badge variant="destructive" className="text-sm">
+                  <Badge variant="secondary" className="bg-primary/10 text-sm text-primary">
                     {food.discountPercent}% OFF
                   </Badge>
                 )}
@@ -84,7 +84,7 @@ export function FoodDetailsMain({ id }: { id: string }) {
                 <button
                   type="button"
                   onClick={() => setShareOpen(true)}
-                  className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-silk-with-hover text-xs font-medium text-foreground hover:text-primary transition-colors"
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-silk-with-hover px-3.5 text-xs font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                   aria-label="Share this dish"
                 >
                   <Icon icon="solar:share-linear" className="h-3.5 w-3.5" />
@@ -94,7 +94,7 @@ export function FoodDetailsMain({ id }: { id: string }) {
             </div>
 
             {/* Rating and Meta Info */}
-            <div className="flex flex-wrap items-center gap-4 pb-4 border-b">
+            <div className="flex flex-wrap items-center gap-4 pb-4 shadow-[inset_0_-1px_0_0_rgba(24,24,27,0.08)] dark:shadow-[inset_0_-1px_0_0_rgba(255,255,255,0.06)]">
               {displayRating > 0 && (
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1">
@@ -102,7 +102,7 @@ export function FoodDetailsMain({ id }: { id: string }) {
                       <Icon
                         key={i}
                         icon="solar:star-bold"
-                        className={`h-4 w-4 ${i < Math.round(displayRating) ? "text-yellow-500" : "text-gray-300"}`}
+                        className={`h-4 w-4 ${i < Math.round(displayRating) ? "text-primary" : "text-muted-foreground/30"}`}
                       />
                     ))}
                   </div>
@@ -130,7 +130,7 @@ export function FoodDetailsMain({ id }: { id: string }) {
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Tags</p>
                   <div className="flex flex-wrap gap-2">
                     {food.tags.map((tag) => (
-                      <Badge key={tag} variant="outline" className="text-xs">
+                  <Badge key={tag} variant="secondary" className="bg-muted text-xs text-muted-foreground">
                         {tag}
                       </Badge>
                     ))}
@@ -161,19 +161,19 @@ export function FoodDetailsMain({ id }: { id: string }) {
             {(food.isVeg || food.isSpicy || food.isGlutenFree) && (
               <div className="flex flex-wrap gap-2">
                 {food.isVeg && (
-                  <Badge className="bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-200">
+                  <Badge className="bg-emerald-500/10 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300">
                     <Icon icon="solar:leaf-linear" className="mr-1 h-3 w-3" />
                     Vegetarian
                   </Badge>
                 )}
                 {food.isSpicy && (
-                  <Badge className="bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200">
+                  <Badge className="bg-primary/10 text-primary">
                     <Icon icon="solar:fire-linear" className="mr-1 h-3 w-3" />
                     Spicy
                   </Badge>
                 )}
                 {food.isGlutenFree && (
-                  <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-200">
+                  <Badge className="bg-emerald-500/10 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300">
                     <Icon icon="solar:leaf-linear" className="mr-1 h-3 w-3" />
                     Gluten Free
                   </Badge>
@@ -184,14 +184,14 @@ export function FoodDetailsMain({ id }: { id: string }) {
             {/* Stock Info */}
             {food.quantity && (
               <div className="text-sm">
-                <span className={food.quantity > 0 ? "text-green-600 dark:text-green-400" : "text-red-600"}>
+                <span className={food.quantity > 0 ? "rounded-full bg-emerald-500/10 px-2 py-1 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300" : "text-muted-foreground"}>
                   {food.quantity > 0 ? `${food.quantity} in stock` : "Out of stock"}
                 </span>
               </div>
             )}
 
             {/* Price and Actions */}
-            <div className="space-y-4 pt-4 border-t">
+            <div className="space-y-4 pt-4 shadow-[inset_0_1px_0_0_rgba(24,24,27,0.08)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
               {/* Price */}
               <div className="flex items-baseline gap-3">
                 <span className="text-4xl font-bold">৳{food.price.toFixed(2)}</span>
@@ -204,7 +204,7 @@ export function FoodDetailsMain({ id }: { id: string }) {
 
               {/* Quantity Selector */}
               <div className="flex items-center gap-4">
-                <div className="flex items-center rounded-lg border bg-background">
+                <div className="flex items-center rounded-lg bg-background ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
                   <Button
                     variant="ghost"
                     size="sm"
@@ -234,7 +234,7 @@ export function FoodDetailsMain({ id }: { id: string }) {
                   size="lg"
                   onClick={handleAddToCart}
                   disabled={food.quantity <= 0}
-                  className="text-white"
+                  className="w-full focus-visible:ring-2 focus-visible:ring-primary/50"
                 >
                   <Icon icon="solar:bag-3-linear" className="mr-2 h-5 w-5" />
                   Add to Cart

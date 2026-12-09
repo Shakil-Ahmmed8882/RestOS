@@ -17,14 +17,14 @@ export function CommentsHeader() {
       <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
         Comments ({formatCount(total)})
       </h2>
-      <div className="inline-flex rounded-full bg-silk-with-hover p-1 text-xs">
+      <div className="inline-flex rounded-full bg-muted p-1 text-xs ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
         <button
           type="button"
           onClick={() => setSort("popular")}
-          className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full transition-colors ${
+          className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
             sort === "popular"
-              ? "bg-white dark:bg-zinc-900 text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
-              : "text-muted-foreground"
+              ? "bg-card text-foreground shadow-sm ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
+              : "text-muted-foreground hover:text-foreground"
           }`}
         >
           <Icon icon="solar:graph-up-linear" className="h-3.5 w-3.5" />
@@ -33,10 +33,10 @@ export function CommentsHeader() {
         <button
           type="button"
           onClick={() => setSort("newest")}
-          className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full transition-colors ${
+          className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
             sort === "newest"
-              ? "bg-white dark:bg-zinc-900 text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
-              : "text-muted-foreground"
+              ? "bg-card text-foreground shadow-sm ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
+              : "text-muted-foreground hover:text-foreground"
           }`}
         >
           <Icon icon="solar:notebook-bookmark-linear" className="h-3.5 w-3.5" />

@@ -25,7 +25,7 @@ export function TopSellingCard(props: Props) {
     <button
       type="button"
       onClick={() => onClick?.(food)}
-      className="group relative shrink-0 w-[220px] sm:w-[240px] rounded-2xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] shadow-[0_1px_3px_rgba(0,0,0,0.05)] overflow-hidden text-left transition-all hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]"
+      className="group relative w-[220px] shrink-0 overflow-hidden rounded-2xl bg-card text-left ring-1 ring-zinc-200/60 transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.04] sm:w-[240px]"
     >
       <div className="relative h-[140px] overflow-hidden">
         <BaseImage
@@ -43,7 +43,7 @@ export function TopSellingCard(props: Props) {
           </span>
         )}
         <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/55 backdrop-blur px-2 py-0.5 text-[10px] font-semibold !text-white">
-          <Icon icon="solar:star-bold" className="h-3 w-3 text-amber-300" />
+          <Icon icon="solar:star-bold" className="h-3 w-3 text-primary" />
           {rating.toFixed(1)}
         </span>
       </div>

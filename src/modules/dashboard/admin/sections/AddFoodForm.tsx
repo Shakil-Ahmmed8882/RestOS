@@ -7,8 +7,8 @@ import { z } from "zod";
 import { toast } from "sonner";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { BaseInput } from "@/components/rest-os-ui/forms/BaseInput";
+import { BaseTextarea } from "@/components/rest-os-ui/forms/BaseTextarea";
 import { Label } from "@/components/ui/label";
 import { ShowIf } from "@/components/common/ShowIf";
 import { useCreateFoodMutation, useUpdateFoodMutation } from "@/redux/featureApi/foodApi";
@@ -51,22 +51,22 @@ export function AddFoodForm({ initial, foodId }: { initial?: Partial<Form>; food
   };
 
   return (
-    <Card className="max-w-2xl p-6">
+    <Card className="max-w-2xl rounded-3xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-7">
       <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4">
         <div className="space-y-1.5">
           <Label htmlFor="name">Name</Label>
-          <Input id="name" {...register("name")} />
+          <BaseInput id="name" {...register("name")} />
           <ShowIf condition={!!errors.name}><p className="text-xs text-destructive">{errors.name?.message}</p></ShowIf>
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="description">Description</Label>
-          <Textarea id="description" rows={3} {...register("description")} />
+          <BaseTextarea id="description" rows={3} {...register("description")} />
           <ShowIf condition={!!errors.description}><p className="text-xs text-destructive">{errors.description?.message}</p></ShowIf>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="price">Price ($)</Label>
-            <Input id="price" type="number" step="0.01" {...register("price")} />
+            <BaseInput id="price" type="number" step="0.01" {...register("price")} />
             <ShowIf condition={!!errors.price}><p className="text-xs text-destructive">{errors.price?.message}</p></ShowIf>
           </div>
           <div className="space-y-1.5">
@@ -74,7 +74,7 @@ export function AddFoodForm({ initial, foodId }: { initial?: Partial<Form>; food
             <select
               id="category"
               {...register("category")}
-              className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-11 w-full rounded-xl bg-silk-with-hover px-3.5 text-sm text-foreground ring-1 ring-zinc-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.06]"
             >
               <option value="">Select a category</option>
               {categories.map((c) => (
@@ -86,10 +86,10 @@ export function AddFoodForm({ initial, foodId }: { initial?: Partial<Form>; food
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="image">Image URL</Label>
-          <Input id="image" placeholder="https://…" {...register("image")} />
+          <BaseInput id="image" placeholder="https://…" {...register("image")} />
         </div>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" {...register("available")} className="h-4 w-4 rounded border-input" />
+          <input type="checkbox" {...register("available")} className="h-4 w-4 rounded border-input accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50" />
           Available for ordering
         </label>
         <Button type="submit" loading={creating || updating} size="lg">

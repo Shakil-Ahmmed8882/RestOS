@@ -39,7 +39,7 @@ export function PendingBlogsStripSection({search}: {search: string}) {
   return (
 
     <ShowIf condition={!search.trim()}>
-    <section className="mt-6 rounded-2xl bg-primary/5 dark:bg-[#121212] p-4 sm:p-5">
+    <section className="mt-6 rounded-2xl bg-silk p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-5">
       <div className="flex items-center justify-between gap-3 flex-wrap mb-3">
         <div className="flex items-center gap-2">
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -84,7 +84,7 @@ export function PendingBlogsStripSection({search}: {search: string}) {
 
 function PendingCard({ blog }: { blog: BlogItem }) {
   return (
-    <div className="group relative shrink-0 w-[260px] sm:w-[300px] rounded-2xl bg-theme ring-1 ring-zinc-200/60 dark:ring-white/[0.04] shadow-[0_1px_3px_rgba(0,0,0,0.05)] overflow-hidden">
+    <div className="group relative w-[260px] shrink-0 overflow-hidden rounded-2xl bg-card shadow-sm ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:w-[300px]">
       <div className="relative h-[110px] overflow-hidden">
         <BaseImage
           src={blog?.image}
@@ -112,11 +112,11 @@ function PendingCard({ blog }: { blog: BlogItem }) {
 
 function PendingCardSkeleton() {
   return (
-    <div className="shrink-0 w-[260px] sm:w-[300px] rounded-2xl bg-background ring-1 ring-zinc-200/60 dark:ring-white/[0.04] overflow-hidden">
-      <div className="h-[110px] w-full bg-zinc-100 dark:bg-zinc-800 animate-pulse" />
-      <div className="p-3 space-y-2">
-        <div className="h-3 w-4/5 bg-zinc-100 dark:bg-zinc-800 rounded animate-pulse" />
-        <div className="h-3 w-3/5 bg-zinc-100 dark:bg-zinc-800 rounded animate-pulse" />
+    <div className="w-[260px] shrink-0 overflow-hidden rounded-2xl bg-card ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:w-[300px]">
+      <div className="h-[110px] w-full animate-pulse bg-muted" />
+      <div className="space-y-2 p-3">
+        <div className="h-3 w-4/5 animate-pulse rounded bg-muted" />
+        <div className="h-3 w-3/5 animate-pulse rounded bg-muted" />
       </div>
     </div>
   );

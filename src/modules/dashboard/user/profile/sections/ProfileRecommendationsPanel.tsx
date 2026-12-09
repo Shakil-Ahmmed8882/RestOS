@@ -14,13 +14,13 @@ export function ProfileRecommendationsPanel(props: Props) {
   const items = (recommendations ?? []).slice(0, 4);
 
   return (
-    <section className="rounded-2xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] p-4">
+    <section className="rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-sm font-semibold tracking-tight text-foreground">Suggested</h2>
         <ShowIf condition={items.length > 0}>
           <button
             type="button"
-            className="text-xs font-medium text-primary hover:text-primary/80 transition-colors cursor-pointer"
+            className="cursor-pointer rounded text-xs font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             See all
           </button>
@@ -61,7 +61,7 @@ function RecommendationRow({ rec }: { rec: ProfileRecommendation }) {
       </div>
       <button
         type="button"
-        className="text-[11px] font-semibold text-primary px-2 py-1 rounded-full hover:bg-primary/10 transition-colors shrink-0"
+        className="shrink-0 rounded-full px-2 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
       >
         Follow
       </button>

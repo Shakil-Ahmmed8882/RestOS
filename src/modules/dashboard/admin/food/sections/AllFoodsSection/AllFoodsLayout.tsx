@@ -72,7 +72,7 @@ function AllFoodsInner() {
           </div>
           <Button
             onClick={() => setAddFoodOpen(true)}
-            className="rounded-full text-white whitespace-nowrap"
+            className="whitespace-nowrap rounded-full text-white focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <Icon icon="solar:plus-circle-linear" className="h-5 w-5 mr-2" />
             Add Food
@@ -82,7 +82,7 @@ function AllFoodsInner() {
         {isLoading ? (
           <FoodGridSkeleton />
         ) : foods.length === 0 ? (
-          <div className="bg-white dark:bg-zinc-900/50 rounded-xl p-12 text-center">
+          <div className="rounded-2xl bg-card p-12 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
             <Icon
               icon="solar:bag-linear"
               className="h-16 w-16 mx-auto mb-3 opacity-40"

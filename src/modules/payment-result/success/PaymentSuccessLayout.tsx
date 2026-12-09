@@ -57,12 +57,12 @@ export function PaymentSuccessLayout() {
     : null;
 
   return (
-    <div className="relative min-h-screen bg-white dark:bg-[#0f0f0f] overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden bg-background">
 
       {/* Ambient glow — top centre */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-emerald-400/10 blur-[120px] dark:bg-emerald-500/8"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-primary/5 blur-[120px]"
       />
 
       <div className="relative mx-auto flex min-h-screen max-w-lg flex-col items-center justify-center px-6 py-20">
@@ -100,7 +100,7 @@ export function PaymentSuccessLayout() {
           animate="show"
           className="mb-8 text-center text-[15px] leading-relaxed text-muted-foreground"
         >
-          Your order is in the kitchen. We'll keep you updated as it moves
+          Your order is in the kitchen. We&apos;ll keep you updated as it moves
           along.
         </motion.p>
 
@@ -110,10 +110,10 @@ export function PaymentSuccessLayout() {
           variants={fadeUp}
           initial="hidden"
           animate="show"
-          className="mb-8 w-full rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] overflow-hidden"
+          className="mb-8 w-full overflow-hidden rounded-3xl bg-card ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
         >
           {/* Status row */}
-          <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-100 dark:border-white/[0.04]">
+          <div className="flex items-center justify-between bg-muted/40 px-5 py-4">
             <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Status
             </span>
@@ -125,7 +125,7 @@ export function PaymentSuccessLayout() {
 
           {/* Transaction ID row */}
           {shortTxn && (
-            <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-100 dark:border-white/[0.04]">
+            <div className="relative flex items-center justify-between px-5 py-4 after:absolute after:inset-x-5 after:bottom-0 after:h-px after:bg-muted">
               <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Transaction
               </span>
@@ -156,14 +156,14 @@ export function PaymentSuccessLayout() {
         >
           <Link
             href="/user/dashboard/purchasedList"
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 active:opacity-80"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:opacity-80"
           >
             <Icon icon="solar:bag-check-bold-duotone" className="h-4.5 w-4.5" />
             View my purchases
           </Link>
           <Link
             href="/food"
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-zinc-100 px-6 text-[15px] font-semibold text-foreground transition-colors hover:bg-zinc-200 dark:bg-zinc-800/60 dark:hover:bg-zinc-800"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-muted px-6 text-[15px] font-semibold text-foreground transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             Browse more food
           </Link>

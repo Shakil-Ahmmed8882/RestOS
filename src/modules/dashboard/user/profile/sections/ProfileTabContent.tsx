@@ -60,7 +60,7 @@ export function ProfileTabContent(props: Props) {
   if (!items.length) {
     const copy = EMPTY_COPY[tab];
     return (
-      <div className="rounded-xl bg-silk-with-hover px-6 py-10 text-center">
+      <div className="flex min-h-[190px] flex-col items-center justify-center rounded-xl bg-silk-with-hover px-6 py-10 text-center">
         <span className="inline-flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary mb-2.5">
           <Icon icon={copy.icon} className="size-5" />
         </span>

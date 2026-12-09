@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useRequireAuth } from "../hooks/useRequireAuth";
 import { useCommentsSelector } from "../context/CommentsContext";
+import { BaseTextarea } from "@/components/rest-os-ui/forms/BaseTextarea";
+import { BaseImage } from "@/components/rest-os-ui/images/BaseImage";
 
 type Props = {
   placeholder?: string;
@@ -103,7 +105,7 @@ export function CommentComposer(props: Props) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl bg-silk p-3 sm:p-4 space-y-3"
+      className="space-y-3 rounded-2xl bg-card p-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-4"
     >
       <div className="flex items-start gap-3">
         <Avatar className="h-10 w-10 flex-shrink-0">
@@ -113,13 +115,13 @@ export function CommentComposer(props: Props) {
           </AvatarFallback>
         </Avatar>
 
-        <textarea
+        <BaseTextarea
           value={value}
           onChange={(e) => setValue(e.target.value)}
           rows={2}
           autoFocus={autoFocus}
           placeholder={placeholder}
-          className="flex-1 min-h-[44px] resize-none bg-transparent border-0 outline-none focus:ring-0 text-[15px] text-foreground placeholder:text-muted-foreground/70 py-2"
+          className="min-h-[44px] flex-1 border-0 bg-transparent py-2 text-[15px] text-foreground outline-none placeholder:text-muted-foreground/70 focus:ring-0 focus-visible:ring-2 focus-visible:ring-primary/50"
           onKeyDown={(e) => {
             if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
               void handleSubmit(e as unknown as React.FormEvent);
@@ -129,11 +131,11 @@ export function CommentComposer(props: Props) {
       </div>
 
       {preview && (
-        <div className="relative w-full max-w-[300px] ml-[52px] overflow-hidden rounded-2xl ring-1 ring-zinc-200/60 dark:ring-white/[0.06]">
-          <img
+        <div className="relative ml-[52px] aspect-[4/3] w-full max-w-[300px] overflow-hidden rounded-2xl ring-1 ring-zinc-200/60 dark:ring-white/[0.06]">
+          <BaseImage
             src={preview}
             alt="attachment preview"
-            className="block w-full max-h-[280px] object-cover"
+            className="h-full w-full"
           />
           <button
             type="button"
@@ -150,7 +152,7 @@ export function CommentComposer(props: Props) {
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-medium text-primary bg-primary/10 hover:bg-primary/15 transition-colors"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary/10 px-3.5 text-xs font-medium text-primary transition-colors hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           title="Attach image"
         >
           <Icon icon="solar:gallery-add-linear" className="h-4 w-4" />
@@ -167,7 +169,7 @@ export function CommentComposer(props: Props) {
         <button
           type="submit"
           disabled={submitting || (!value.trim() && !file)}
-          className="inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-primary text-white text-sm font-semibold shadow-sm shadow-primary/30 disabled:opacity-60 hover:bg-primary/90 transition-colors"
+          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm shadow-primary/20 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60"
         >
           {submitting ? (
             <>

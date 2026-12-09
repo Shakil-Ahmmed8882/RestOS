@@ -26,9 +26,9 @@ export function SavedFoodCard({ row }: Props) {
   const discounted = discountPercent > 0 ? price * (1 - discountPercent / 100) : price;
 
   return (
-    <article className="group overflow-hidden rounded-2xl bg-white ring-1 ring-zinc-200/60 transition-shadow hover:ring-primary/30 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
-      <Link href={`/food-details/${f._id}`} className="block">
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800/40">
+    <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.03] ring-1 ring-zinc-200/60 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md hover:shadow-zinc-900/10 dark:ring-white/[0.04] dark:shadow-black/20">
+      <Link href={`/food-details/${f._id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60">
+        <div className="relative h-36 w-full overflow-hidden bg-muted ring-1 ring-inset ring-zinc-950/10 dark:ring-white/10">
           <BaseImage
             src={f?.foodImage ?? ""}
             alt={f?.foodName ?? "Saved food"}
@@ -39,7 +39,7 @@ export function SavedFoodCard({ row }: Props) {
             {f?.foodCategory ?? "Food"}
           </span>
           {discountPercent > 0 && (
-            <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 backdrop-blur">
+            <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700/80 backdrop-blur dark:text-emerald-300/80">
               -{Math.round(discountPercent)}%
             </span>
           )}
@@ -49,7 +49,7 @@ export function SavedFoodCard({ row }: Props) {
       <div className="space-y-3 p-4">
         <Link
           href={`/food-details/${f._id}`}
-          className="line-clamp-2 block text-sm font-semibold text-foreground transition-colors hover:text-primary"
+          className="line-clamp-2 block rounded-sm text-sm font-semibold text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           {f?.foodName ?? "Untitled"}
         </Link>

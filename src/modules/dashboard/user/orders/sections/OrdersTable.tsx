@@ -35,7 +35,7 @@ function formatDate(iso?: string | null) {
 
 const STATUS: Record<MyOrder["status"], { label: string; chip: string; dot: string }> = {
   pending:   { label: "Pending",   chip: "bg-primary/10 text-primary",                                          dot: "bg-primary" },
-  confirmed: { label: "Purchased", chip: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",            dot: "bg-emerald-500" },
+  confirmed: { label: "Purchased", chip: "bg-emerald-500/10 text-emerald-700/80 dark:text-emerald-300/80", dot: "bg-emerald-500/70" },
   canceled:  { label: "Cancelled", chip: "bg-zinc-100 text-muted-foreground dark:bg-white/[0.06]",              dot: "bg-zinc-400" },
 };
 
@@ -120,7 +120,7 @@ function OrderRow({ row, onPay, paying, payingId }: OrderRowProps) {
   const isThisRowPaying = paying && payingId === row._id;
 
   return (
-    <tr className="group border-b border-zinc-100 transition-colors hover:bg-zinc-50/60 dark:border-white/[0.04] dark:hover:bg-zinc-800/30">
+    <tr className="group border-b border-zinc-200/50 transition-colors hover:bg-muted/50 dark:border-white/[0.04]">
       {/* Food */}
       <td className="px-5 py-4">
         <div className="flex items-center gap-3">
@@ -165,7 +165,7 @@ function OrderRow({ row, onPay, paying, payingId }: OrderRowProps) {
             variant="ghost"
             disabled={isThisRowPaying}
             onClick={() => onPay(row._id)}
-            className="h-7 gap-1.5 px-2.5 text-xs text-primary hover:bg-primary/10 hover:text-primary"
+            className="h-7 gap-1.5 px-2.5 text-xs text-primary hover:bg-primary/10 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <ShowIf
               condition={isThisRowPaying}
@@ -185,7 +185,7 @@ function OrderRow({ row, onPay, paying, payingId }: OrderRowProps) {
             asChild
             size="sm"
             variant="ghost"
-            className="h-7 gap-1.5 px-2.5 text-xs text-muted-foreground hover:text-primary"
+            className="h-7 gap-1.5 px-2.5 text-xs text-muted-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <Link href={`/food-details/${foodId}`}>
               <Icon icon="solar:restart-bold-duotone" className="h-3.5 w-3.5" />
@@ -229,7 +229,7 @@ export function OrdersTable(props: Props) {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] text-sm">
           <thead>
-            <tr className="border-b border-zinc-100 bg-zinc-50/80 dark:border-white/[0.04] dark:bg-zinc-900/40">
+            <tr className="border-b border-zinc-200/50 bg-muted/60 dark:border-white/[0.04]">
               {["Food", "Qty", "Unit price", "Total", "Status", "Payment", "Placed", ""].map((h) => (
                 <th
                   key={h}
@@ -240,7 +240,7 @@ export function OrdersTable(props: Props) {
               ))}
             </tr>
           </thead>
-          <tbody className="bg-white dark:bg-zinc-900/20">
+          <tbody className="bg-card">
             <CustomSuspense
               isLoading={isLoading || isFetching}
               fallback={<TableRowSkeleton />}
@@ -270,7 +270,7 @@ export function OrdersTable(props: Props) {
 
       {/* Pagination */}
       <ShowIf condition={totalPages > 1}>
-        <div className="flex items-center justify-between border-t border-zinc-100 px-5 py-3 dark:border-white/[0.04]">
+        <div className="flex items-center justify-between px-5 py-3 shadow-[inset_0_1px_0_hsl(var(--muted-foreground)/0.12)]">
           <p className="text-xs text-muted-foreground">
             Page {page} of {totalPages}
             {meta?.total ? ` · ${meta.total} orders` : ""}

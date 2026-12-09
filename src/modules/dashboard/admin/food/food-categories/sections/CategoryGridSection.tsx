@@ -73,7 +73,7 @@ function CategoryGridSectionInner(props: Props) {
       {showInitialSkeleton && <CategoryGridSkeleton count={9} />}
 
       {isEmpty && (
-        <div className="rounded-2xl bg-white dark:bg-zinc-900/60 p-12 text-center">
+        <div className="rounded-2xl bg-card p-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-12">
           <Icon
             icon="solar:folder-with-files-linear"
             className="h-12 w-12 mx-auto mb-3 text-muted-foreground/40"

@@ -19,7 +19,7 @@ function UserAnalyticsSkeleton() {
       {Array.from({ length: 4 }).map((_, i) => (
         <div
           key={i}
-          className="rounded-xl bg-white dark:bg-zinc-900/50 px-4 py-3 flex items-center gap-3"
+          className="flex items-center gap-3 rounded-2xl bg-card px-4 py-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
         >
           <BaseSkeleton className="h-10 w-10 shrink-0 rounded-lg" />
           <div className="min-w-0 flex-1 space-y-1.5">
@@ -62,32 +62,32 @@ function UserAnalyticsContent({ response }: { response: unknown }) {
       label: "Total Users",
       value: totalUsers,
       icon: "solar:users-group-rounded-bold-duotone",
-      color: "hsl(336 100% 63%)",
+      color: "hsl(var(--primary))",
     },
     {
       label: "Administrators",
       value: adminCount,
       icon: "solar:shield-user-bold-duotone",
-      color: "hsl(336 100% 71%)",
+      color: "hsl(var(--primary) / 0.8)",
     },
     {
       label: "Regular Users",
       value: userCount,
       icon: "solar:user-bold-duotone",
-      color: "hsl(336 100% 80%)",
+      color: "hsl(var(--primary) / 0.65)",
     },
     {
       label: "Active Users",
       value: activeCount,
       icon: "solar:check-circle-bold-duotone",
-      color: "#10b981",
+      color: "hsl(142 71% 45% / 0.65)",
     },
   ];
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 mb-6">
       {stats.map((stat) => (
-        <div key={stat.label} className="rounded-xl bg-white dark:bg-zinc-900/50 px-4 py-3 flex items-center gap-3">
+        <div key={stat.label} className="flex items-center gap-3 rounded-2xl bg-card px-4 py-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
           <div
             className="grid h-10 w-10 shrink-0 place-items-center rounded-lg"
             style={{

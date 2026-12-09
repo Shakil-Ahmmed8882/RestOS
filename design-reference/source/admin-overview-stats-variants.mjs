@@ -1,0 +1,9 @@
+const pink='hsl(336 100% 63%)';
+const items=['Total Orders','Confirmed','Pending','Total Users','Menu Items','Avg Rating','Total Revenue','Engagement'];
+const row=(className)=>`<main class="${className}">${items.map((x,i)=>`<article><span>${x}</span><b>—</b><i>${['▣','✓','◷','♧','◇','☆','$','⌁'][i]}</i></article>`).join('')}</main>`;
+const variants=[
+ {name:'Eight metric grid',html:row('grid'),css:`.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article{position:relative;padding:15px;background:white;border-radius:16px;box-shadow:0 0 0 1px #e7e7e7}span{font-size:10px;color:#777}b{display:block;font-size:24px;margin-top:17px}i{position:absolute;right:13px;top:13px;color:${pink};font-style:normal}`},
+ {name:'Two tier summaries',html:row('two'),css:`.two{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.two article{display:flex;align-items:center;justify-content:space-between;padding:13px;background:#fafaf7;border-radius:13px}.two span{font-size:9px;color:#777}.two b{font-size:19px}.two i{color:${pink};font-style:normal}`},
+ {name:'Label led list',html:row('list'),css:`.list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.list article{display:grid;grid-template-columns:1fr auto 22px;align-items:center;gap:10px;padding:11px 14px;background:white;border-radius:12px;box-shadow:0 0 0 1px #e7e7e7}.list b{font-size:17px}.list i{color:${pink};font-style:normal;text-align:right}`},
+];
+export default {section:'admin-overview-stats',title:'Admin overview: platform totals',note:'Eight AnalyticsMatrix metrics are source-owned. Live API totals are unavailable and shown as dashes.',frame:{width:1000,height:380},cols:2,accent:pink,base:`*{box-sizing:border-box}body{margin:0;padding:22px;background:#fff;color:#191919;font-family:Inter,system-ui,Arial}`,variants};

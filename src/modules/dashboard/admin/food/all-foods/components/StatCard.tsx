@@ -15,7 +15,7 @@ export function StatCard(props: Props) {
   const positive = (delta ?? 0) >= 0;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl p-5 bg-white dark:bg-zinc-900/60 shadow-[0_1px_3px_rgba(0,0,0,0.06)] ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+    <div className="relative overflow-hidden rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
       {/* soft primary corner glow — lifts the card off a white background
          without resorting to a hard border or heavy shadow. */}
       <div

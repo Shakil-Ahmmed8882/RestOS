@@ -17,7 +17,7 @@ export function PurchasesPagination(props: Props) {
   if (totalPages <= 1) return null;
 
   return (
-    <div className="flex items-center justify-between rounded-2xl bg-white px-4 py-3 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+    <div className="flex items-center justify-between rounded-2xl bg-card px-4 py-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
       <p className="text-xs text-muted-foreground tabular-nums">
         Page {page} of {totalPages}
       </p>

@@ -26,7 +26,7 @@ export function CategoryCard(props: Props) {
   if (!category) return null;
 
   return (
-    <div className="group relative rounded-2xl overflow-hidden bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] shadow-[0_1px_3px_rgba(0,0,0,0.05)] transition-all hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]">
+    <div className="group relative overflow-hidden rounded-2xl bg-card ring-1 ring-zinc-200/60 transition-shadow hover:shadow-md dark:ring-white/[0.04]">
       <div className="relative w-full h-[200px] overflow-hidden">
         <BaseImage
           src={category?.image}
@@ -41,7 +41,7 @@ export function CategoryCard(props: Props) {
             variant="ghost"
             size="icon"
             onClick={() => onEdit(category)}
-            className="h-8 w-8 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur hover:bg-primary/10 text-primary"
+            className="h-8 w-8 rounded-full bg-background/90 text-primary shadow-sm backdrop-blur hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary/50"
             title="Edit category"
           >
             <Icon icon="solar:pen-2-bold" className="h-4 w-4" />
@@ -50,7 +50,7 @@ export function CategoryCard(props: Props) {
             variant="ghost"
             size="icon"
             onClick={() => onDelete(category)}
-            className="h-8 w-8 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur hover:bg-primary/10 text-primary"
+            className="h-8 w-8 rounded-full bg-background/90 text-primary shadow-sm backdrop-blur hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary/50"
             title="Delete category"
           >
             <Icon icon="solar:trash-bin-trash-bold" className="h-4 w-4" />

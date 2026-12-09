@@ -4,8 +4,9 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { BaseInput } from "@/components/rest-os-ui/forms/BaseInput";
+import { BaseTextarea } from "@/components/rest-os-ui/forms/BaseTextarea";
+import { BaseImage } from "@/components/rest-os-ui/images/BaseImage";
 import { useUpdateFood } from "@/modules/dashboard/admin/food/hooks/useUpdateFood";
 import type { FoodItem } from "@/modules/dashboard/admin/food/types/food.types";
 
@@ -69,20 +70,21 @@ export function EditFoodForm(props: Props) {
   const foodImage = food?.foodImage || food?.image;
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 bg-white dark:bg-zinc-900/50 p-6 rounded-xl border border-gray-200 dark:border-zinc-800">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 rounded-3xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
       {/* Image Upload */}
       <div className="space-y-3">
         <label className="text-sm font-medium">Food Image</label>
         <div
-          className="border-2 border-dashed border-gray-300 dark:border-zinc-700 rounded-lg p-6 text-center cursor-pointer hover:border-gray-400 dark:hover:border-zinc-600 transition-colors"
+          className="cursor-pointer rounded-2xl bg-muted/40 p-6 text-center ring-1 ring-dashed ring-zinc-300/70 transition-colors hover:bg-primary/5 hover:ring-primary/40 dark:ring-white/[0.08]"
           onClick={() => fileInputRef.current?.click()}
         >
           {imagePreview || foodImage ? (
             <div className="space-y-2">
-              <img
+              <BaseImage
                 src={imagePreview || foodImage}
                 alt="Preview"
-                className="h-40 w-40 mx-auto object-cover rounded-lg"
+                sizes="160px"
+                className="mx-auto h-40 w-40 rounded-2xl bg-muted"
               />
               <Button
                 type="button"
@@ -116,7 +118,7 @@ export function EditFoodForm(props: Props) {
       {/* Food Name */}
       <div className="space-y-2">
         <label className="text-sm font-medium">Food Name *</label>
-        <Input
+        <BaseInput
           placeholder="e.g., Margherita Pizza"
           {...register("foodName")}
           disabled={updating}
@@ -125,12 +127,12 @@ export function EditFoodForm(props: Props) {
       </div>
 
       {/* Price and Category */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <label className="text-sm font-medium">Price *</label>
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
-            <Input
+            <BaseInput
               type="text"
               placeholder="0.00"
               {...register("price")}
@@ -160,10 +162,10 @@ export function EditFoodForm(props: Props) {
       </div>
 
       {/* Quantity, Made By, Food Origin */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <div className="space-y-2">
           <label className="text-sm font-medium">Quantity *</label>
-          <Input
+          <BaseInput
             type="text"
             placeholder="e.g., 10"
             {...register("quantity")}
@@ -174,7 +176,7 @@ export function EditFoodForm(props: Props) {
 
         <div className="space-y-2">
           <label className="text-sm font-medium">Chef/Cook *</label>
-          <Input
+          <BaseInput
             placeholder="e.g., John Doe"
             {...register("made_by")}
             disabled={updating}
@@ -184,7 +186,7 @@ export function EditFoodForm(props: Props) {
 
         <div className="space-y-2">
           <label className="text-sm font-medium">Food Origin *</label>
-          <Input
+          <BaseInput
             placeholder="e.g., Italian"
             {...register("food_origin")}
             disabled={updating}
@@ -196,7 +198,7 @@ export function EditFoodForm(props: Props) {
       {/* Description */}
       <div className="space-y-2">
         <label className="text-sm font-medium">Description</label>
-        <Textarea
+        <BaseTextarea
           placeholder="Describe the food item..."
           {...register("description")}
           disabled={updating}
@@ -214,7 +216,7 @@ export function EditFoodForm(props: Props) {
         >
           Cancel
         </Button>
-        <Button type="submit" disabled={updating} className="flex-1">
+        <Button type="submit" disabled={updating} className="flex-1 focus-visible:ring-2 focus-visible:ring-primary/50">
           {updating ? (
             <>
               <Icon icon="eos-icons:loading" className="h-4 w-4 mr-2" />

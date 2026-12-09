@@ -68,19 +68,19 @@ export function PublicHeader() {
   const dashboardHref =
     user?.role === USER_ROLE.ADMIN ? "/admin/dashboard" : "/user/dashboard";
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 dark:border-gray-800/60 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-50 bg-background/90 shadow-[0_1px_0_rgba(24,24,27,0.06)] backdrop-blur supports-[backdrop-filter]:bg-background/75 dark:shadow-[0_1px_0_rgba(255,255,255,0.04)]">
       <div className="flex h-16 items-center justify-between gap-4">
        <Logo/>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-1 md:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-foreground",
+                "rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-150 hover:bg-silk-with-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
                 pathname === item.href
-                  ? "text-foreground"
+                  ? "bg-primary/10 text-primary"
                   : "text-muted-foreground",
               )}
             >
@@ -89,14 +89,14 @@ export function PublicHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-1.5">
           <SearchTriggerButton variant="icon" />
           <Button
             asChild
             variant="ghost"
             size="icon"
             aria-label="Cart"
-            className="relative"
+            className="relative rounded-full text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
           >
             <Link href="/cart">
               <Icon icon="solar:bag-3-linear" className="h-5 w-5" />
@@ -112,6 +112,7 @@ export function PublicHeader() {
               variant="ghost"
               size="icon"
               aria-label="Toggle theme"
+              className="rounded-full text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             >
               <Icon
@@ -157,7 +158,7 @@ export function PublicHeader() {
                   </Avatar>
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 border-none bg-white dark:bg-black">
+              <DropdownMenuContent align="end" className="w-56 bg-card text-card-foreground shadow-lg ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
                 <DropdownMenuLabel className="space-y-0.5">
                   <p className="text-sm font-semibold">
                     {user?.name ?? "Account"}
@@ -189,7 +190,7 @@ export function PublicHeader() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="rounded-full text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary md:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label="Menu"
           >
@@ -210,7 +211,7 @@ export function PublicHeader() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-gray-200 dark:border-gray-800/60 bg-background md:hidden"
+            className="overflow-hidden bg-background/95 shadow-[inset_0_1px_0_rgba(24,24,27,0.06)] backdrop-blur dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] md:hidden"
           >
             <Container className="flex flex-col gap-1 py-3">
               {NAV.map((item) => (
@@ -218,7 +219,10 @@ export function PublicHeader() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-2 text-sm font-medium text-foreground hover:bg-accent"
+                  className={cn(
+                    "rounded-xl px-3 py-2.5 text-sm font-medium transition-colors hover:bg-primary/10 hover:text-primary",
+                    pathname === item.href ? "bg-primary/10 text-primary" : "text-foreground",
+                  )}
                 >
                   {item.label}
                 </Link>
@@ -255,11 +259,11 @@ export function PublicHeader() {
 
 export const Logo = () => {
   return (
-     <Link href="/" className="flex items-center gap-2">
-          <span className="grid h-7 w-7 p-1 place-items-center rounded-full bg-primary text-white">
+     <Link href="/" className="flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm shadow-primary/20">
             <Icon icon="solar:chef-hat-bold-duotone" className="h-5 w-5" />
           </span>
-          <span className="text-lg font-semibold tracking-tight">RestOS</span>
+          <span className="text-lg font-semibold tracking-tight text-foreground">RestOS</span>
         </Link>
   )
 }

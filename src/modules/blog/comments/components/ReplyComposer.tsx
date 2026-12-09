@@ -8,6 +8,7 @@ import { useAddReplyToCommentMutation } from "@/redux/featureApi/replyApi";
 import { useRequireAuth } from "../hooks/useRequireAuth";
 import { useCommentsSelector } from "../context/CommentsContext";
 import type { BlogReply } from "@/modules/blog/types/blog.types";
+import { BaseInput } from "@/components/rest-os-ui/forms/BaseInput";
 
 type Props = {
   commentId: string;
@@ -76,16 +77,16 @@ export function ReplyComposer(props: Props) {
           {user?.name?.[0]?.toUpperCase() ?? "?"}
         </AvatarFallback>
       </Avatar>
-      <input
+      <BaseInput
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder="Write a reply…"
-        className="flex-1 h-9 px-3.5 rounded-full bg-silk text-[13px] text-foreground placeholder:text-muted-foreground/70 border-0 outline-none focus:ring-0"
+        className="h-9 flex-1 rounded-full border-0 bg-silk px-3.5 text-[13px] text-foreground placeholder:text-muted-foreground/70 outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-primary/50"
       />
       <button
         type="submit"
         disabled={submitting || !value.trim()}
-        className="h-9 px-4 rounded-full bg-primary text-white text-xs font-semibold disabled:opacity-60 hover:bg-primary/90 transition-colors inline-flex items-center gap-1.5"
+        className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60"
       >
         {submitting ? (
           <Icon icon="solar:refresh-linear" className="h-3.5 w-3.5 animate-spin" />

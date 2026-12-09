@@ -12,7 +12,7 @@ type Props = {
 
 export function SavedTombstoneCard({ name, type, itemId }: Props) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl bg-white p-5 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+    <article className="flex flex-col overflow-hidden rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
       <div className="flex items-start gap-3">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
           <Icon icon="solar:shield-warning-bold-duotone" className="h-5 w-5" />

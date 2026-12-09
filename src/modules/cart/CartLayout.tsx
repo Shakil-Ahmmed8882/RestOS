@@ -20,13 +20,13 @@ export function CartLayout() {
       <ShowIf
         condition={items.length > 0}
         fallback={
-          <div className="flex flex-col items-center gap-4 rounded-2xl border bg-card py-16 text-center">
-            <Icon icon="solar:bag-cross-linear" className="h-16 w-16 text-muted-foreground" />
+          <div className="flex flex-col items-center gap-4 rounded-3xl bg-card px-5 py-16 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+            <Icon icon="solar:bag-cross-linear" className="h-16 w-16 text-primary/50" />
             <div>
               <h2 className="text-xl font-semibold">Your cart is empty</h2>
               <p className="mt-1 text-sm text-muted-foreground">Add a few delicious dishes to get started.</p>
             </div>
-            <Button asChild>
+            <Button asChild className="focus-visible:ring-2 focus-visible:ring-primary/50">
               <Link href="/food">Browse menu</Link>
             </Button>
           </div>

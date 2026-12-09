@@ -30,13 +30,13 @@ export function AllBlogsSection() {
   const isEmpty = !showSkeleton && items.length === 0 && !error;
 
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
-      <div className="flex items-center justify-between gap-3 flex-wrap mb-6">
+    <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+          <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
             All Articles
           </h2>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
             Find no-fail tools that will help designers build to last. Simplify
             design with our comprehensive and carefully vetted library from the
             start.
@@ -73,7 +73,7 @@ export function AllBlogsSection() {
         )}
 
         {isEmpty && (
-          <div className="rounded-2xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] p-12 text-center">
+          <div className="rounded-2xl bg-card p-12 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
             <Icon
               icon="solar:document-text-linear"
               className="h-10 w-10 mx-auto mb-3 text-muted-foreground/40"
@@ -90,7 +90,7 @@ export function AllBlogsSection() {
         )}
 
         {!showSkeleton && items.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {items.map((b) =>
               b?._id ? (
                 <BlogListCard

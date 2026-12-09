@@ -27,21 +27,21 @@ export function FoodCard({ food }: { food: FoodItem }) {
   const detailHref = `/food-details/${food?._id ?? ""}`;
 
   return (
-    <div className="group relative">
+    <div className="group relative h-full overflow-hidden rounded-2xl bg-card ring-1 ring-zinc-200/60 transition-shadow hover:shadow-md dark:ring-white/[0.04]">
       <Link
         href={detailHref}
         aria-label={displayName}
-        className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       />
 
-      <div className="relative flex flex-col gap-3">
-        <div className="relative overflow-hidden rounded-3xl">
+      <div className="relative flex h-full flex-col">
+        <div className="relative h-44 w-full overflow-hidden sm:h-48">
           <BaseImage
             src={displayImage}
             alt={displayName}
             fill
-            containerClassName="h-40 w-full rounded-3xl"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            containerClassName="h-full w-full"
+            className="object-cover outline outline-1 -outline-offset-1 outline-black/10 transition-transform duration-300 group-hover:scale-105 dark:outline-white/10"
           />
 
           {discountPercent > 0 && (
@@ -52,18 +52,18 @@ export function FoodCard({ food }: { food: FoodItem }) {
           )}
         </div>
 
-        <div className="absolute right-4 top-4 z-20">
+        <div className="absolute right-3 top-3 z-20">
           <SaveButton type="food" itemId={food?._id ?? ""} variant="icon" size="md" />
         </div>
 
-        <div className="flex flex-col px-1">
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="truncate text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+        <div className="flex flex-1 flex-col gap-3 p-4">
+          <div className="flex items-start justify-between gap-3">
+            <h3 className="line-clamp-2 min-h-12 text-base font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
               {displayName}
             </h3>
-            <div className="flex items-center gap-1 shrink-0">
-              <Icon icon="solar:star-bold" className="h-4 w-4 text-yellow-500" />
-              <span className="text-sm font-bold text-foreground">
+            <div className="flex shrink-0 items-center gap-1 rounded-full bg-primary/10 px-2 py-1">
+              <Icon icon="solar:star-bold" className="h-3.5 w-3.5 text-primary" />
+              <span className="text-xs font-semibold text-foreground">
                 {displayRating.toFixed(1)}
               </span>
               {typeof orders === "number" && (
@@ -73,7 +73,7 @@ export function FoodCard({ food }: { food: FoodItem }) {
           </div>
 
           {/* Meta row — only renders fields the server actually returned */}
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
             {typeof prepTime === "number" && prepTime > 0 && (
               <span className="inline-flex items-center gap-1">
                 <Icon icon="solar:clock-circle-linear" className="h-3.5 w-3.5" />
@@ -92,7 +92,7 @@ export function FoodCard({ food }: { food: FoodItem }) {
             {food?.isVeg && (
               <>
                 <span>•</span>
-                <span className="inline-flex items-center gap-1 text-emerald-500">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-emerald-700 dark:text-emerald-300">
                   <Icon icon="solar:leaf-bold" className="h-3.5 w-3.5" />
                   Veg
                 </span>
@@ -101,7 +101,7 @@ export function FoodCard({ food }: { food: FoodItem }) {
           </div>
 
           {/* Price — dynamic. Shows discounted + struck-through original when applicable */}
-          <div className="mt-2 flex items-baseline gap-2">
+          <div className="mt-auto flex items-baseline gap-2 pt-3 shadow-[inset_0_1px_0_rgba(24,24,27,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
             <span className="text-lg font-bold text-primary">
               ৳{discountedPrice}
             </span>

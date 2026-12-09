@@ -37,7 +37,7 @@ export function RelatedFoodsSection({ id }: { id: string }) {
 
   const renderSkeleton = () => (
     <div className="space-y-6">
-      <div className="h-8 w-1/4 bg-gray-100 dark:bg-[#171515] rounded-md animate-pulse" />
+      <div className="h-8 w-1/4 animate-pulse rounded-md bg-muted" />
       <CardSkeletonV2List count={8} className="lg:grid-cols-4" />
     </div>
   );
@@ -45,27 +45,27 @@ export function RelatedFoodsSection({ id }: { id: string }) {
   const isLoading_ = isLoading || topSellingLoading;
 
   return (
-    <div className="space-y-6">
+    <section className="space-y-6 rounded-3xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] md:p-7">
       <CustomSuspense isLoading={isLoading_} fallback={renderSkeleton()}>
         {foods && foods.length > 0 ? (
           <>
             <div>
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{title}</h2>
+              <h2 className="text-xl font-semibold tracking-tight md:text-2xl">{title}</h2>
             </div>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               {foods.map((food) => (
                 <RelatedFoodCard key={food._id} food={food} />
               ))}
             </div>
           </>
         ) : (
-          <div className="rounded-lg bg-muted p-8 text-center">
+          <div className="rounded-2xl bg-muted/50 p-8 text-center">
             <Icon icon="solar:sad-smile-linear" className="mx-auto h-12 w-12 text-muted-foreground mb-3" />
             <p className="text-lg font-semibold text-muted-foreground">No foods available</p>
             <p className="text-sm text-muted-foreground mt-1">Come back later for more delicious options!</p>
           </div>
         )}
       </CustomSuspense>
-    </div>
+    </section>
   );
 }

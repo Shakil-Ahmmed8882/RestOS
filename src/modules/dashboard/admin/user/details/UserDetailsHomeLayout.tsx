@@ -27,7 +27,7 @@ export function UserDetailsHomeLayout(props: Props) {
       skeleton={<UserDetailsHomeSkeleton />}
     >
       {!user ? (
-        <div className="rounded-2xl bg-white dark:bg-zinc-900/60 p-10 text-center space-y-4">
+        <div className="space-y-4 rounded-3xl bg-card p-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-10">
           <Icon
             icon="solar:user-cross-linear"
             className="h-12 w-12 mx-auto text-muted-foreground/60"
@@ -37,7 +37,7 @@ export function UserDetailsHomeLayout(props: Props) {
               User not found
             </h3>
             <p className="text-sm text-muted-foreground mt-1">
-              The user you're looking for doesn't exist or has been removed.
+              The user you&apos;re looking for doesn&apos;t exist or has been removed.
             </p>
           </div>
           <Button

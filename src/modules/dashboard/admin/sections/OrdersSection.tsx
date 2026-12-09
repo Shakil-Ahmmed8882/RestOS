@@ -26,11 +26,11 @@ interface OrderRow {
   createdAt?: string;
 }
 
-const STATUS_VARIANT: Record<OrderStatus, "default" | "secondary" | "destructive" | "outline"> = {
+const STATUS_VARIANT: Record<OrderStatus, "default" | "secondary" | "outline"> = {
   pending: "secondary",
   preparing: "outline",
   delivered: "default",
-  cancelled: "destructive",
+  cancelled: "secondary",
 };
 
 export function OrdersTableSkeleton() {
@@ -39,7 +39,7 @@ export function OrdersTableSkeleton() {
       {Array.from({ length: 8 }).map((_, i) => (
         <div
           key={i}
-          className="flex items-center gap-4 rounded-xl bg-white dark:bg-zinc-900/60 px-4 py-3"
+          className="flex items-center gap-4 rounded-xl bg-card px-4 py-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
         >
           <BaseSkeleton className="h-3 w-16" />
           <div className="flex-1 space-y-1.5">
@@ -111,7 +111,7 @@ export function OrdersSection({ filterStatus }: { filterStatus?: OrderStatus }) 
                   toast.error(err?.data?.message ?? "Failed");
                 }
               }}
-              className="h-8 rounded-md border border-input bg-background px-2 text-xs"
+              className="h-8 rounded-lg bg-muted px-2 text-xs text-foreground ring-1 ring-zinc-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.06]"
             >
               <option value="pending">pending</option>
               <option value="preparing">preparing</option>
@@ -131,7 +131,7 @@ export function OrdersSection({ filterStatus }: { filterStatus?: OrderStatus }) 
                 }
               }}
             >
-              <Icon icon="solar:trash-bin-trash-linear" className="h-4 w-4 text-destructive" />
+              <Icon icon="solar:trash-bin-trash-linear" className="h-4 w-4 text-muted-foreground transition-colors hover:text-primary" />
             </Button>
           </div>
         ),

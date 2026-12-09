@@ -32,7 +32,7 @@ export function OrdersTabs(props: Props) {
   const { tab, handleTabChange, summary } = orders;
 
   return (
-    <div className="flex flex-wrap gap-1 border-b border-zinc-100 dark:border-white/[0.04]">
+    <div className="flex flex-wrap gap-1 shadow-[inset_0_-1px_0_hsl(var(--muted-foreground)/0.12)]">
       {TABS.map((t) => {
         const active = t.key === tab;
         const n = countFor(t.key, summary?.byStatus, summary?.totalOrderCount);
@@ -42,10 +42,10 @@ export function OrdersTabs(props: Props) {
             type="button"
             onClick={() => handleTabChange(t.key)}
             className={cn(
-              "relative -mb-px inline-flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-sm font-medium transition-colors",
+              "relative inline-flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:rounded-full after:transition-colors",
               active
-                ? "border-b-2 border-primary text-primary"
-                : "border-b-2 border-transparent text-muted-foreground hover:text-foreground",
+                ? "text-primary after:bg-primary"
+                : "text-muted-foreground after:bg-transparent hover:text-foreground",
             )}
           >
             {t.label}

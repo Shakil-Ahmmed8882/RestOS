@@ -15,9 +15,9 @@ export function SavedBlogCard({ row }: Props) {
   if (!b?._id) return null;
 
   return (
-    <article className="group overflow-hidden rounded-2xl bg-white ring-1 ring-zinc-200/60 transition-shadow hover:ring-primary/30 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
-      <Link href={`/blogs/${b._id}`} className="block">
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800/40">
+    <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.03] ring-1 ring-zinc-200/60 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md hover:shadow-zinc-900/10 dark:ring-white/[0.04] dark:shadow-black/20">
+      <Link href={`/blogs/${b._id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60">
+        <div className="relative h-36 w-full overflow-hidden bg-muted ring-1 ring-inset ring-zinc-950/10 dark:ring-white/10">
           <BaseImage
             src={b?.image ?? ""}
             alt={b?.title ?? "Saved blog"}
@@ -33,7 +33,7 @@ export function SavedBlogCard({ row }: Props) {
       <div className="space-y-3 p-4">
         <Link
           href={`/blogs/${b._id}`}
-          className="line-clamp-2 block text-sm font-semibold text-foreground transition-colors hover:text-primary"
+          className="line-clamp-2 block rounded-sm text-sm font-semibold text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           {b?.title ?? "Untitled"}
         </Link>
@@ -41,7 +41,7 @@ export function SavedBlogCard({ row }: Props) {
         <div className="flex items-center justify-between text-xs text-muted-foreground">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
-              <Icon icon="solar:arrow-up-bold" className="h-3.5 w-3.5 text-emerald-500" />
+              <Icon icon="solar:arrow-up-bold" className="h-3.5 w-3.5 text-emerald-600/80 dark:text-emerald-400/80" />
               <span className="tabular-nums">{b?.upvotes ?? 0}</span>
             </span>
             <span className="inline-flex items-center gap-1">

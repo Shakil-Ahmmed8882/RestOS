@@ -121,7 +121,7 @@ export function ProfileHighlightsRow(props: Props) {
   ];
 
   return (
-    <section className="rounded-2xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] p-4">
+    <section className="rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-1.5">
           <h2 className="text-sm font-semibold tracking-tight text-foreground">Tastes</h2>
@@ -130,7 +130,7 @@ export function ProfileHighlightsRow(props: Props) {
         <button
           type="button"
           onClick={onAdd}
-          className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:text-primary/80 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 rounded text-xs font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
         >
           <Icon icon="solar:pen-2-linear" className="size-3.5" />
           Edit
@@ -176,7 +176,7 @@ function AddCircle({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="flex flex-col items-center gap-1 shrink-0 w-[62px] cursor-pointer group"
+      className="group flex w-[62px] shrink-0 flex-col items-center gap-1 rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
     >
       <div className="size-14 rounded-full bg-silk-with-hover ring-2 ring-zinc-200/50 dark:ring-white/[0.04] flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:ring-primary/20 transition-colors">
         <Icon icon="solar:add-circle-linear" className="size-5" />
@@ -191,7 +191,7 @@ function EmptyHighlights({ onAdd }: { onAdd: () => void }) {
     <button
       type="button"
       onClick={onAdd}
-      className="w-full rounded-xl bg-silk-with-hover py-4 px-3 flex items-center justify-center gap-2 text-center hover:bg-primary/5 transition-colors cursor-pointer group"
+      className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-silk-with-hover px-3 py-4 text-center transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
     >
       <Icon
         icon="solar:add-circle-linear"

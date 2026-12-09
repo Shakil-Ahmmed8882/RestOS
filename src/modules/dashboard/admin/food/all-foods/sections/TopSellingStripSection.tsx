@@ -24,7 +24,7 @@ function StripShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl bg-white dark:bg-zinc-900/60 p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+    <div className="rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
       <div className="flex items-start justify-between gap-3 flex-wrap mb-4">
         <div>
           <div className="flex items-center gap-2">
@@ -49,7 +49,7 @@ function StripShell({
         <button
           type="button"
           onClick={onViewAll}
-          className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+          className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
         >
           View all
           <Icon icon="solar:arrow-right-linear" className="h-3.5 w-3.5" />

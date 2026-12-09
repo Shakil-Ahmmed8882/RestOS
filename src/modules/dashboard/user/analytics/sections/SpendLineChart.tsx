@@ -22,7 +22,7 @@ export function SpendLineChart({ data }: Props) {
   const hasData = rows.some((r) => (r?.amount ?? 0) > 0);
 
   return (
-    <div className="rounded-2xl bg-white p-5 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+    <div className="rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-5">
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-sm font-semibold text-foreground">Spending</h3>

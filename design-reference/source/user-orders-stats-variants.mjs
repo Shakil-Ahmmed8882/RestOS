@@ -1,0 +1,10 @@
+const pink='hsl(336 100% 63%)';
+const rows=[['Total orders','—','৳—'],['Purchased','—','৳—'],['Pending','—','৳—'],['Cancelled','—','৳—']];
+const card=(x)=>`<article><small>${x[0]}</small><b>—</b><span>${x[2]}</span><i>✳</i></article>`;
+const variants=[
+ {name:'Four summary tiles',html:`<main class="tiles">${rows.map(card).join('')}</main>`,css:`.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tiles article{position:relative;background:white;border-radius:16px;padding:14px;box-shadow:0 0 0 1px #e7e7e7}.tiles small,.tiles span{display:block;color:#777;font-size:9px}.tiles b{display:block;font-size:24px;margin:16px 0 3px}.tiles i{position:absolute;right:13px;top:13px;color:${pink};font-style:normal}`},
+ {name:'Status rail',html:`<main class="rail">${rows.map(card).join('')}</main>`,css:`.rail{display:flex;gap:8px;overflow:hidden}.rail article{flex:1;padding:12px;background:#fafaf7;border-radius:14px}.rail small{display:block;font-size:9px;color:#777}.rail b{font-size:20px;display:block;margin:10px 0 2px}.rail span{font-size:9px;color:#777}.rail i{float:right;color:${pink};font-style:normal}`},
+ {name:'Label led counters',html:`<main class="labels">${rows.map(card).join('')}</main>`,css:`.labels{display:grid;grid-template-columns:1fr 1fr;gap:8px}.labels article{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 14px;background:white;border-radius:14px;box-shadow:0 0 0 1px #e7e7e7}.labels small{font-size:10px;color:#777}.labels b{grid-column:2;grid-row:1/3;font-size:22px}.labels span{font-size:9px;color:#777;margin-top:4px}.labels i{display:none}`},
+];
+const base=`*{box-sizing:border-box}body{margin:0;background:#fff;color:#1a1a1a;font-family:Geist,Inter,system-ui,Arial,sans-serif;padding:20px}`;
+export default {section:'user-orders-stats',title:'Order summary: light variations',note:'The four source metrics (Total orders, Purchased, Pending, Cancelled) and BDT hints remain, with neutral values because order data is unavailable.',frame:{width:900,height:330},cols:2,accent:pink,base,variants};

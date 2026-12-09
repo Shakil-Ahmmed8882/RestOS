@@ -45,7 +45,7 @@ export function MyBlogsGrid({ blogs }: Props) {
   return (
     <div className="space-y-5">
       <NoResultFoundWrapper data={rows} title={empty.title} description={empty.description}>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
           {rows.map((blog) => {
             if (!blog?._id) return null;
             return <MyBlogCard key={blog._id} blog={blog} />;
@@ -54,7 +54,7 @@ export function MyBlogsGrid({ blogs }: Props) {
       </NoResultFoundWrapper>
 
       <ShowIf condition={totalPage > 1}>
-        <div className="flex items-center justify-between rounded-2xl bg-white px-5 py-3 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+        <div className="flex items-center justify-between rounded-2xl bg-card px-5 py-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
           <p className="text-xs text-muted-foreground">
             Page {page} of {totalPage}
             {total ? ` · ${total} ${total === 1 ? "blog" : "blogs"}` : ""}

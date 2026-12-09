@@ -1,8 +1,8 @@
 "use client";
 
 import { Icon } from "@iconify/react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { BaseImage } from "@/components/rest-os-ui/images/BaseImage";
 import { BlogStatusPill } from "./BlogStatusPill";
 import {
   getAuthorName,
@@ -34,20 +34,22 @@ export function BlogRow(props: Props) {
   const isPending = blog?.status === "pending";
 
   return (
-    <div className="group flex items-center gap-4 p-3 rounded-xl bg-zinc-50/60 dark:bg-white/[0.02] hover:bg-zinc-100/70 dark:hover:bg-white/[0.04] transition-colors">
-      <Avatar className="h-14 w-14 rounded-lg flex-shrink-0">
-        <AvatarImage
-          src={blog?.image}
+    <div className="group flex items-center gap-4 rounded-xl bg-muted/35 p-3 transition-colors hover:bg-muted/65">
+      {blog?.image ? (
+        <BaseImage
+          src={blog.image}
           alt={blog?.title}
-          className="object-cover"
+          sizes="56px"
+          className="h-14 w-14 shrink-0 rounded-xl bg-muted"
         />
-        <AvatarFallback className="rounded-lg bg-zinc-100 dark:bg-zinc-800">
+      ) : (
+        <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-muted">
           <Icon
             icon="solar:document-text-linear"
             className="h-5 w-5 text-muted-foreground"
           />
-        </AvatarFallback>
-      </Avatar>
+        </div>
+      )}
 
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-foreground truncate">
@@ -68,7 +70,7 @@ export function BlogRow(props: Props) {
             type="button"
             onClick={() => onApprove(blog)}
             disabled={isApproving}
-            className="h-8 px-3 rounded-full bg-primary text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-primary/90 disabled:opacity-60 shadow-sm shadow-primary/30"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary px-3 text-xs font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60"
             title="Approve blog"
           >
             <Icon
@@ -85,7 +87,7 @@ export function BlogRow(props: Props) {
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 rounded-full hover:bg-zinc-100 dark:hover:bg-white/[0.06]"
+          className="h-8 w-8 rounded-full hover:bg-background/80 focus-visible:ring-2 focus-visible:ring-primary/50"
           onClick={() => blog?._id && onView(blog._id)}
           title="View blog"
         >
@@ -94,7 +96,7 @@ export function BlogRow(props: Props) {
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 rounded-full hover:bg-zinc-100 dark:hover:bg-white/[0.06]"
+          className="h-8 w-8 rounded-full hover:bg-background/80 focus-visible:ring-2 focus-visible:ring-primary/50"
           onClick={() => onEdit(blog)}
           title="Edit blog"
         >
@@ -103,7 +105,7 @@ export function BlogRow(props: Props) {
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 rounded-full hover:bg-primary/10 text-primary"
+          className="h-8 w-8 rounded-full text-primary hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary/50"
           onClick={() => onDelete(blog)}
           title="Delete blog"
         >

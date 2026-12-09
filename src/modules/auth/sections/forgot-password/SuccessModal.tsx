@@ -18,7 +18,7 @@ export function SuccessAuthModal({ email, onClose }: SuccessModalProps) {
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.3 }}
-      className="w-full space-y-7 p-8 bg-white dark:bg-[#121212]  rounded-2xl"
+      className="w-full space-y-6 rounded-3xl bg-card p-6 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-8"
     >
       <div className="flex justify-center">
         <motion.div
@@ -27,9 +27,9 @@ export function SuccessAuthModal({ email, onClose }: SuccessModalProps) {
           transition={{ delay: 0.2, duration: 0.4 }}
           className="relative"
         >
-          <div className="absolute inset-0 bg-green-500/20 blur-xl rounded-full" />
-          <div className="relative bg-green-100 dark:bg-green-950 rounded-full p-4">
-            <Icon icon="solar:check-circle-linear" className="h-12 w-12 text-green-600 dark:text-green-400" />
+          <div className="absolute inset-0 rounded-full bg-emerald-500/10 blur-xl" />
+          <div className="relative rounded-full bg-emerald-500/10 p-4">
+            <Icon icon="solar:check-circle-linear" className="h-12 w-12 text-emerald-600 dark:text-emerald-400" />
           </div>
         </motion.div>
       </div>
@@ -41,10 +41,10 @@ export function SuccessAuthModal({ email, onClose }: SuccessModalProps) {
         </p>
       </div>
 
-      <div className="space-y-3 bg-green-50 dark:bg-green-950 rounded-lg p-4 ">
-        <p className=" font-medium  dark:text-green-400">💡 Pro tip:</p>
-        <p className="  text-green-500 dark:text-green-400">
-          If you don&apos;t see the email, please check your <b className="font-bold text-black">spam</b> or <b className="font-bold text-black">junk</b> folder. <br/> Sometimes reset emails end up there!
+      <div className="space-y-3 rounded-2xl bg-muted/60 p-4 text-sm">
+        <p className="font-medium text-foreground">💡 Pro tip:</p>
+        <p className="text-muted-foreground">
+          If you don&apos;t see the email, please check your <b className="font-semibold text-foreground">spam</b> or <b className="font-semibold text-foreground">junk</b> folder. <br/> Sometimes reset emails end up there!
         </p>
       </div>
 
@@ -54,7 +54,7 @@ export function SuccessAuthModal({ email, onClose }: SuccessModalProps) {
       <div className="space-y-3">
         <Button
           onClick={() => window.open("https://mail.google.com", "_blank")}
-          className="w-full rounded-full text-white"
+          className="w-full rounded-full text-white focus-visible:ring-2 focus-visible:ring-primary/50"
           size="lg"
         >
           <Icon icon="solar:mailbox-linear" className="mr-2 h-5 w-5" />

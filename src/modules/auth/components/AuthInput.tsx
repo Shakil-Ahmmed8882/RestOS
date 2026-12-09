@@ -13,7 +13,7 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
     <Input
       ref={ref}
       className={cn(
-        "placeholder:text-gray-400 border-gray-400 dark:border-gray-700 rounded-full",
+        "rounded-xl border-0 bg-muted/70 text-foreground placeholder:text-muted-foreground/70 ring-1 ring-zinc-200/60 focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.06]",
         className
       )}
       {...props}

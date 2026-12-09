@@ -24,7 +24,7 @@ export function AllRecipesSection() {
         accessorKey: "title",
         cell: ({ row }) => (
           <div className="flex items-center gap-3">
-            <BaseImage src={row.original.image ?? null} alt={row.original.title} fill sizes="56px" containerClassName="h-14 w-14 shrink-0 rounded-md" />
+            <BaseImage src={row.original.image ?? null} alt={row.original.title} fill sizes="56px" containerClassName="h-14 w-14 shrink-0 rounded-xl bg-muted ring-1 ring-zinc-200/60 dark:ring-white/[0.04]" />
             <div>
               <p className="line-clamp-1 font-medium">{row.original.title}</p>
               <p className="text-xs text-muted-foreground">{row.original.author?.name ?? "Anonymous"}</p>
@@ -43,7 +43,7 @@ export function AllRecipesSection() {
         id: "actions",
         cell: ({ row }) => (
           <div className="flex justify-end gap-1">
-            <Button asChild variant="ghost" size="icon">
+            <Button asChild variant="ghost" size="icon" className="focus-visible:ring-2 focus-visible:ring-primary/50">
               <Link href={`/recipe/${row.original._id}`}>
                 <Icon icon="solar:eye-linear" className="h-4 w-4" />
               </Link>
@@ -51,6 +51,7 @@ export function AllRecipesSection() {
             <Button
               variant="ghost"
               size="icon"
+              className="focus-visible:ring-2 focus-visible:ring-primary/50"
               onClick={async () => {
                 if (!window.confirm("Delete this recipe?")) return;
                 try {
@@ -61,7 +62,7 @@ export function AllRecipesSection() {
                 }
               }}
             >
-              <Icon icon="solar:trash-bin-trash-linear" className="h-4 w-4 text-destructive" />
+              <Icon icon="solar:trash-bin-trash-linear" className="h-4 w-4 text-muted-foreground transition-colors hover:text-primary" />
             </Button>
           </div>
         ),

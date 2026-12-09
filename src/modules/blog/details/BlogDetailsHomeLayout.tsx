@@ -41,13 +41,13 @@ export function BlogDetailsHomeLayout(props: Props) {
             Article not found
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
-            The post you're looking for may have been removed.
+            The post you&apos;re looking for may have been removed.
           </p>
         </div>
         <button
           type="button"
           onClick={() => router.push("/blog")}
-          className="inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary/90"
+          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
         >
           <Icon icon="solar:arrow-left-linear" className="h-4 w-4" />
           Back to articles
@@ -58,11 +58,11 @@ export function BlogDetailsHomeLayout(props: Props) {
 
   return (
     <ErrorBoundary>
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+      <article className="mx-auto max-w-3xl space-y-10 rounded-3xl bg-card px-5 py-8 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:px-8 sm:py-10">
         <button
           type="button"
           onClick={() => router.push("/blog")}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full text-xs font-semibold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
         >
           <Icon icon="solar:arrow-left-linear" className="h-3.5 w-3.5" />
           All articles
@@ -71,7 +71,7 @@ export function BlogDetailsHomeLayout(props: Props) {
         <BlogDetailsHeroSection blog={blog} />
         <BlogDetailsBodySection blog={blog} />
 
-        <hr className="border-t border-zinc-200/60 dark:border-white/[0.06]" />
+        <hr className="border-0 shadow-[0_-1px_0_0_rgba(24,24,27,0.08)] dark:shadow-[0_-1px_0_0_rgba(255,255,255,0.06)]" />
 
         <CommentsProvider blogId={blogId}>
           <CommentsSection />

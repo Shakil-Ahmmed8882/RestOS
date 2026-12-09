@@ -77,7 +77,7 @@ function FoodsGridSectionInner(props: Props) {
           <FoodTableSearchBar value={search} onChange={setSearch} />
           <Button
             onClick={openCreate}
-            className="rounded-full text-white whitespace-nowrap"
+            className="whitespace-nowrap rounded-full text-white focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <Icon icon="solar:add-circle-bold" className="h-5 w-5 mr-1.5" />
             Add food
@@ -88,7 +88,7 @@ function FoodsGridSectionInner(props: Props) {
       {showInitialSkeleton && <FoodGridSkeleton count={8} />}
 
       {isEmpty && (
-        <div className="rounded-2xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] p-12 text-center">
+        <div className="rounded-2xl bg-card p-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-12">
           <Icon
             icon="solar:dish-linear"
             className="h-10 w-10 mx-auto mb-3 text-muted-foreground/40"
@@ -100,7 +100,7 @@ function FoodsGridSectionInner(props: Props) {
           {!search && (
             <Button
               onClick={openCreate}
-              className="mt-5 rounded-full text-white"
+              className="mt-5 rounded-full text-white focus-visible:ring-2 focus-visible:ring-primary/50"
             >
               <Icon icon="solar:add-circle-bold" className="h-5 w-5 mr-1.5" />
               Add food

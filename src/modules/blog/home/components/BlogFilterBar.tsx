@@ -16,10 +16,8 @@ export function BlogFilterBar(props: Props) {
   const { search, onSearchChange, filters, active, onSelect } = props;
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      
-
-      <div className="flex-1 flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         {filters.map((f) => {
           const isActive = f === active;
           return (
@@ -27,9 +25,9 @@ export function BlogFilterBar(props: Props) {
               key={f}
               type="button"
               onClick={() => onSelect(f)}
-              className={`shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-medium transition-colors ${
+              className={`shrink-0 inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                 isActive
-                  ? "bg-primary text-white shadow-sm shadow-primary/30"
+                  ? "bg-primary text-primary-foreground"
                   : "bg-silk-with-hover text-foreground hover:text-primary"
               }`}
             >
@@ -45,17 +43,16 @@ export function BlogFilterBar(props: Props) {
         })}
       </div>
 
-      <div className="flex items-center w-full sm:w-80 h-14 bg-primary/5 rounded-full px-3.5">
+      <div className="flex h-12 w-full shrink-0 items-center rounded-full bg-card px-3.5 ring-1 ring-zinc-200/60 transition-shadow focus-within:ring-2 focus-within:ring-primary/40 dark:ring-white/[0.04] sm:w-72">
         <Icon
           icon="solar:magnifer-linear"
-          className=" size-6 text-muted-foreground"
+          className="size-5 shrink-0 text-muted-foreground"
         />
         <Input
-          
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search articles..."
-          className="w-full h-10 pr-3 rounded-full  text-sm text-foreground placeholder:text-muted-foreground/70 border-0 outline-none focus:ring-0"
+          className="h-10 w-full rounded-full border-0 bg-transparent pr-3 text-sm text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-0 focus-visible:ring-offset-0"
         />
       </div>
     </div>

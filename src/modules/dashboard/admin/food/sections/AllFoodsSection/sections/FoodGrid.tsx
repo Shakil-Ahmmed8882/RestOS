@@ -1,5 +1,6 @@
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
+import { BaseImage } from "@/components/rest-os-ui/images/BaseImage";
 
 import type { FoodItem } from "@/modules/dashboard/admin/food/types/food.types";
 
@@ -22,14 +23,12 @@ export function FoodGrid(props: Props) {
         const rating = food.averageRating || food.rating || 0;
 
         return (
-          <div key={food._id} className="bg-white dark:bg-zinc-900/50 rounded-xl overflow-hidden border border-gray-200 dark:border-zinc-800 hover:shadow-lg transition-shadow h-full flex flex-col">
+          <div key={food._id} className="flex h-full flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-zinc-200/60 transition-shadow hover:shadow-md dark:ring-white/[0.04]">
             {/* Image - Fixed height */}
-            <div className="relative h-48 bg-gray-100 dark:bg-zinc-800 overflow-hidden flex-shrink-0">
-              {foodImage ? (
-                <img src={foodImage} alt={foodName} className="w-full h-full object-cover hover:scale-105 transition-transform" />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center">
-                  <Icon icon="solar:image-broken-linear" className="h-12 w-12 opacity-30" />
+            <div className="relative h-48 shrink-0 bg-muted">
+              {foodImage ? <BaseImage src={foodImage} alt={foodName} sizes="(min-width: 1024px) 30vw, 100vw" imgClass="transition-transform duration-300 hover:scale-105" /> : (
+                <div className="flex h-full w-full items-center justify-center">
+                  <Icon icon="solar:image-broken-linear" className="h-12 w-12 text-muted-foreground/40" />
                 </div>
               )}
             </div>
@@ -46,14 +45,14 @@ export function FoodGrid(props: Props) {
               {/* Rating if available */}
               {rating > 0 && (
                 <div className="flex items-center gap-2 text-xs">
-                  <Icon icon="solar:star-bold" className="h-4 w-4 text-yellow-500" />
+                  <Icon icon="solar:star-bold" className="h-4 w-4 text-primary" />
                   <span className="font-medium">{rating.toFixed(1)}</span>
                   <span className="text-muted-foreground">({food.reviewCount || 0} reviews)</span>
                 </div>
               )}
 
               {/* Price and Actions */}
-              <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-zinc-800">
+              <div className="flex items-center justify-between pt-2 shadow-[0_-1px_0_0_rgba(24,24,27,0.06)] dark:shadow-[0_-1px_0_0_rgba(255,255,255,0.04)]">
                 <span className="font-semibold text-sm">${food.price?.toFixed(2) || "0.00"}</span>
                 <div className="flex gap-1">
                   <Button
@@ -61,6 +60,7 @@ export function FoodGrid(props: Props) {
                     variant="ghost"
                     onClick={() => onViewDetails(food._id)}
                     title="View details"
+                    className="focus-visible:ring-2 focus-visible:ring-primary/50"
                   >
                     <Icon icon="solar:eye-linear" className="h-4 w-4" />
                   </Button>
@@ -69,6 +69,7 @@ export function FoodGrid(props: Props) {
                     variant="ghost"
                     onClick={() => onEdit(food._id)}
                     title="Edit food"
+                    className="focus-visible:ring-2 focus-visible:ring-primary/50"
                   >
                     <Icon icon="solar:pen-2-linear" className="h-4 w-4" />
                   </Button>
@@ -78,8 +79,9 @@ export function FoodGrid(props: Props) {
                     onClick={() => onDelete(food._id, foodName)}
                     disabled={isDeleting}
                     title="Delete food"
+                    className="focus-visible:ring-2 focus-visible:ring-primary/50"
                   >
-                    <Icon icon="solar:trash-bin-trash-linear" className="h-4 w-4 text-destructive" />
+                    <Icon icon="solar:trash-bin-trash-linear" className="h-4 w-4 text-muted-foreground transition-colors hover:text-primary" />
                   </Button>
                 </div>
               </div>

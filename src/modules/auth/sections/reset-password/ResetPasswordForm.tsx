@@ -33,7 +33,7 @@ export function ResetPasswordForm() {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
-        className="mx-auto w-full max-w-md space-y-6 px-8 py-12 lg:px-14"
+        className="mx-auto w-full max-w-md space-y-6 rounded-3xl bg-card px-8 py-12 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] lg:px-14"
       >
         <div className="flex justify-center">
           <motion.div
@@ -42,9 +42,9 @@ export function ResetPasswordForm() {
             transition={{ delay: 0.2, duration: 0.4 }}
             className="relative"
           >
-            <div className="absolute inset-0 bg-green-500/20 blur-xl rounded-full" />
-            <div className="relative bg-green-100 dark:bg-green-950 rounded-full p-4">
-              <Icon icon="solar:check-circle-linear" className="h-12 w-12 text-green-600 dark:text-green-400" />
+            <div className="absolute inset-0 rounded-full bg-emerald-500/10 blur-xl" />
+            <div className="relative rounded-full bg-emerald-500/10 p-4">
+              <Icon icon="solar:check-circle-linear" className="h-12 w-12 text-emerald-600 dark:text-emerald-400" />
             </div>
           </motion.div>
         </div>
@@ -61,7 +61,7 @@ export function ResetPasswordForm() {
 
   return (
     <div
-      className="mx-auto w-full max-w-md space-y-7 px-8 py-10 lg:px-14"
+      className="mx-auto w-full max-w-md space-y-7 rounded-3xl bg-card px-6 py-8 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:px-8 sm:py-10 lg:px-14"
     >
       <div className="space-y-1">
         <h1 className="text-3xl font-bold tracking-tight">Set new password</h1>
@@ -84,7 +84,7 @@ export function ResetPasswordForm() {
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
             >
               <Icon icon={showPassword ? "solar:eye-closed-linear" : "solar:eye-linear"} className="h-4 w-4" />
             </button>
@@ -107,7 +107,7 @@ export function ResetPasswordForm() {
             <button
               type="button"
               onClick={() => setShowConfirm((v) => !v)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
             >
               <Icon icon={showConfirm ? "solar:eye-closed-linear" : "solar:eye-linear"} className="h-4 w-4" />
             </button>
@@ -117,7 +117,7 @@ export function ResetPasswordForm() {
           </ShowIf>
         </div>
 
-        <Button type="submit" className="w-full text-white" loading={resetLoading} size="lg">
+        <Button type="submit" className="w-full text-white focus-visible:ring-2 focus-visible:ring-primary/50" loading={resetLoading} size="lg">
           Reset password
         </Button>
       </form>

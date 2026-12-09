@@ -45,7 +45,7 @@ function ActivityLogContent({ data }: { data: unknown }) {
   }[];
 
   return (
-    <Card className="p-6">
+    <Card className="rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
       <h3 className="mb-4 text-sm font-semibold">Recent activity</h3>
       {events.length === 0 ? (
         <p className="text-sm text-muted-foreground">No activity recorded yet.</p>
@@ -54,7 +54,7 @@ function ActivityLogContent({ data }: { data: unknown }) {
           {events.map((e, i) => (
             <li
               key={i}
-              className="flex items-start gap-3 pb-3 last:pb-0"
+              className="flex items-start gap-3 rounded-xl bg-muted/30 px-3 py-3"
             >
               <Icon icon="solar:bolt-linear" className="mt-1 h-4 w-4 text-primary" />
               <div className="flex-1">

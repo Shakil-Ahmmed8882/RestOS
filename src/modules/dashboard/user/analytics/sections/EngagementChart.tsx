@@ -35,7 +35,7 @@ export function EngagementChart({ blogs, comments }: Props) {
   const hasData = merged.some((r) => (r.blogs ?? 0) + (r.comments ?? 0) > 0);
 
   return (
-    <div className="rounded-2xl bg-white p-5 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+    <div className="rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-5">
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-sm font-semibold text-foreground">Engagement</h3>
@@ -93,7 +93,7 @@ export function EngagementChart({ blogs, comments }: Props) {
               <Line
                 type="monotone"
                 dataKey="blogs"
-                stroke="#10b981"
+                stroke="hsl(var(--primary) / 0.7)"
                 strokeWidth={2}
                 dot={false}
               />

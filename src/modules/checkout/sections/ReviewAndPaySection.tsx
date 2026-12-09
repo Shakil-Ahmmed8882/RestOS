@@ -34,15 +34,15 @@ export function ReviewAndPaySection() {
 
 function EmptyCart() {
   return (
-    <div className="flex flex-col items-center gap-4 rounded-2xl bg-white py-16 text-center ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
-      <Icon icon="solar:bag-cross-linear" className="h-14 w-14 text-muted-foreground" />
+    <div className="flex flex-col items-center gap-4 rounded-3xl bg-card px-5 py-16 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+      <Icon icon="solar:bag-cross-linear" className="h-14 w-14 text-primary/50" />
       <div>
         <h2 className="text-xl font-semibold">Nothing to check out</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Add a few dishes to your cart before heading here.
         </p>
       </div>
-      <Button asChild>
+      <Button asChild className="focus-visible:ring-2 focus-visible:ring-primary/50">
         <Link href="/food">Browse menu</Link>
       </Button>
       <ShowIf condition={false}>

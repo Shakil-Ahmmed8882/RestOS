@@ -18,7 +18,7 @@ export function ForgotPasswordForm() {
 
   return (
     <div
-      className="w-full space-y-5 p-8 bg-white dark:bg-[#121212]  rounded-2xl"
+      className="w-full space-y-6 rounded-3xl bg-card p-6 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-8"
     >
       <div className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight text-foreground">Reset password</h1>
@@ -42,7 +42,7 @@ export function ForgotPasswordForm() {
           </ShowIf>
         </div>
 
-        <Button type="submit" className="w-full text-white rounded-full" loading={forgotLoading} size="lg">
+        <Button type="submit" className="w-full rounded-full text-white focus-visible:ring-2 focus-visible:ring-primary/50" loading={forgotLoading} size="lg">
           Send reset link
         </Button>
       </form>
@@ -51,7 +51,7 @@ export function ForgotPasswordForm() {
         <button
           type="button"
           onClick={() => goBack()}
-          className="text-sm text-primary hover:underline"
+          className="rounded-sm text-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
         >
           Back to Sign in
         </button>

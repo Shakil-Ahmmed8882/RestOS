@@ -24,8 +24,8 @@ export function StepRail({ current }: Props) {
                 className={[
                   "flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300",
                   isCurrent
-                    ? "bg-primary text-white shadow-[0_0_0_4px_hsl(var(--primary)/0.18)]"
-                    : "bg-zinc-100 text-muted-foreground dark:bg-white/[0.04]",
+                    ? "bg-primary text-primary-foreground shadow-[0_0_0_4px_hsl(var(--primary)/0.18)]"
+                    : "bg-muted text-muted-foreground",
                 ].join(" ")}
               >
                 <Icon icon={step.icon} className="h-5 w-5" />
@@ -42,7 +42,7 @@ export function StepRail({ current }: Props) {
             {i < STEP_RAIL.length - 1 && (
               <Icon
                 icon="solar:arrow-right-linear"
-                className="h-4 w-4 shrink-0 text-zinc-300 dark:text-white/20"
+                className="h-4 w-4 shrink-0 text-muted-foreground/40"
               />
             )}
           </Fragment>

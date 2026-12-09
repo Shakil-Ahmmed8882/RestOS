@@ -127,23 +127,23 @@ export function PaymentCallbackCard(props: Props) {
           size="lg"
           onClick={retry}
           disabled={retrying || pendingOrderIds.length === 0}
-          className="w-full"
+          className="w-full focus-visible:ring-2 focus-visible:ring-primary/50"
         >
           {retrying ? "Restarting payment…" : cta.label}
         </Button>
       );
     }
     return (
-      <Button key={cta.label} asChild variant={primary ? "default" : "ghost"} size="lg" className="w-full">
+      <Button key={cta.label} asChild variant={primary ? "default" : "ghost"} size="lg" className="w-full focus-visible:ring-2 focus-visible:ring-primary/50">
         <Link href={cta.href}>{cta.label}</Link>
       </Button>
     );
   };
 
   return (
-    <section className="space-y-6 rounded-2xl bg-white p-8 text-center ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+    <section className="space-y-6 rounded-3xl bg-card p-6 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-8">
       <div className="flex justify-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-silk-with-hover">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted">
           <Icon icon={copy.icon} className={`h-9 w-9 ${copy.iconClass}`} />
         </div>
       </div>
@@ -154,7 +154,7 @@ export function PaymentCallbackCard(props: Props) {
       </div>
 
       <ShowIf condition={!!transactionId}>
-        <div className="rounded-xl bg-silk-with-hover px-4 py-3 text-left">
+        <div className="rounded-xl bg-muted/70 px-4 py-3 text-left">
           <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
             Transaction ID
           </p>

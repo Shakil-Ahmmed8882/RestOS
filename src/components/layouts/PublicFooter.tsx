@@ -35,21 +35,21 @@ const SECTIONS = [
 
 export function PublicFooter() {
   return (
-    <footer className="mt-16 border-t border-gray-200 dark:border-gray-800/60 bg-card">
-      <Container className="grid gap-10 py-12 md:grid-cols-4">
-        <div className="space-y-3">
+    <footer className="mt-16 bg-card text-card-foreground shadow-[inset_0_1px_0_rgba(24,24,27,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+      <Container className="grid gap-10 py-12 md:grid-cols-[1.35fr_repeat(3,minmax(0,1fr))]">
+        <div className="space-y-4 md:pr-6">
           <Logo/>
-          <p className="max-w-xs text-sm text-muted-foreground">
+          <p className="max-w-xs text-sm leading-6 text-muted-foreground">
             Discover restaurant-grade food, recipes, and stories — all in one place.
           </p>
-          <div className="flex gap-2 pt-2">
+          <div className="flex gap-2.5 pt-1">
             {[
               { i: "logos:facebook", h: "#" },
               { i: "logos:instagram-icon", h: "#" },
               { i: "logos:twitter", h: "#" },
               { i: "logos:youtube-icon", h: "#" },
             ].map((s) => (
-              <a key={s.i} href={s.h} className="rounded-md bg-background p-2 hover:bg-accent">
+              <a key={s.i} href={s.h} className="grid h-9 w-9 place-items-center rounded-full bg-silk-with-hover text-muted-foreground transition-colors hover:text-primary">
                 <Icon icon={s.i} className="h-4 w-4" />
               </a>
             ))}
@@ -57,12 +57,12 @@ export function PublicFooter() {
         </div>
 
         {SECTIONS.map((sec) => (
-          <div key={sec.title} className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{sec.title}</h4>
-            <ul className="space-y-2">
+          <div key={sec.title} className="space-y-4">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{sec.title}</h4>
+            <ul className="space-y-2.5">
               {sec.links.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="text-sm text-foreground hover:text-primary">
+                  <Link href={l.href} className="text-sm text-foreground/85 transition-colors hover:text-primary">
                     {l.label}
                   </Link>
                 </li>
@@ -71,7 +71,7 @@ export function PublicFooter() {
           </div>
         ))}
       </Container>
-      <div className="border-t border-gray-200 dark:border-gray-800/60">
+      <div className="shadow-[inset_0_1px_0_rgba(24,24,27,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
         <Container className="flex flex-col items-center justify-between gap-2 py-5 text-xs text-muted-foreground sm:flex-row">
           <p>© {new Date().getFullYear()} RestOS. All rights reserved.</p>
           <p>Made with ♥ for food lovers.</p>

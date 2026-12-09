@@ -29,16 +29,16 @@ export function CheckoutLineItems(props: Props) {
           return (
             <li
               key={item.id}
-              className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]"
+              className="relative grid grid-cols-[64px_minmax(0,1fr)_auto] grid-rows-2 items-center gap-x-3 gap-y-2 rounded-2xl bg-card p-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:flex sm:gap-4 sm:p-4"
             >
               <BaseImage
                 src={item.image ?? null}
                 alt={item.name}
                 fill
                 sizes="72px"
-                containerClassName="h-[72px] w-[72px] shrink-0 rounded-xl"
+                containerClassName="col-start-1 row-span-2 h-16 w-16 shrink-0 rounded-xl bg-muted sm:h-[72px] sm:w-[72px]"
               />
-              <div className="min-w-0 flex-1">
+              <div className="col-start-2 row-start-1 min-w-0 pr-8 sm:flex-1 sm:pr-0">
                 <h3 className="line-clamp-1 text-sm font-semibold text-foreground">
                   {item.name}
                 </h3>
@@ -47,11 +47,11 @@ export function CheckoutLineItems(props: Props) {
                 </p>
               </div>
 
-              <div className="flex items-center gap-1 rounded-full bg-silk-with-hover px-1 py-0.5">
+              <div className="col-start-2 row-start-2 flex w-fit items-center gap-1 rounded-full bg-muted px-1 py-0.5 sm:ml-auto">
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-7 w-7 rounded-full text-muted-foreground hover:text-primary"
+                  className="h-7 w-7 rounded-full text-muted-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50"
                   onClick={() =>
                     dispatch(updateQuantity({ id: item.id, quantity: item.quantity - 1 }))
                   }
@@ -65,7 +65,7 @@ export function CheckoutLineItems(props: Props) {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-7 w-7 rounded-full text-muted-foreground hover:text-primary"
+                  className="h-7 w-7 rounded-full text-muted-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50"
                   onClick={() =>
                     dispatch(updateQuantity({ id: item.id, quantity: item.quantity + 1 }))
                   }
@@ -75,14 +75,14 @@ export function CheckoutLineItems(props: Props) {
                 </Button>
               </div>
 
-              <div className="hidden w-20 text-right text-sm font-semibold tabular-nums sm:block">
+              <div className="col-start-3 row-start-2 w-auto text-right text-sm font-semibold tabular-nums sm:w-20">
                 ${lineTotal.toFixed(2)}
               </div>
 
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 text-muted-foreground hover:text-primary"
+                className="absolute right-2 top-2 h-8 w-8 text-muted-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50 sm:static"
                 onClick={() => dispatch(removeFromCart(item.id))}
                 aria-label={`Remove ${item.name}`}
               >

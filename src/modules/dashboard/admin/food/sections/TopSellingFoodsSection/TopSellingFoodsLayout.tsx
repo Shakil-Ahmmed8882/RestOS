@@ -32,6 +32,7 @@ export function TopSellingFoodsLayout() {
             variant="outline"
             size="sm"
             onClick={() => router.push("/admin/dashboard/foods")}
+            className="focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             View All
             <Icon icon="solar:arrow-right-linear" className="h-4 w-4 ml-2" />
@@ -40,7 +41,7 @@ export function TopSellingFoodsLayout() {
       </div>
 
       {topFoods.length === 0 ? (
-        <div className="bg-white dark:bg-zinc-900/50 rounded-xl p-8 text-center">
+        <div className="rounded-2xl bg-card p-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
           <Icon icon="solar:bag-linear" className="h-12 w-12 mx-auto mb-3 opacity-40" />
           <p className="text-muted-foreground">No foods available yet</p>
         </div>

@@ -37,7 +37,7 @@ export function SavedGrid({ saves }: Props) {
   return (
     <div className="space-y-5">
       <NoResultFoundWrapper data={rows} title={empty.title} description={empty.description}>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {rows.map((row) => {
             if (!row?._id) return null;
             if (row.resourceDeleted || !row.resource) {
@@ -58,7 +58,7 @@ export function SavedGrid({ saves }: Props) {
       </NoResultFoundWrapper>
 
       <ShowIf condition={totalPages > 1}>
-        <div className="flex items-center justify-between rounded-2xl bg-white px-5 py-3 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+        <div className="flex items-center justify-between rounded-2xl bg-card px-5 py-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
           <p className="text-xs text-muted-foreground">
             Page {page} of {totalPages}
             {meta?.total ? ` · ${meta.total} saved` : ""}

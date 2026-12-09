@@ -32,7 +32,7 @@ function resolveOrderId(row: PaymentDoc): string | null {
 const STATUS_STYLE: Record<PaymentStatus, { label: string; chip: string; icon: string }> = {
   completed: {
     label: "Paid",
-    chip: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    chip: "bg-emerald-500/10 text-emerald-700/80 dark:text-emerald-300/80",
     icon: "solar:check-circle-bold-duotone",
   },
   pending: {
@@ -111,7 +111,7 @@ export function PurchasesList(props: Props) {
         return (
           <li
             key={row._id}
-            className="group flex items-center gap-4 rounded-2xl bg-white px-4 py-3.5 ring-1 ring-zinc-200/60 transition-colors hover:bg-silk-with-hover dark:bg-zinc-900/60 dark:ring-white/[0.04]"
+            className="group flex items-center gap-4 rounded-2xl bg-card px-4 py-3.5 ring-1 ring-zinc-200/60 transition-colors hover:bg-silk-with-hover dark:ring-white/[0.04]"
           >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-silk-with-hover text-primary">
               <Icon icon={styles.icon} className="h-5 w-5" />
@@ -146,7 +146,7 @@ export function PurchasesList(props: Props) {
                 variant="ghost"
                 disabled={paying}
                 onClick={() => resumePayment(orderId)}
-                className="ml-2 text-primary hover:text-primary"
+                className="ml-2 text-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50"
               >
                 <Icon icon="solar:play-circle-bold-duotone" className="mr-1 h-4 w-4" />
                 Resume
@@ -154,7 +154,7 @@ export function PurchasesList(props: Props) {
             </ShowIf>
 
             <ShowIf condition={row?.status === "completed" && !!orderId}>
-              <Button asChild size="sm" variant="ghost" className="ml-2 text-muted-foreground hover:text-primary">
+              <Button asChild size="sm" variant="ghost" className="ml-2 text-muted-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50">
                 <Link href={`/food-details/${orderId}`}>
                   <Icon icon="solar:arrow-right-up-linear" className="mr-1 h-4 w-4" />
                   Reorder
@@ -188,7 +188,7 @@ function EmptyState({ filter }: { filter: string }) {
   const c = copy[filter] ?? copy.completed;
 
   return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl bg-white py-14 text-center ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+    <div className="flex flex-col items-center gap-3 rounded-2xl bg-card py-14 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
       <Icon icon="solar:wallet-money-bold-duotone" className="h-12 w-12 text-muted-foreground/70" />
       <div className="space-y-1">
         <h3 className="text-base font-semibold text-foreground">{c.title}</h3>

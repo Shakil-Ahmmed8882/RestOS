@@ -56,15 +56,15 @@ export function PurchasesStatsRow(props: Props) {
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="rounded-2xl bg-white p-4 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]"
+          className="min-h-[126px] rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
         >
           <div className="flex items-center justify-between">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <p className="text-[11px] font-medium text-muted-foreground">
               {stat.label}
             </p>
             <Icon icon={stat.icon} className="h-4 w-4 text-primary" />
           </div>
-          <p className="mt-2 text-2xl font-bold tabular-nums tracking-tight text-foreground">
+          <p className="mt-4 text-2xl font-bold tabular-nums tracking-tight text-foreground">
             {stat.value}
           </p>
           {stat.hint ? (

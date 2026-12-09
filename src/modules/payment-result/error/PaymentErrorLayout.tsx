@@ -27,12 +27,12 @@ const COPY = {
   cancelled: {
     icon: "solar:close-circle-bold-duotone",
     badge: "Cancelled",
-    badgeClass: "bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400",
-    dotClass: "bg-zinc-400",
+    badgeClass: "bg-muted text-muted-foreground",
+    dotClass: "bg-muted-foreground/50",
     title: "Payment cancelled",
     body: "You chose to stop the payment. No charge was made. Your cart is waiting — come back whenever you're ready.",
     primaryCta: "Back to cart",
-    glow: "bg-zinc-400/6 dark:bg-zinc-600/8",
+    glow: "bg-muted/40",
   },
 } as const;
 
@@ -94,7 +94,7 @@ export function PaymentErrorLayout(props: Props) {
   const hasPendingOrders = pendingOrderIds.length > 0;
 
   return (
-    <div className="relative min-h-screen bg-white dark:bg-[#0f0f0f] overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden bg-background">
 
       {/* Ambient glow */}
       <div
@@ -144,10 +144,10 @@ export function PaymentErrorLayout(props: Props) {
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            className="mb-8 w-full rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] overflow-hidden"
+            className="mb-8 w-full overflow-hidden rounded-3xl bg-card ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
           >
             {/* Status */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-100 dark:border-white/[0.04]">
+            <div className="flex items-center justify-between bg-muted/40 px-5 py-4">
               <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Status
               </span>
@@ -159,7 +159,7 @@ export function PaymentErrorLayout(props: Props) {
 
             {/* Transaction ref */}
             {shortTxn && (
-              <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-100 dark:border-white/[0.04]">
+              <div className="relative flex items-center justify-between px-5 py-4 after:absolute after:inset-x-5 after:bottom-0 after:h-px after:bg-muted">
                 <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                   Reference
                 </span>
@@ -195,7 +195,7 @@ export function PaymentErrorLayout(props: Props) {
               type="button"
               disabled={retrying}
               onClick={retry}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 active:opacity-80 disabled:opacity-60"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:opacity-80 disabled:opacity-60"
             >
               {retrying ? (
                 <>
@@ -212,7 +212,7 @@ export function PaymentErrorLayout(props: Props) {
           ) : (
             <Link
               href="/cart"
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 active:opacity-80"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:opacity-80"
             >
               <Icon icon="solar:cart-large-2-bold-duotone" className="h-4 w-4" />
               Back to cart
@@ -222,7 +222,7 @@ export function PaymentErrorLayout(props: Props) {
           {/* Secondary CTA */}
           <Link
             href="/user/dashboard/purchasedList"
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-zinc-100 px-6 text-[15px] font-semibold text-foreground transition-colors hover:bg-zinc-200 dark:bg-zinc-800/60 dark:hover:bg-zinc-800"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-muted px-6 text-[15px] font-semibold text-foreground transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             View purchases
           </Link>

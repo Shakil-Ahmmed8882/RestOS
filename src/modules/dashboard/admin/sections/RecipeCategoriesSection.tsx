@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Icon } from "@iconify/react";
 import { toast } from "sonner";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { BaseInput } from "@/components/rest-os-ui/forms/BaseInput";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -33,9 +33,9 @@ export function RecipeCategoriesSection() {
 
   return (
     <div className="space-y-6">
-      <Card className="flex items-center gap-3 p-4">
-        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="New recipe category…" />
-        <Button onClick={handleCreate} loading={creating}>
+      <Card className="flex flex-col gap-3 rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:flex-row">
+        <BaseInput value={name} onChange={(e) => setName(e.target.value)} placeholder="New recipe category…" />
+        <Button onClick={handleCreate} loading={creating} className="focus-visible:ring-2 focus-visible:ring-primary/50">
           <Icon icon="solar:add-circle-linear" className="h-4 w-4" /> Add
         </Button>
       </Card>
@@ -47,7 +47,7 @@ export function RecipeCategoriesSection() {
       ) : (
         <div className="grid gap-3 md:grid-cols-3">
           {items.map((c) => (
-            <Card key={c._id} className="flex items-center justify-between gap-2 p-4">
+            <Card key={c._id} className="flex items-center justify-between gap-2 rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
               <span className="font-medium">{c.name}</span>
               <Button
                 variant="ghost"
@@ -62,7 +62,7 @@ export function RecipeCategoriesSection() {
                   }
                 }}
               >
-                <Icon icon="solar:trash-bin-trash-linear" className="h-4 w-4 text-destructive" />
+                <Icon icon="solar:trash-bin-trash-linear" className="h-4 w-4 text-muted-foreground transition-colors hover:text-primary" />
               </Button>
             </Card>
           ))}
