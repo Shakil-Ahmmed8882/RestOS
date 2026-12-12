@@ -4,9 +4,7 @@ import { API_CACHE_TAGS } from "@/cache/API_CACHE_KEY";
 // Backend accepts either a single orderId or an array of orderIds.
 // When orderIds[] is sent, the server creates ONE SSLCommerz session that
 // sums all order totals — the user pays once for the whole cart.
-export type InitiatePaymentRequest =
-  | { orderId: string }
-  | { orderIds: string[] };
+export type InitiatePaymentRequest = ({ orderId: string } | { orderIds: string[] }) & { provider?: "sslcommerz" | "bkash" };
 
 export interface InitiatePaymentResponseData {
   success: boolean;
@@ -41,6 +39,7 @@ export interface PaymentDoc {
   currency: string;
   transactionId: string;
   status: PaymentStatus;
+  verificationPending?: boolean;
   createdAt: string;
 }
 
@@ -49,6 +48,11 @@ export interface PaymentHistoryResponse {
   message?: string;
   data: PaymentDoc[];
   meta?: { total: number; page: number; limit: number; pages: number };
+}
+
+export interface PaymentHistorySummaryResponse {
+  success: boolean;
+  data: { completed: number; pending: number; failed: number; cancelled: number; all: number };
 }
 
 export interface PaymentDetailsResponse {
@@ -74,6 +78,9 @@ const paymentApi = baseApi.injectEndpoints({
       },
       providesTags: [API_CACHE_TAGS.PAYMENT_HISTORY],
     }),
+    getPaymentHistorySummary: builder.query<PaymentHistorySummaryResponse, void>({
+      query: () => ({ url: "/payments/history/summary", method: "GET" }),
+    }),
     getPaymentDetails: builder.query<PaymentDetailsResponse, string>({
       query: (paymentId) => ({ url: `/payments/${paymentId}`, method: "GET" }),
       providesTags: (_res, _err, id) => [{ type: API_CACHE_TAGS.PAYMENT_DETAILS, id }],
@@ -84,6 +91,7 @@ const paymentApi = baseApi.injectEndpoints({
 export const {
   useInitiatePaymentMutation,
   useGetPaymentHistoryQuery,
+  useGetPaymentHistorySummaryQuery,
   useGetPaymentDetailsQuery,
 } = paymentApi;
 export default paymentApi;

@@ -7,7 +7,11 @@ import { PaymentErrorLayout } from "@/modules/payment-result/error/PaymentErrorL
 function ErrorPage() {
   const search  = useSearchParams();
   const raw     = search.get("variant");
-  const variant = raw === "cancelled" ? "cancelled" : "failed";
+  const variant = raw === "cancelled"
+    ? "cancelled"
+    : raw === "verification"
+      ? "verification"
+      : "failed";
 
   return <PaymentErrorLayout variant={variant} />;
 }

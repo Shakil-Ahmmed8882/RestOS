@@ -1,257 +1,75 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
-import { Icon } from "@iconify/react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useInitiatePaymentMutation } from "@/redux/featureApi/paymentApi";
 import { CHECKOUT_STORAGE_KEYS } from "@/modules/checkout/hooks/usePlaceOrderAndPay";
 
-type ErrorVariant = "failed" | "cancelled";
-
+type ErrorVariant = "failed" | "cancelled" | "verification";
 type Props = { variant: ErrorVariant };
 
 const COPY = {
-  failed: {
-    icon: "solar:shield-warning-bold-duotone",
-    badge: "Payment failed",
-    badgeClass: "bg-primary/10 text-primary",
-    dotClass: "bg-primary",
-    title: "Something went wrong",
-    body: "The payment couldn't be completed. No money was taken. Your cart and open orders are safe — try again whenever you're ready.",
-    primaryCta: "Retry payment",
-    glow: "bg-primary/8 dark:bg-primary/6",
-  },
-  cancelled: {
-    icon: "solar:close-circle-bold-duotone",
-    badge: "Cancelled",
-    badgeClass: "bg-muted text-muted-foreground",
-    dotClass: "bg-muted-foreground/50",
-    title: "Payment cancelled",
-    body: "You chose to stop the payment. No charge was made. Your cart is waiting — come back whenever you're ready.",
-    primaryCta: "Back to cart",
-    glow: "bg-muted/40",
-  },
+  failed: { badge: "Payment failed", title: "Something went wrong", body: "The payment couldn’t be completed. No money was taken. Your cart and open orders are safe — try again whenever you’re ready.", primaryCta: "Retry payment", state: "Your cart and open orders are safe" },
+  cancelled: { badge: "Cancelled", title: "Payment cancelled", body: "You chose to stop the payment. No charge was made. Your cart is waiting — come back whenever you’re ready.", primaryCta: "Back to cart", state: "Your cart is waiting" },
+  verification: { badge: "Checking payment", title: "Payment status is not confirmed yet", body: "The gateway returned you to RestOS, but we couldn’t verify the payment yet. Don’t retry yet. Check Purchases for a status update, or contact support with this reference.", primaryCta: "Check payment status", state: "" },
 } as const;
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.07, duration: 0.4, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
-
-export function PaymentErrorLayout(props: Props) {
-  const { variant } = props;
-  const copy        = COPY[variant];
-  const search      = useSearchParams();
-  const router      = useRouter();
-
+export function PaymentErrorLayout({ variant }: Props) {
+  const copy = COPY[variant];
+  const router = useRouter();
   const [pendingOrderIds, setPendingOrderIds] = useState<string[]>([]);
   const [initiatePayment, { isLoading: retrying }] = useInitiatePaymentMutation();
 
-  const transactionId = search.get("transactionId") ?? "";
-  const shortTxn = transactionId
-    ? `${transactionId.slice(0, 8)}…${transactionId.slice(-6)}`
-    : null;
-
   useEffect(() => {
-    if (typeof window === "undefined") return;
     const raw = sessionStorage.getItem(CHECKOUT_STORAGE_KEYS.pendingOrderIds);
-    if (raw) {
-      try { setPendingOrderIds(JSON.parse(raw)); } catch { /* ignore */ }
-    }
+    if (raw) { try { setPendingOrderIds(JSON.parse(raw)); } catch { /* ignore malformed checkout state */ } }
   }, []);
 
   const retry = async () => {
-    if (pendingOrderIds.length === 0) {
+    if (!pendingOrderIds.length) {
       toast.error("No orders to retry. Please go back to your cart.");
       router.push("/cart");
       return;
     }
     try {
-      const body =
-        pendingOrderIds.length === 1
-          ? { orderId: pendingOrderIds[0] }
-          : { orderIds: pendingOrderIds };
-      const res = await initiatePayment(body).unwrap();
-      const url = res?.data?.paymentUrl;
+      const body = pendingOrderIds.length === 1 ? { orderId: pendingOrderIds[0] } : { orderIds: pendingOrderIds };
+      const response = await initiatePayment(body).unwrap();
+      const url = response?.data?.paymentUrl;
       if (!url) throw new Error("Gateway did not return a redirect URL.");
       window.location.href = url;
-    } catch (err) {
-      const message =
-        (err as { data?: { message?: string }; message?: string })?.data?.message ??
-        (err as { message?: string })?.message ??
-        "Could not restart payment. Try again in a moment.";
-      toast.error(message);
+    } catch (error) {
+      const err = error as { data?: { message?: string }; message?: string };
+      toast.error(err?.data?.message ?? err?.message ?? "Could not restart payment. Try again in a moment.");
     }
   };
 
-  const hasPendingOrders = pendingOrderIds.length > 0;
-
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background">
-
-      {/* Ambient glow */}
-      <div
-        aria-hidden
-        className={`pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[480px] -translate-x-1/2 rounded-full blur-[120px] ${copy.glow}`}
-      />
-
-      <div className="relative mx-auto flex min-h-screen max-w-lg flex-col items-center justify-center px-6 py-20">
-
-        {/* ── Icon ── */}
-        <motion.div
-          initial={{ scale: 0.4, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 240, damping: 20, delay: 0.05 }}
-          className="mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/20"
-        >
-          <Icon icon={copy.icon} className="h-10 w-10 text-primary" />
-        </motion.div>
-
-        {/* ── Heading ── */}
-        <motion.div
-          custom={0}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="mb-2 text-center"
-        >
-          <h1 className="text-[28px] font-bold tracking-tight text-foreground">
-            {copy.title}
-          </h1>
-        </motion.div>
-
-        <motion.p
-          custom={1}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="mb-8 text-center text-[15px] leading-relaxed text-muted-foreground"
-        >
-          {copy.body}
-        </motion.p>
-
-        {/* ── Meta card — only rendered when we have context data ── */}
-        {(shortTxn || hasPendingOrders) && (
-          <motion.div
-            custom={2}
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            className="mb-8 w-full overflow-hidden rounded-3xl bg-card ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
-          >
-            {/* Status */}
-            <div className="flex items-center justify-between bg-muted/40 px-5 py-4">
-              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Status
-              </span>
-              <span className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${copy.badgeClass}`}>
-                <span className={`h-1.5 w-1.5 rounded-full ${copy.dotClass}`} />
-                {copy.badge}
-              </span>
-            </div>
-
-            {/* Transaction ref */}
-            {shortTxn && (
-              <div className="relative flex items-center justify-between px-5 py-4 after:absolute after:inset-x-5 after:bottom-0 after:h-px after:bg-muted">
-                <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Reference
-                </span>
-                <span className="font-mono text-xs text-foreground">{shortTxn}</span>
-              </div>
+    <main className="grid min-h-screen place-items-center bg-zinc-50 px-4 py-[25px] text-zinc-950 dark:bg-[#101012] dark:text-[#f5f5f6] sm:px-6">
+      <article className="w-full max-w-[960px] rounded-[20px] bg-white px-6 pb-6 dark:bg-[#17171a] sm:px-[38px] sm:pb-8">
+        <header className="grid items-end gap-4 border-b border-zinc-300 py-6 dark:border-[#303035] sm:grid-cols-[1fr_auto] sm:gap-7 sm:pb-[25px] sm:pt-[34px]">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[.13em] text-zinc-500 dark:text-[#a3a3aa]">{copy.badge}</p>
+            <h1 className="mb-[7px] mt-[5px] text-2xl font-semibold leading-tight tracking-[-.04em] sm:text-[29px]">{copy.title}</h1>
+            <p className="m-0 max-w-[560px] text-sm leading-[1.65] text-zinc-600 dark:text-[#b5b5bb]">{copy.body}</p>
+          </div>
+          {copy.state && <span className="text-xs font-semibold text-primary sm:whitespace-nowrap">{copy.state}</span>}
+        </header>
+        <footer className="flex flex-col gap-4 pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-[22px] sm:pt-[23px]">
+          <p className="m-0 text-xs text-zinc-500 dark:text-[#a3a3aa]">Secured by SSLCommerz</p>
+          <nav className="grid gap-2 sm:flex sm:gap-[10px]">
+            {variant === "verification" ? (
+              <Link href="/user/dashboard/purchasedList" className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-[#d61e71] px-[18px] text-sm font-semibold text-white hover:bg-[#bd185f]">{copy.primaryCta}</Link>
+            ) : variant === "cancelled" ? (
+              <Link href="/cart" className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-[#d61e71] px-[18px] text-sm font-semibold text-white hover:bg-[#bd185f]">{copy.primaryCta}</Link>
+            ) : (
+              <button type="button" onClick={() => void retry()} disabled={retrying} className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-[#d61e71] px-[18px] text-sm font-semibold text-white hover:bg-[#bd185f] disabled:opacity-60">{retrying ? "Redirecting…" : copy.primaryCta}</button>
             )}
-
-            {/* Pending orders */}
-            {hasPendingOrders && (
-              <div className="flex items-center justify-between px-5 py-4">
-                <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Awaiting payment
-                </span>
-                <span className="text-xs font-semibold tabular-nums text-foreground">
-                  {pendingOrderIds.length} order{pendingOrderIds.length > 1 ? "s" : ""}
-                </span>
-              </div>
-            )}
-          </motion.div>
-        )}
-
-        {/* ── CTAs ── */}
-        <motion.div
-          custom={3}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="flex w-full flex-col gap-3"
-        >
-          {/* Primary CTA — retry for failed, back-to-cart for cancelled */}
-          {variant === "failed" && hasPendingOrders ? (
-            <button
-              type="button"
-              disabled={retrying}
-              onClick={retry}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:opacity-80 disabled:opacity-60"
-            >
-              {retrying ? (
-                <>
-                  <Icon icon="svg-spinners:ring-resize" className="h-4 w-4" />
-                  Redirecting…
-                </>
-              ) : (
-                <>
-                  <Icon icon="solar:play-circle-bold-duotone" className="h-4 w-4" />
-                  Retry payment
-                </>
-              )}
-            </button>
-          ) : (
-            <Link
-              href="/cart"
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:opacity-80"
-            >
-              <Icon icon="solar:cart-large-2-bold-duotone" className="h-4 w-4" />
-              Back to cart
-            </Link>
-          )}
-
-          {/* Secondary CTA */}
-          <Link
-            href="/user/dashboard/purchasedList"
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-muted px-6 text-[15px] font-semibold text-foreground transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            View purchases
-          </Link>
-        </motion.div>
-
-        {/* ── Help line ── */}
-        <motion.p
-          custom={4}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="mt-8 text-center text-[12px] text-muted-foreground"
-        >
-          Need help?{" "}
-          <Link
-            href="/food"
-            className="text-primary underline-offset-2 hover:underline"
-          >
-            Browse menu
-          </Link>
-          {" · "}
-          <Link
-            href="/user/dashboard/purchasedList"
-            className="text-primary underline-offset-2 hover:underline"
-          >
-            My orders
-          </Link>
-        </motion.p>
-      </div>
-    </div>
+            {variant !== "verification" && <Link href="/user/dashboard/purchasedList" className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-zinc-100 px-[18px] text-sm font-semibold text-zinc-950 hover:bg-zinc-200 dark:bg-[#252529] dark:text-[#f5f5f6] dark:hover:bg-[#303035]">View purchases</Link>}
+          </nav>
+        </footer>
+      </article>
+    </main>
   );
 }

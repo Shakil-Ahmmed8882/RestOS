@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Icon } from "@iconify/react";
-import { ShowIf } from "@/components/common/ShowIf";
 import { Button } from "@/components/ui/button";
 import { usePlaceOrderAndPay } from "@/modules/checkout/hooks/usePlaceOrderAndPay";
 import { CheckoutLineItems } from "@/modules/checkout/sections/CheckoutLineItems";
@@ -18,10 +17,15 @@ export function ReviewAndPaySection() {
 
   return (
     <>
-      <section className="grid gap-6 lg:grid-cols-[1fr_360px]">
-        <CheckoutLineItems checkout={checkout} />
-        <CheckoutSummaryCard checkout={checkout} />
-      </section>
+      <article className="mx-auto w-full max-w-[1040px] rounded-[20px] bg-white px-6 py-7 text-zinc-950 dark:bg-[#17171a] dark:text-[#f5f5f6] sm:px-10 sm:py-[35px]">
+        <p className="text-[11px] font-semibold uppercase tracking-[.13em] text-zinc-500 dark:text-[#a3a3aa]">Checkout</p>
+        <h1 className="mb-1 mt-[5px] text-[24px] font-semibold leading-tight tracking-[-.04em] sm:text-[27px]">Review and pay</h1>
+        <p className="m-0 text-sm text-zinc-500 dark:text-[#a3a3aa]">Your order</p>
+        <div className="mt-[18px] grid gap-6 sm:mt-[25px] sm:grid-cols-[1.3fr_.7fr] sm:gap-[70px]">
+          <CheckoutLineItems checkout={checkout} />
+          <CheckoutSummaryCard checkout={checkout} />
+        </div>
+      </article>
 
       <AlreadyOrderedModal
         open={checkout.showDuplicateModal}
@@ -45,9 +49,6 @@ function EmptyCart() {
       <Button asChild className="focus-visible:ring-2 focus-visible:ring-primary/50">
         <Link href="/food">Browse menu</Link>
       </Button>
-      <ShowIf condition={false}>
-        <span className="sr-only" />
-      </ShowIf>
     </div>
   );
 }

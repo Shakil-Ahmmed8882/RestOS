@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import orderApi, {
@@ -11,10 +10,12 @@ import orderApi, {
   type OrderListResponse,
 } from "@/redux/featureApi/orderApi";
 import { useInitiatePaymentMutation } from "@/redux/featureApi/paymentApi";
+import { useMultipageModalSelector } from "@/components/rest-os-ui/modal/multipage-modal/provider/MultipageModalContext";
 
 const PENDING_ORDER_IDS = "checkout.pendingOrderIds";
 const PENDING_TXN_ID    = "checkout.pendingTxnId";
 const PENDING_TOTAL     = "checkout.pendingTotal";
+const PENDING_ITEMS    = "checkout.pendingItems";
 
 // Flattens the doubly-nested response shape the backend returns:
 //   data: [[OrderDoc], [OrderDoc], ...]  →  OrderDoc[]
@@ -27,7 +28,7 @@ function flattenOrders(response: CreateOrderResponse): OrderDoc[] {
 }
 
 export function usePlaceOrderAndPay() {
-  const router   = useRouter();
+  const { goTo } = useMultipageModalSelector();
   const dispatch = useAppDispatch();
   const items    = useAppSelector((s) => s.cart.items);
   const user     = useAppSelector((s) => s.auth.user);
@@ -42,15 +43,19 @@ export function usePlaceOrderAndPay() {
 
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
 
-  const run = async () => {
+  const run = async (provider: "sslcommerz" | "bkash" = "sslcommerz") => {
     if (inFlight.current) return;
     if (!user?.id) {
       toast.error("Please sign in to continue checkout.");
-      router.push("/auth/login");
+      goTo("sign-in");
       return;
     }
     if (items.length === 0) {
       toast.error("Your cart is empty.");
+      return;
+    }
+    if (provider === "sslcommerz" && subtotal < 10) {
+      toast.error("SSLCommerz requires a minimum payment of BDT 10.00. Add items to your cart and try again.");
       return;
     }
 
@@ -73,11 +78,18 @@ export function usePlaceOrderAndPay() {
 
       let orders = flattenOrders(response);
 
-      // Backend silently drops duplicate / out-of-stock lines. If everything
-      // got dropped, the user already has those orders sitting in "pending".
-      // Look them up and continue to SSLCommerz with them — same end result,
-      // no dead-end UI.
-      if (orders.length === 0) {
+      // The backend omits duplicate pending lines. Add any matching existing
+      // orders so a mixed new/retried cart is paid in one transaction.
+      const orderFoodId = (order: OrderDoc) =>
+        typeof order.food === "object" && order.food !== null
+          ? order.food._id
+          : order.food;
+      const representedFoodIds = new Set(orders.map(orderFoodId).filter(Boolean));
+      const missingFoodIds = items
+        .map((item) => item.id)
+        .filter((foodId) => !representedFoodIds.has(foodId));
+
+      if (missingFoodIds.length > 0) {
         toast.loading("Resuming your pending orders…", { id: toastId });
         const pendingResult = await dispatch(
           orderApi.endpoints.getAllOrders.initiate([
@@ -88,34 +100,34 @@ export function usePlaceOrderAndPay() {
         ).unwrap() as OrderListResponse;
 
         const pending = pendingResult?.data?.result ?? [];
-        const cartFoodIds = new Set(items.map((it) => it.id));
-        orders = pending.filter((o) => {
-          const foodId =
-            typeof o?.food === "object" && o?.food !== null
-              ? (o.food as { _id?: string })?._id
-              : (o?.food as string | undefined);
-          return !!o?._id && (!foodId || cartFoodIds.has(foodId));
-        });
+        const pendingByFoodId = new Map(
+          pending
+            .map((order) => [orderFoodId(order), order] as const)
+            .filter(([foodId]) => !!foodId),
+        );
+        const resumedOrders = missingFoodIds
+          .map((foodId) => pendingByFoodId.get(foodId))
+          .filter((order): order is OrderDoc => !!order?._id);
+        orders = [...orders, ...resumedOrders];
 
-        if (orders.length === 0) {
+        const coveredFoodIds = new Set(orders.map(orderFoodId).filter(Boolean));
+        const stillMissing = items.filter((item) => !coveredFoodIds.has(item.id));
+        if (stillMissing.length > 0) {
           throw new Error(
-            "These items are already ordered, but no pending order could be found to pay for. Visit your purchases page to check status.",
+            "Some cart items could not be added to payment. Visit your purchases page to check their order status, then try again.",
           );
         }
-      } else if (orders.length < items.length) {
-        toast.warning(
-          `${items.length - orders.length} item(s) were already in an open order — paying for everything together.`,
-        );
       }
 
       // STEP 2 — one SSLCommerz session for all orders (backend sums totals)
       const orderIds = orders.map((o) => o._id).filter(Boolean);
       sessionStorage.setItem(PENDING_ORDER_IDS, JSON.stringify(orderIds));
+      sessionStorage.setItem(PENDING_ITEMS, JSON.stringify(items.map(({ id, name, quantity, price }) => ({ id, name, quantity, price }))));
 
       setPhase("opening");
       toast.loading("Opening secure payment…", { id: toastId });
 
-      const initiateResponse = await initiatePayment({ orderIds }).unwrap();
+      const initiateResponse = await initiatePayment({ orderIds, provider }).unwrap();
       const paymentUrl    = initiateResponse?.data?.paymentUrl;
       const transactionId = initiateResponse?.data?.transactionId;
       const totalAmount   = initiateResponse?.data?.totalAmount;
@@ -151,7 +163,8 @@ export function usePlaceOrderAndPay() {
     subtotal,
     isLoading,
     phase,
-    run,
+    run: () => run("sslcommerz"),
+    runWithProvider: run,
     dispatch,
     // Legacy flags kept for `ReviewAndPaySection` (the /checkout route).
     // The new cart-side `PaymentDemoModal` does not use them — duplicate
@@ -165,4 +178,5 @@ export const CHECKOUT_STORAGE_KEYS = {
   pendingOrderIds: PENDING_ORDER_IDS,
   pendingTxnId:    PENDING_TXN_ID,
   pendingTotal:    PENDING_TOTAL,
+  pendingItems:    PENDING_ITEMS,
 } as const;

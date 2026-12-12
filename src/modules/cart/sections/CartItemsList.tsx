@@ -23,7 +23,7 @@ export function CartItemsList() {
           />
           <div className="min-w-0 pr-10 sm:flex-1 sm:pr-0">
             <h3 className="line-clamp-1 font-semibold">{item.name}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">${item.price.toFixed(2)}</p>
+            <p className="mt-1 text-sm text-muted-foreground">৳{item.price.toFixed(2)}</p>
           </div>
           <div className="col-span-2 flex items-center justify-center rounded-full bg-muted sm:ml-auto sm:col-auto">
             <Button
@@ -44,7 +44,7 @@ export function CartItemsList() {
               <Icon icon="solar:add-circle-linear" className="h-4 w-4" />
             </Button>
           </div>
-          <p className="col-span-2 text-right font-semibold tabular-nums sm:col-auto sm:w-20">${(item.price * item.quantity).toFixed(2)}</p>
+          <p className="col-span-2 text-right font-semibold tabular-nums sm:col-auto sm:w-20">৳{(item.price * item.quantity).toFixed(2)}</p>
           <Button variant="ghost" size="icon" className="absolute right-3 top-3 transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50 sm:static" onClick={() => dispatch(removeFromCart(item.id))}>
             <Icon icon="solar:trash-bin-trash-linear" className="h-4 w-4 text-current" />
           </Button>

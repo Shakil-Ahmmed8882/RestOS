@@ -3,187 +3,67 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
-import { Icon } from "@iconify/react";
 import { useAppDispatch } from "@/redux/hooks";
 import { clearCart } from "@/redux/slices/cartSlice";
 import { baseApi } from "@/redux/featureApi/baseApi";
 import { API_CACHE_TAGS } from "@/cache/API_CACHE_KEY";
 import { CHECKOUT_STORAGE_KEYS } from "@/modules/checkout/hooks/usePlaceOrderAndPay";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.08, duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
+type PendingItem = { id: string; name: string; quantity: number; price: number };
 
 export function PaymentSuccessLayout() {
-  const search   = useSearchParams();
+  const search = useSearchParams();
   const dispatch = useAppDispatch();
   const [orderIds, setOrderIds] = useState<string[]>([]);
+  const [items, setItems] = useState<PendingItem[]>([]);
+  const [amount, setAmount] = useState<string | null>(null);
   const transactionId = search.get("transactionId") ?? "";
+  const shortTxn = transactionId ? `${transactionId.slice(0, 8)}…${transactionId.slice(-6)}` : null;
+  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0) || orderIds.length;
+  const orderLabel = items.length === 1 ? items[0].name : items.length > 1 ? items.map((item) => item.name).join(", ") : null;
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-
-    // Read stored order IDs before clearing
-    const raw = sessionStorage.getItem(CHECKOUT_STORAGE_KEYS.pendingOrderIds);
-    if (raw) {
-      try { setOrderIds(JSON.parse(raw)); } catch { /* ignore */ }
-    }
-
-    // Clear cart + invalidate all relevant caches
+    const rawIds = sessionStorage.getItem(CHECKOUT_STORAGE_KEYS.pendingOrderIds);
+    if (rawIds) { try { setOrderIds(JSON.parse(rawIds)); } catch { /* ignore malformed checkout state */ } }
+    const rawItems = sessionStorage.getItem(CHECKOUT_STORAGE_KEYS.pendingItems);
+    if (rawItems) { try { setItems(JSON.parse(rawItems)); } catch { /* ignore malformed checkout state */ } }
+    const rawTotal = sessionStorage.getItem(CHECKOUT_STORAGE_KEYS.pendingTotal);
+    if (rawTotal && Number.isFinite(Number(rawTotal))) setAmount(Number(rawTotal).toFixed(2));
     dispatch(clearCart());
-    dispatch(
-      baseApi.util.invalidateTags([
-        API_CACHE_TAGS.PAYMENT_HISTORY,
-        API_CACHE_TAGS.ORDER_LIST,
-        API_CACHE_TAGS.ORDER_PENDING,
-        API_CACHE_TAGS.ORDER_PURCHASED,
-        API_CACHE_TAGS.ORDER_SUMMARY,
-      ]),
-    );
-
+    dispatch(baseApi.util.invalidateTags([API_CACHE_TAGS.PAYMENT_HISTORY, API_CACHE_TAGS.ORDER_LIST, API_CACHE_TAGS.ORDER_PENDING, API_CACHE_TAGS.ORDER_PURCHASED, API_CACHE_TAGS.ORDER_SUMMARY]));
     sessionStorage.removeItem(CHECKOUT_STORAGE_KEYS.pendingOrderIds);
     sessionStorage.removeItem(CHECKOUT_STORAGE_KEYS.pendingTxnId);
     sessionStorage.removeItem(CHECKOUT_STORAGE_KEYS.pendingTotal);
+    sessionStorage.removeItem(CHECKOUT_STORAGE_KEYS.pendingItems);
   }, [dispatch]);
 
-  const shortTxn = transactionId
-    ? `${transactionId.slice(0, 8)}…${transactionId.slice(-6)}`
-    : null;
-
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background">
-
-      {/* Ambient glow — top centre */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-primary/5 blur-[120px]"
-      />
-
-      <div className="relative mx-auto flex min-h-screen max-w-lg flex-col items-center justify-center px-6 py-20">
-
-        {/* ── Check icon ── */}
-        <motion.div
-          initial={{ scale: 0.4, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.05 }}
-          className="mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/10 ring-1 ring-emerald-500/20"
-        >
-          <Icon
-            icon="solar:check-circle-bold-duotone"
-            className="h-10 w-10 text-emerald-500"
-          />
-        </motion.div>
-
-        {/* ── Heading ── */}
-        <motion.div
-          custom={0}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="mb-2 text-center"
-        >
-          <h1 className="text-[28px] font-bold tracking-tight text-foreground">
-            Payment confirmed
-          </h1>
-        </motion.div>
-
-        <motion.p
-          custom={1}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="mb-8 text-center text-[15px] leading-relaxed text-muted-foreground"
-        >
-          Your order is in the kitchen. We&apos;ll keep you updated as it moves
-          along.
-        </motion.p>
-
-        {/* ── Meta card ── */}
-        <motion.div
-          custom={2}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="mb-8 w-full overflow-hidden rounded-3xl bg-card ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
-        >
-          {/* Status row */}
-          <div className="flex items-center justify-between bg-muted/40 px-5 py-4">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              Status
-            </span>
-            <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Paid
-            </span>
+    <main className="grid min-h-screen place-items-center bg-zinc-50 px-4 py-[26px] text-zinc-950 dark:bg-[#101012] dark:text-[#f5f5f6] sm:px-6">
+      <article className="w-full max-w-[980px] rounded-[20px] bg-white px-6 py-6 dark:bg-[#17171a] sm:px-[38px] sm:py-8">
+        <header className="grid gap-4 border-b border-zinc-300 pb-5 dark:border-[#303035] sm:grid-cols-[1fr_auto] sm:items-center sm:gap-[25px] sm:pb-[22px]">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[.13em] text-zinc-500 dark:text-[#a3a3aa]">Payment confirmed · Paid</p>
+            <h1 className="mb-1.5 mt-1 text-2xl font-semibold leading-tight tracking-[-.04em] sm:text-[27px]">Your order is in the kitchen.</h1>
+            <p className="m-0 text-sm leading-relaxed text-zinc-500 dark:text-[#a3a3aa]">We’ll keep you updated as it moves along.</p>
           </div>
+          {amount && <div className="sm:text-right"><p className="text-[11px] font-semibold uppercase tracking-[.13em] text-zinc-500 dark:text-[#a3a3aa]">Amount paid</p><p className="m-0 mt-1 text-[29px] font-semibold leading-tight tracking-[-.03em] tabular-nums sm:text-[32px]">৳{amount}</p></div>}
+        </header>
 
-          {/* Transaction ID row */}
-          {shortTxn && (
-            <div className="relative flex items-center justify-between px-5 py-4 after:absolute after:inset-x-5 after:bottom-0 after:h-px after:bg-muted">
-              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Transaction
-              </span>
-              <span className="font-mono text-xs text-foreground">{shortTxn}</span>
-            </div>
-          )}
-
-          {/* Orders row */}
-          {orderIds.length > 0 && (
-            <div className="flex items-center justify-between px-5 py-4">
-              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Orders
-              </span>
-              <span className="text-xs font-semibold tabular-nums text-foreground">
-                {orderIds.length} item{orderIds.length > 1 ? "s" : ""} confirmed
-              </span>
-            </div>
-          )}
-        </motion.div>
-
-        {/* ── CTAs ── */}
-        <motion.div
-          custom={3}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="flex w-full flex-col gap-3"
-        >
-          <Link
-            href="/user/dashboard/purchasedList"
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:opacity-80"
-          >
-            <Icon icon="solar:bag-check-bold-duotone" className="h-4.5 w-4.5" />
-            View my purchases
-          </Link>
-          <Link
-            href="/food"
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-muted px-6 text-[15px] font-semibold text-foreground transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            Browse more food
-          </Link>
-        </motion.div>
-
-        {/* ── Footer note ── */}
-        <motion.p
-          custom={4}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="mt-8 flex items-center gap-1.5 text-[12px] text-muted-foreground"
-        >
-          <Icon
-            icon="solar:shield-check-bold-duotone"
-            className="h-3.5 w-3.5 text-primary shrink-0"
-          />
-          Secured by SSLCommerz
-        </motion.p>
-      </div>
-    </div>
+        <div className="grid gap-5 pt-5 sm:grid-cols-[1.2fr_.8fr] sm:gap-[50px] sm:pt-[21px]">
+          <section aria-label="Payment record" className="grid content-start gap-x-[30px] sm:grid-cols-2">
+            {orderLabel && <div className="border-b border-zinc-300 py-[13px] dark:border-[#303035]"><span className="mb-1 block text-[11px] text-zinc-500 dark:text-[#a3a3aa]">Order</span><strong className="text-sm">{orderLabel}</strong></div>}
+            <div className="border-b border-zinc-300 py-[13px] dark:border-[#303035]"><span className="mb-1 block text-[11px] text-zinc-500 dark:text-[#a3a3aa]">Items</span><strong className="text-sm">{itemCount} item{itemCount === 1 ? "" : "s"} confirmed</strong></div>
+            <div className="border-b border-zinc-300 py-[13px] dark:border-[#303035]"><span className="mb-1 block text-[11px] text-zinc-500 dark:text-[#a3a3aa]">Status</span><strong className="text-sm">Paid</strong></div>
+            {shortTxn && <div className="min-w-0 border-b border-zinc-300 py-[13px] dark:border-[#303035]"><span className="mb-1 block text-[11px] text-zinc-500 dark:text-[#a3a3aa]">Transaction</span><span className="block break-all font-mono text-xs">{shortTxn}</span></div>}
+          </section>
+          <nav className="grid content-center gap-[10px]">
+            <Link href="/user/dashboard/purchasedList" className="flex min-h-12 items-center justify-center rounded-[10px] bg-[#d61e71] px-5 text-sm font-semibold text-white hover:bg-[#bd185f]">View my purchases</Link>
+            <Link href="/food" className="flex min-h-12 items-center justify-center rounded-[10px] bg-zinc-100 px-5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 dark:bg-[#252529] dark:text-[#f5f5f6] dark:hover:bg-[#303035]">Browse more food</Link>
+            <p className="m-0 text-center text-[11px] text-zinc-500 dark:text-[#a3a3aa]">Secured by SSLCommerz</p>
+          </nav>
+        </div>
+      </article>
+    </main>
   );
 }

@@ -1,97 +1,27 @@
 "use client";
 
-import { Icon } from "@iconify/react";
-import { BaseImage } from "@/components/common/BaseImage";
-import { Button } from "@/components/ui/button";
-import { removeFromCart, updateQuantity } from "@/redux/slices/cartSlice";
 import type { usePlaceOrderAndPay } from "@/modules/checkout/hooks/usePlaceOrderAndPay";
 
-type Props = {
-  checkout: ReturnType<typeof usePlaceOrderAndPay>;
-};
+type Props = { checkout: ReturnType<typeof usePlaceOrderAndPay> };
 
-export function CheckoutLineItems(props: Props) {
-  const { checkout } = props;
-  const { items, dispatch } = checkout;
+export function CheckoutLineItems({ checkout }: Props) {
+  const { items } = checkout;
+  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between px-1">
-        <h2 className="text-sm font-semibold tracking-tight">Your items</h2>
-        <span className="text-xs text-muted-foreground">
-          {items.length} item{items.length === 1 ? "" : "s"}
-        </span>
+    <section>
+      <p className="text-[11px] font-semibold uppercase tracking-[.13em] text-zinc-500 dark:text-[#a3a3aa]">{itemCount} item{itemCount === 1 ? "" : "s"}</p>
+      {items.map((item) => (
+        <div key={item.id} className="grid grid-cols-[42px_minmax(0,1fr)_auto] items-center gap-[14px] border-b border-zinc-300 py-[18px] dark:border-[#303035] max-sm:grid-cols-[36px_minmax(0,1fr)_auto] max-sm:gap-[10px]">
+          <span className="grid h-[38px] w-[38px] place-items-center rounded-[10px] bg-zinc-100 font-semibold text-primary dark:bg-[#232327] max-sm:h-[34px] max-sm:w-[34px]">{item.quantity}</span>
+          <strong className="min-w-0 truncate text-sm">{item.name}</strong>
+          <strong className="tabular-nums">৳{(item.price * item.quantity).toFixed(2)}</strong>
+        </div>
+      ))}
+      <div className="mt-[14px] flex items-center gap-2 text-[11px] text-zinc-500 dark:text-[#a3a3aa]">
+        <span>Secure payment with bKash, Nagad, Rocket or cards.</span>
+        <img src="/images/payment-logos/sslcommerz.png" alt="SSLCommerz" className="ml-auto h-[35px] w-[94px] object-contain" />
       </div>
-
-      <ul className="space-y-2.5">
-        {items.map((item) => {
-          const lineTotal = item.price * item.quantity;
-          return (
-            <li
-              key={item.id}
-              className="relative grid grid-cols-[64px_minmax(0,1fr)_auto] grid-rows-2 items-center gap-x-3 gap-y-2 rounded-2xl bg-card p-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:flex sm:gap-4 sm:p-4"
-            >
-              <BaseImage
-                src={item.image ?? null}
-                alt={item.name}
-                fill
-                sizes="72px"
-                containerClassName="col-start-1 row-span-2 h-16 w-16 shrink-0 rounded-xl bg-muted sm:h-[72px] sm:w-[72px]"
-              />
-              <div className="col-start-2 row-start-1 min-w-0 pr-8 sm:flex-1 sm:pr-0">
-                <h3 className="line-clamp-1 text-sm font-semibold text-foreground">
-                  {item.name}
-                </h3>
-                <p className="mt-1 text-xs text-muted-foreground tabular-nums">
-                  ${item.price.toFixed(2)} each
-                </p>
-              </div>
-
-              <div className="col-start-2 row-start-2 flex w-fit items-center gap-1 rounded-full bg-muted px-1 py-0.5 sm:ml-auto">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7 rounded-full text-muted-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50"
-                  onClick={() =>
-                    dispatch(updateQuantity({ id: item.id, quantity: item.quantity - 1 }))
-                  }
-                  aria-label="Decrease quantity"
-                >
-                  <Icon icon="solar:minus-linear" className="h-3.5 w-3.5" />
-                </Button>
-                <span className="w-7 text-center text-sm font-semibold tabular-nums">
-                  {item.quantity}
-                </span>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7 rounded-full text-muted-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50"
-                  onClick={() =>
-                    dispatch(updateQuantity({ id: item.id, quantity: item.quantity + 1 }))
-                  }
-                  aria-label="Increase quantity"
-                >
-                  <Icon icon="solar:add-circle-linear" className="h-3.5 w-3.5" />
-                </Button>
-              </div>
-
-              <div className="col-start-3 row-start-2 w-auto text-right text-sm font-semibold tabular-nums sm:w-20">
-                ${lineTotal.toFixed(2)}
-              </div>
-
-              <Button
-                variant="ghost"
-                size="icon"
-                className="absolute right-2 top-2 h-8 w-8 text-muted-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50 sm:static"
-                onClick={() => dispatch(removeFromCart(item.id))}
-                aria-label={`Remove ${item.name}`}
-              >
-                <Icon icon="solar:trash-bin-trash-bold-duotone" className="h-4 w-4" />
-              </Button>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+    </section>
   );
 }

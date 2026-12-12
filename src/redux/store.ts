@@ -53,10 +53,16 @@ const authPersistConfig = {
   transforms: [authEncryptTransform],
 };
 
+const cartPersistConfig = {
+  key: "cart",
+  storage,
+  whitelist: ["items"],
+};
+
 const rootReducer = combineReducers({
   [baseApi.reducerPath]: baseApi.reducer,
   auth: persistReducer(authPersistConfig, authReducer),
-  cart: cartReducer,
+  cart: persistReducer(cartPersistConfig, cartReducer),
 });
 
 export const makeStore = () => {
