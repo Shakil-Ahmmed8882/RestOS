@@ -16,7 +16,7 @@ export function SavedTabs({ saves }: Props) {
   const { tab, handleTabChange, counts } = saves;
 
   return (
-    <div className="flex flex-wrap gap-1 shadow-[inset_0_-1px_0_hsl(var(--muted-foreground)/0.12)]">
+    <div className="flex flex-wrap gap-1 border-b border-primary/10">
       {TABS.map((t) => {
         const active = t.key === tab;
         const n = counts?.[t.key];

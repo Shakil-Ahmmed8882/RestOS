@@ -1,6 +1,7 @@
 "use client";
 
 import { Icon } from "@iconify/react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ShowIf } from "@/components/common/ShowIf";
 import { Button } from "@/components/ui/button";
@@ -73,12 +74,19 @@ function formatDate(iso?: string | null) {
 
 export function PurchasesList(props: Props) {
   const { purchases } = props;
-  const { rows, filter } = purchases;
-  const [initiatePayment, { isLoading: paying }] = useInitiatePaymentMutation();
+  const { rows, allRows, filter, hasMore, loadMore, isFetching, meta } = purchases;
+  const loadMoreRef = useRef<HTMLDivElement>(null);
 
-  if (rows.length === 0) {
-    return <EmptyState filter={filter} />;
-  }
+  useEffect(() => {
+    const target = loadMoreRef.current;
+    if (!target || !hasMore) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) loadMore();
+    }, { rootMargin: "240px" });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [hasMore, loadMore]);
+  const [initiatePayment, { isLoading: paying }] = useInitiatePaymentMutation();
 
   const resumePayment = async (orderId: string | null) => {
     if (!orderId) {
@@ -100,10 +108,16 @@ export function PurchasesList(props: Props) {
   };
 
   return (
+    <>
+    {rows.length === 0 && allRows.length === 0 && !hasMore ? <EmptyState filter={filter} /> : null}
     <ul className="space-y-2">
       {rows.map((row) => {
         if (!row?._id) return null;
-        const styles = statusStyleFor((row?.status ?? "cancelled") as PaymentStatus);
+        const verificationPending = Boolean(row.verificationPending);
+        const statusStyles = statusStyleFor((row?.status ?? "cancelled") as PaymentStatus);
+        const styles = verificationPending
+          ? { ...statusStyles, label: "Verifying payment" }
+          : statusStyles;
         const orderId = resolveOrderId(row);
         const orderName = resolveOrderName(row);
         const amount = Number(row?.amount ?? 0);
@@ -140,7 +154,7 @@ export function PurchasesList(props: Props) {
               <p className="text-[11px] text-muted-foreground">{row?.currency ?? "BDT"}</p>
             </div>
 
-            <ShowIf condition={row?.status === "pending" && !!orderId}>
+            <ShowIf condition={row?.status === "pending" && !!orderId && !verificationPending}>
               <Button
                 size="sm"
                 variant="ghost"
@@ -165,6 +179,11 @@ export function PurchasesList(props: Props) {
         );
       })}
     </ul>
+    {rows.length === 0 && allRows.length > 0 ? <p className="py-5 text-center text-sm text-muted-foreground">No payments match this filter yet.</p> : null}
+    <div ref={loadMoreRef} className="py-4 text-center text-xs text-muted-foreground" aria-live="polite">
+      {isFetching && allRows.length > 0 ? "Loading more payments…" : hasMore ? "Scroll to load more" : allRows.length > 0 ? `All ${meta?.total ?? allRows.length} payments loaded` : null}
+    </div>
+    </>
   );
 }
 

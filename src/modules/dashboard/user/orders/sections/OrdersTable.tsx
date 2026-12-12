@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 import { CustomSuspense } from "@/components/common/CustomSuspense";
@@ -115,23 +115,25 @@ type OrderRowProps = {
 
 function OrderRow({ row, onPay, paying, payingId }: OrderRowProps) {
   const style = statusStyle(row.status);
-  const foodImage = typeof row.food === "object" ? row.food?.image : null;
-  const foodId    = typeof row.food === "object" ? row.food?._id : null;
+  const food = row.food && typeof row.food === "object" ? row.food : null;
+  const foodImage = food?.foodImage;
+  const foodName = food?.foodName || row.foodName || "Food item";
+  const foodId = food?._id ?? (typeof row.food === "string" ? row.food : null);
   const isThisRowPaying = paying && payingId === row._id;
 
   return (
-    <tr className="group border-b border-zinc-200/50 transition-colors hover:bg-muted/50 dark:border-white/[0.04]">
+    <tr className="group border-b border-zinc-200/50 transition-colors hover:bg-primary/[0.05] dark:hover:bg-primary/[0.10] dark:border-white/[0.04]">
       {/* Food */}
       <td className="px-5 py-4">
         <div className="flex items-center gap-3">
           <BaseImage
             src={foodImage ?? null}
-            alt={row.foodName}
+            alt={foodName}
             fill
             sizes="40px"
             containerClassName="h-10 w-10 shrink-0 rounded-xl"
           />
-          <span className="line-clamp-1 text-sm font-medium text-foreground">{row.foodName}</span>
+          <span className="line-clamp-1 text-sm font-medium text-foreground">{foodName}</span>
         </div>
       </td>
       {/* Qty */}
@@ -200,9 +202,20 @@ function OrderRow({ row, onPay, paying, payingId }: OrderRowProps) {
 
 export function OrdersTable(props: Props) {
   const { orders } = props;
-  const { rows, isLoading, isFetching, tab, meta, page, setPage } = orders;
+  const { rows, isLoading, isFetching, isError, refetch, tab, meta, hasMore, loadMore } = orders;
   const [initiatePayment, { isLoading: paying }] = useInitiatePaymentMutation();
   const [payingId, setPayingId] = useState<string | null>(null);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const target = loadMoreRef.current;
+    if (!target || !hasMore || isError) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) loadMore();
+    }, { rootMargin: "240px" });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [hasMore, isError, loadMore]);
 
   const handlePay = async (orderId: string) => {
     setPayingId(orderId);
@@ -222,8 +235,6 @@ export function OrdersTable(props: Props) {
     }
   };
 
-  const totalPages = meta?.totalPage ?? 1;
-
   return (
     <div className="overflow-hidden rounded-2xl ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
       <div className="overflow-x-auto">
@@ -242,11 +253,11 @@ export function OrdersTable(props: Props) {
           </thead>
           <tbody className="bg-card">
             <CustomSuspense
-              isLoading={isLoading || isFetching}
+              isLoading={isLoading}
               fallback={<TableRowSkeleton />}
             >
               <ShowIf
-                condition={rows.length === 0}
+                condition={rows.length === 0 && !isError}
                 fallback={
                   <>
                     {rows.map((row) => (
@@ -268,37 +279,16 @@ export function OrdersTable(props: Props) {
         </table>
       </div>
 
-      {/* Pagination */}
-      <ShowIf condition={totalPages > 1}>
-        <div className="flex items-center justify-between px-5 py-3 shadow-[inset_0_1px_0_hsl(var(--muted-foreground)/0.12)]">
-          <p className="text-xs text-muted-foreground">
-            Page {page} of {totalPages}
-            {meta?.total ? ` · ${meta.total} orders` : ""}
-          </p>
-          <div className="flex items-center gap-1">
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled={page <= 1}
-              onClick={() => setPage(Math.max(1, page - 1))}
-              className="h-7 gap-1 px-2 text-xs"
-            >
-              <Icon icon="solar:alt-arrow-left-linear" className="h-3.5 w-3.5" />
-              Prev
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled={page >= totalPages}
-              onClick={() => setPage(Math.min(totalPages, page + 1))}
-              className="h-7 gap-1 px-2 text-xs"
-            >
-              Next
-              <Icon icon="solar:alt-arrow-right-linear" className="h-3.5 w-3.5" />
+      <div ref={loadMoreRef} className="py-4 text-center text-xs text-muted-foreground" aria-live="polite">
+        {isError ? (
+          <div className="flex flex-col items-center gap-2">
+            <span>Couldn’t load orders. Check your connection and retry.</span>
+            <Button size="sm" variant="outline" disabled={isFetching} onClick={() => void refetch()}>
+              {isFetching ? "Retrying…" : "Retry"}
             </Button>
           </div>
-        </div>
-      </ShowIf>
+        ) : isFetching && rows.length > 0 ? "Loading more orders…" : hasMore ? "Scroll to load more" : meta?.total ? `All ${meta.total} orders loaded` : null}
+      </div>
     </div>
   );
 }

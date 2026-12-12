@@ -80,7 +80,16 @@ export type SavedItem = {
 
 export type OrderItem = {
   _id: string;
-  food?: { _id?: string; image?: string; name?: string; price?: number };
+  food?: {
+    _id?: string;
+    image?: string;
+    foodImage?: string;
+    name?: string;
+    foodName?: string;
+    price?: number;
+  };
+  foodName?: string;
+  foodImage?: string;
   quantity?: number;
   totalPrice?: number;
   status?: string;

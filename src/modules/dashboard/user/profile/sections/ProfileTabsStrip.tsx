@@ -29,7 +29,7 @@ export function ProfileTabsStrip(props: Props) {
   const { active, stats, onChange } = props;
 
   return (
-    <div className="overflow-y-hidden shadow-[inset_0_-1px_0_hsl(var(--muted-foreground)/0.12)]">
+    <div className="overflow-y-hidden border-b border-primary/10">
       <div className="flex items-stretch gap-0.5 sm:gap-1 overflow-x-auto overflow-y-hidden scrollbar-hidden">
         {PROFILE_TABS.map((tab) => {
           const isActive = tab.id === active;

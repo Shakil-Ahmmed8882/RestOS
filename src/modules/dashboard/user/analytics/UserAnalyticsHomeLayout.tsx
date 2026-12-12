@@ -21,7 +21,13 @@ export function UserAnalyticsHomeLayout() {
     <>
       <PageHeader
         title="Overview"
-        description="A snapshot of your spending, orders, and engagement across the platform."
+        action={
+          <AnalyticsRangePicker
+            value={a.days}
+            onChange={a.setDays}
+            isFetching={a.isFetching}
+          />
+        }
       />
 
       <DataBoundary
@@ -30,18 +36,7 @@ export function UserAnalyticsHomeLayout() {
         onReset={() => a.refetch()}
         skeleton={<AnalyticsSkeleton />}
       >
-        <div className="space-y-5">
-          <div className="flex items-center justify-between">
-            <p className="text-xs text-muted-foreground">
-              {data?.range?.from ? `${data.range.from} → ${data.range.to}` : ""}
-            </p>
-            <AnalyticsRangePicker
-              value={a.days}
-              onChange={a.setDays}
-              isFetching={a.isFetching}
-            />
-          </div>
-
+        <div className="space-y-4">
           <AnalyticsStatsRow analytics={data} />
 
           <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -59,8 +54,6 @@ export function UserAnalyticsHomeLayout() {
               comments={data?.series?.commentsDaily}
             />
           </section>
-
-
         </div>
       </DataBoundary>
     </>

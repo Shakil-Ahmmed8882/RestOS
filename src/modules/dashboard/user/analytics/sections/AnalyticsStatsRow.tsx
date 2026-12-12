@@ -1,6 +1,5 @@
 "use client";
 
-import { Icon } from "@iconify/react";
 import type { UserAnalytics } from "@/modules/dashboard/user/analytics/types";
 import { fmtBDT, fmtCount } from "@/modules/dashboard/user/analytics/utils/format";
 
@@ -11,25 +10,21 @@ export function AnalyticsStatsRow({ analytics }: Props) {
 
   const stats = [
     {
-      icon: "solar:wallet-money-bold-duotone",
       label: "Total spent",
       value: fmtBDT(totals?.payments?.totalSpent ?? 0),
       hint: `${fmtCount(totals?.payments?.successfulCount ?? 0)} payments`,
     },
     {
-      icon: "solar:cart-large-2-bold-duotone",
       label: "Orders placed",
       value: fmtCount(totals?.orders?.all ?? 0),
       hint: `${fmtCount(totals?.orders?.byStatus?.pending?.count ?? 0)} still pending`,
     },
     {
-      icon: "solar:document-text-bold-duotone",
       label: "Blogs published",
       value: fmtCount(totals?.blogs?.all ?? 0),
       hint: `${fmtCount(totals?.blogs?.upvotesReceived ?? 0)} upvotes received`,
     },
     {
-      icon: "solar:bookmark-bold-duotone",
       label: "Saved blogs",
       value: fmtCount(totals?.activity?.savedBlogs ?? 0),
       hint: `${fmtCount(totals?.activity?.commentsWritten ?? 0)} comments written`,
@@ -41,18 +36,15 @@ export function AnalyticsStatsRow({ analytics }: Props) {
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="min-h-[142px] rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-5"
+          className="dash-card min-h-[132px] p-4 sm:p-5"
         >
-          <div className="flex items-center justify-between">
-            <p className="text-[11px] font-medium leading-5 text-muted-foreground">
-              {stat.label}
-            </p>
-            <Icon icon={stat.icon} className="h-4 w-4 text-primary" />
-          </div>
-          <p className="mt-5 text-2xl font-bold tabular-nums tracking-tight text-foreground">
+          <p className="text-[11px] font-medium leading-5 tracking-wide text-muted-foreground uppercase">
+            {stat.label}
+          </p>
+          <p className="mt-4 text-2xl font-bold tabular-nums tracking-tight text-foreground">
             {stat.value}
           </p>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">{stat.hint}</p>
+          <p className="mt-2.5 text-[11px] text-muted-foreground">{stat.hint}</p>
         </div>
       ))}
     </div>

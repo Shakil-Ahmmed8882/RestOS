@@ -11,15 +11,9 @@ export function TopFoodsTable({ rows }: Props) {
   const items = rows ?? [];
 
   return (
-    <div className="flex min-h-[292px] flex-col rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-5">
+    <div className="dash-card flex min-h-[292px] flex-col p-4 sm:p-5">
       <div className="flex items-center justify-between">
-        <div>
-          <h3 className="text-sm font-semibold text-foreground">Top foods</h3>
-          <p className="text-xs text-muted-foreground">Your most-ordered dishes</p>
-        </div>
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-primary">
-          <Icon icon="solar:chef-hat-bold-duotone" className="h-4 w-4" />
-        </span>
+        <h3 className="text-sm font-semibold text-foreground">Top foods</h3>
       </div>
 
       {items.length === 0 ? (
@@ -32,7 +26,7 @@ export function TopFoodsTable({ rows }: Props) {
           {items.map((f, idx) => {
             if (!f?.foodId) return null;
             return (
-              <li key={f.foodId} className="py-2.5">
+              <li key={f.foodId} className="py-3">
                 <Link
                   href={`/food-details/${f.foodId}`}
                   className="group flex items-center justify-between gap-3 rounded-lg text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"

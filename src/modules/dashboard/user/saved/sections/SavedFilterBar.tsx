@@ -7,9 +7,9 @@ import type { useMySaves } from "@/modules/dashboard/user/saved/hooks/useMySaves
 type Props = { saves: ReturnType<typeof useMySaves> };
 
 export function SavedFilterBar({ saves }: Props) {
-  const { search, handleSearchChange, tab, meta } = saves;
+  const { search, handleSearchChange, tab } = saves;
   const noun = tab === "blog" ? "blogs" : "foods";
-  const total = meta?.total ?? 0;
+  const total = saves.counts?.[tab] ?? 0;
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

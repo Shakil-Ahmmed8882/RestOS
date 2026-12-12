@@ -35,52 +35,51 @@ export function EngagementChart({ blogs, comments }: Props) {
   const hasData = merged.some((r) => (r.blogs ?? 0) + (r.comments ?? 0) > 0);
 
   return (
-    <div className="rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-5">
+    <div className="dash-card p-4 sm:p-5">
       <div className="flex items-center justify-between">
-        <div>
+        <div className="space-y-1.5">
           <h3 className="text-sm font-semibold text-foreground">Engagement</h3>
           <p className="text-xs text-muted-foreground">Blogs & comments per day</p>
         </div>
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-primary">
-          <Icon icon="solar:chat-square-like-bold-duotone" className="h-4 w-4" />
-        </span>
       </div>
 
       <div className="mt-4 h-64">
         {!hasData ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground">
-            <Icon icon="solar:chat-line-bold-duotone" className="h-8 w-8 text-primary/60" />
+            <span className="mb-1 grid h-12 w-12 place-items-center rounded-2xl bg-primary/10 text-primary">
+              <Icon icon="solar:chart-2-bold-duotone" className="h-6 w-6" />
+            </span>
             <p className="text-xs">No engagement in this range yet.</p>
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={merged} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
               <XAxis
                 dataKey="date"
                 tickFormatter={fmtShortDate}
                 fontSize={11}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fill: "hsl(var(--muted-foreground))" }}
+                tick={{ fill: "var(--muted-foreground)" }}
               />
               <YAxis
                 fontSize={11}
                 tickLine={false}
                 axisLine={false}
                 allowDecimals={false}
-                tick={{ fill: "hsl(var(--muted-foreground))" }}
+                tick={{ fill: "var(--muted-foreground)" }}
               />
               <Tooltip
                 contentStyle={{
-                  background: "hsl(var(--background))",
-                  border: "1px solid hsl(var(--border))",
+                  background: "var(--background)",
+                  border: "1px solid var(--border)",
                   borderRadius: 8,
                   fontSize: 12,
-                  color: "hsl(var(--foreground))",
+                  color: "var(--foreground)",
                 }}
-                labelStyle={{ color: "hsl(var(--foreground))" }}
-                itemStyle={{ color: "hsl(var(--foreground))" }}
+                labelStyle={{ color: "var(--foreground)" }}
+                itemStyle={{ color: "var(--foreground)" }}
               />
               <Legend wrapperStyle={{ fontSize: 11 }} />
               <Line

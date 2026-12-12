@@ -11,7 +11,7 @@ export function MyBlogsTabs({ blogs }: Props) {
   const { tab, handleTabChange, counts } = blogs;
 
   return (
-    <div className="flex flex-wrap gap-1 shadow-[inset_0_-1px_0_hsl(var(--muted-foreground)/0.12)]">
+    <div className="flex flex-wrap gap-1 border-b border-primary/10">
       {MY_BLOG_TABS.map((t) => {
         const active = t.key === tab;
         const n = counts[t.key];

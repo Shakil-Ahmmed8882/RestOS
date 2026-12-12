@@ -1,125 +1,85 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useGetMyBlogsQuery } from "@/redux/featureApi/blogApi";
-import { useAppSelector } from "@/redux/hooks";
+import blogApi from "@/redux/featureApi/blogApi";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { useInfiniteScrollController } from "@/components/rest-os-ui/infinite-scroll";
+import { useGetMyBlogsStatsQuery } from "@/redux/featureApi/blogApi";
 import type { BlogItem } from "@/modules/blog/types/blog.types";
 import type { MyBlogTabKey } from "@/modules/dashboard/user/my-blogs/types";
 
 const LIMIT = 12;
 const STORAGE_KEY = "user-my-blogs:tab";
-
 const VALID_TABS: MyBlogTabKey[] = ["all", "approved", "pending"];
-const isValidTab = (v: unknown): v is MyBlogTabKey =>
-  typeof v === "string" && (VALID_TABS as string[]).includes(v);
-
+const isValidTab = (v: unknown): v is MyBlogTabKey => typeof v === "string" && (VALID_TABS as string[]).includes(v);
 function readInitialTab(): MyBlogTabKey {
   if (typeof window === "undefined") return "all";
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    return isValidTab(raw) ? raw : "all";
-  } catch {
-    return "all";
-  }
+  try { const raw = window.localStorage.getItem(STORAGE_KEY); return isValidTab(raw) ? raw : "all"; } catch { return "all"; }
 }
 
 export function useMyBlogs() {
-  const user = useAppSelector((s) => s.auth.user);
-  const userId = user?.id ?? "";
-
+  const dispatch = useAppDispatch();
+  const userId = useAppSelector((s) => s.auth.user?.id ?? "");
   const [tab, setTab] = useState<MyBlogTabKey>("all");
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [page, setPage] = useState(1);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => { setTab(readInitialTab()); }, []);
 
-  useEffect(() => {
-    setTab(readInitialTab());
-  }, []);
-
-  const handleTabChange = useCallback((next: MyBlogTabKey) => {
-    setTab(next);
-    setPage(1);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // ignore quota / private-mode
-    }
-  }, []);
-
-  const handleSearchChange = useCallback((value: string) => {
-    setSearch(value);
-    setPage(1);
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => setDebouncedSearch(value), 300);
-  }, []);
-
-  const listQuery = useGetMyBlogsQuery(
-    {
-      user: userId,
-      searchTerm: debouncedSearch || undefined,
-      status: tab,
+  const fetchPage = useCallback(async (page: number) => {
+    const response = await dispatch(blogApi.endpoints.getMyBlogs.initiate({
+      searchTerm: debouncedSearch.trim() || undefined,
+      status: tab === "all" ? undefined : tab,
       page,
       limit: LIMIT,
       sort: "-createdAt",
-    },
-    { skip: !userId, refetchOnMountOrArgChange: true },
-  );
+    }, { forceRefetch: true })).unwrap();
+    const rows = response?.data ?? [];
+    const total = Number(response?.meta?.total ?? 0);
+    return { items: rows, hasMore: page * LIMIT < total };
+  }, [debouncedSearch, dispatch, tab]);
+  const list = useInfiniteScrollController<BlogItem>({ fetchPage, autoLoadInitial: false });
+  const listRef = useRef(list);
+  useEffect(() => { listRef.current = list; }, [list]);
+  const filterKey = `${userId}\u0000${tab}\u0000${debouncedSearch}`;
+  const previousFilterKey = useRef("");
+  useEffect(() => {
+    if (!userId) return;
+    if (previousFilterKey.current === filterKey) return;
+    previousFilterKey.current = filterKey;
+    listRef.current.reset();
+  }, [filterKey, userId]);
 
-  const rows: BlogItem[] = useMemo(
-    () => listQuery.currentData?.data ?? listQuery.data?.data ?? [],
-    [listQuery.currentData, listQuery.data],
-  );
-  const meta = listQuery.currentData?.meta ?? listQuery.data?.meta;
-  const total = meta?.total ?? 0;
-  const totalPage =
-    meta && meta.limit ? Math.max(1, Math.ceil(meta.total / meta.limit)) : 1;
+  const statsQuery = useGetMyBlogsStatsQuery(undefined, { skip: !userId });
+  const stats = statsQuery.data?.data;
+  const counts = useMemo(() => ({
+    all: Number(stats?.totalBlogs ?? 0),
+    approved: Number(stats?.byStatus?.approved?.count ?? 0),
+    pending: Number(stats?.byStatus?.pending?.count ?? 0),
+    "test-approved": Number(stats?.byStatus?.["test-approved"]?.count ?? 0),
+  }) as Record<MyBlogTabKey, number>, [stats]);
 
-  // Counts come from the same endpoint without status filter — fetch once with
-  // a generous limit just to compute aggregates. Cheap because RTK-Q caches it.
-  const allMineQuery = useGetMyBlogsQuery(
-    { user: userId, limit: 200, sort: "-createdAt" },
-    { skip: !userId },
-  );
-  const allMine: BlogItem[] = allMineQuery.data?.data ?? [];
-  const counts = useMemo(() => {
-    let approved = 0;
-    let pending = 0;
-    let testApproved = 0;
-    for (const b of allMine) {
-      if (b?.status === "approved") approved += 1;
-      else if (b?.status === "pending") pending += 1;
-      else if (b?.status === "test-approved") testApproved += 1;
-    }
-    return {
-      all: allMine.length,
-      approved,
-      pending,
-      "test-approved": testApproved,
-    } as Record<MyBlogTabKey, number>;
-  }, [allMine]);
-
-  const showSkeleton = listQuery.isFetching && !listQuery.currentData;
+  const handleTabChange = useCallback((next: MyBlogTabKey) => {
+    setTab(next);
+    try { window.localStorage.setItem(STORAGE_KEY, next); } catch { /* ignore */ }
+  }, []);
+  const handleSearchChange = useCallback((value: string) => {
+    setSearch(value);
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => setDebouncedSearch(value), 300);
+  }, []);
+  useEffect(() => () => { if (debounceRef.current) clearTimeout(debounceRef.current); }, []);
 
   return {
-    userId,
-    tab,
-    search,
-    page,
-    rows,
-    meta,
-    total,
-    totalPage,
-    counts,
-    handleTabChange,
-    handleSearchChange,
-    setPage,
-    isLoading: listQuery.isLoading,
-    isFetching: listQuery.isFetching,
-    showSkeleton,
-    isError: listQuery.isError,
-    refetch: listQuery.refetch,
-    isCountsLoading: allMineQuery.isLoading,
+    userId, tab, search, rows: list.items, total: counts[tab], counts,
+    handleTabChange, handleSearchChange,
+    isLoading: list.status === "loading" && list.items.length === 0,
+    isFetching: list.status === "loading",
+    showSkeleton: list.status === "loading" && list.items.length === 0,
+    isError: list.status === "error", error: list.error,
+    refetch: list.reset, hasMore: list.hasMore, loadMore: list.loadMore,
+    listStatus: list.status, retry: list.retry,
+    isCountsLoading: statsQuery.isLoading,
   };
 }
 

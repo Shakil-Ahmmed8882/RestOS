@@ -107,6 +107,7 @@ export const {
   useGetMyProfileQuery,
   useGetMyStatsQuery,
   useGetMyTabContentQuery,
+  useLazyGetMyTabContentQuery,
   useUpdateMyProfileMutation,
   useUpdateMyPreferencesMutation,
   useGetUserProfileByIdQuery,

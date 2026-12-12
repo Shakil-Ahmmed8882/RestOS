@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback } from "react";
 import { Icon } from "@iconify/react";
-import { useMyTabContent } from "../hooks/useMyTabContent";
-import { ShowIf } from "@/components/rest-os-ui/guard/ShowIf";
-import { BaseButton } from "@/components/rest-os-ui/buttons/BaseButton";
+import { Button } from "@/components/ui/button";
+import { InfiniteScroll, type FetchPage } from "@/components/rest-os-ui/infinite-scroll";
+import { useLazyGetMyTabContentQuery } from "@/redux/featureApi/profileApi";
 import { ProfileGridSkeleton } from "../skeletons/ProfileGridSkeleton";
 import { BlogTabCard } from "./tab-cards/BlogTabCard";
 import { SavedTabCard } from "./tab-cards/SavedTabCard";
@@ -23,93 +23,62 @@ type Props = { tab: ProfileTabKey };
 const PAGE_SIZE = 12;
 
 const EMPTY_COPY: Record<ProfileTabKey, { title: string; message: string; icon: string }> = {
-  blogs: {
-    title: "No publications yet",
-    message: "Write your first blog to see it here.",
-    icon: "solar:gallery-wide-linear",
-  },
-  saved: {
-    title: "Nothing saved",
-    message: "Tap the bookmark on any blog to save it here.",
-    icon: "solar:bookmark-linear",
-  },
-  orders: {
-    title: "No orders yet",
-    message: "Your purchase history will appear here.",
-    icon: "solar:bag-3-linear",
-  },
-  comments: {
-    title: "No comments yet",
-    message: "Join the conversation on any blog to see your replies here.",
-    icon: "solar:chat-round-line-linear",
-  },
+  blogs: { title: "No publications yet", message: "Write your first blog to see it here.", icon: "solar:gallery-wide-linear" },
+  saved: { title: "Nothing saved", message: "Tap the bookmark on any blog to save it here.", icon: "solar:bookmark-linear" },
+  orders: { title: "No orders yet", message: "Your purchase history will appear here.", icon: "solar:bag-3-linear" },
+  comments: { title: "No comments yet", message: "Join the conversation on any blog to see your replies here.", icon: "solar:chat-round-line-linear" },
 };
 
-export function ProfileTabContent(props: Props) {
-  const { tab } = props;
-  const [page, setPage] = useState(1);
+type TabPage = { items?: unknown[]; meta?: { page?: number; limit?: number; total?: number } };
 
-  const { items, meta, isLoading, isFetching } = useMyTabContent({
-    tab,
-    page,
-    limit: PAGE_SIZE,
-  });
+export function ProfileTabContent({ tab }: Props) {
+  const [triggerContent] = useLazyGetMyTabContentQuery();
+  const fetchPage: FetchPage<unknown> = useCallback(async (page) => {
+    const response = await triggerContent({ tab, page, limit: PAGE_SIZE }).unwrap() as {
+      data?: TabPage;
+    };
+    const payload = response?.data;
+    const items = Array.isArray(payload?.items) ? payload.items : [];
+    const total = payload?.meta?.total;
+    return {
+      items,
+      hasMore: typeof total === "number"
+        ? page * PAGE_SIZE < total
+        : items.length === PAGE_SIZE,
+    };
+  }, [tab, triggerContent]);
 
-  if (isLoading) return <ProfileGridSkeleton count={PAGE_SIZE} variant={gridVariantFor(tab)} />;
-
-  if (!items.length) {
-    const copy = EMPTY_COPY[tab];
-    return (
-      <div className="flex min-h-[190px] flex-col items-center justify-center rounded-xl bg-silk-with-hover px-6 py-10 text-center">
-        <span className="inline-flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary mb-2.5">
-          <Icon icon={copy.icon} className="size-5" />
-        </span>
-        <h3 className="text-sm font-semibold text-foreground">{copy.title}</h3>
-        <p className="text-xs text-muted-foreground mt-0.5 max-w-sm mx-auto">{copy.message}</p>
-      </div>
-    );
-  }
-
-  const totalPages = Math.max(1, Math.ceil((meta?.total ?? items.length) / PAGE_SIZE));
-  const canPrev = page > 1;
-  const canNext = page < totalPages;
-
+  const copy = EMPTY_COPY[tab];
   return (
-    <div className="space-y-3">
-      <TabGrid tab={tab} items={items} />
-
-      <ShowIf condition={totalPages > 1}>
-        <div className="flex items-center justify-between pt-1">
-          <p className="text-xs text-muted-foreground">
-            Page <span className="font-semibold text-foreground">{page}</span> of {totalPages}
-            <ShowIf condition={isFetching}>
-              <span className="ml-2 text-muted-foreground/70">Updating…</span>
-            </ShowIf>
-          </p>
-          <div className="flex items-center gap-1.5">
-            <BaseButton
-              intent="ghost"
-              size="sm"
-              className="rounded-full size-8 px-0"
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={!canPrev || isFetching}
-              aria-label="Previous page"
-            >
-              <Icon icon="solar:arrow-left-linear" className="size-4" />
-            </BaseButton>
-            <BaseButton
-              intent="ghost"
-              size="sm"
-              className="rounded-full size-8 px-0"
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={!canNext || isFetching}
-              aria-label="Next page"
-            >
-              <Icon icon="solar:arrow-right-linear" className="size-4" />
-            </BaseButton>
-          </div>
+    <InfiniteScroll
+      key={tab}
+      fetchPage={fetchPage}
+      observer={{ rootMargin: "240px" }}
+      initialLoader={<ProfileGridSkeleton count={PAGE_SIZE} variant={gridVariantFor(tab)} />}
+      loader={<ProfileGridSkeleton count={3} variant={gridVariantFor(tab)} />}
+      empty={<EmptyState copy={copy} />}
+      error={(retry) => (
+        <div className="flex items-center justify-center gap-3 py-5 text-sm text-muted-foreground">
+          <span>Couldn&apos;t load more items.</span>
+          <Button type="button" size="sm" variant="outline" onClick={retry}>Retry</Button>
         </div>
-      </ShowIf>
+      )}
+      endMessage={<p className="py-3 text-center text-xs text-muted-foreground">You&apos;ve reached the end.</p>}
+      className="space-y-3"
+    >
+      {({ items }) => items.length > 0 ? <TabGrid tab={tab} items={items} /> : null}
+    </InfiniteScroll>
+  );
+}
+
+function EmptyState({ copy }: { copy: (typeof EMPTY_COPY)[ProfileTabKey] }) {
+  return (
+    <div className="flex min-h-[190px] flex-col items-center justify-center rounded-xl bg-silk-with-hover px-6 py-10 text-center">
+      <span className="mb-2.5 inline-flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+        <Icon icon={copy.icon} className="size-5" />
+      </span>
+      <h3 className="text-sm font-semibold text-foreground">{copy.title}</h3>
+      <p className="mx-auto mt-0.5 max-w-sm text-xs text-muted-foreground">{copy.message}</p>
     </div>
   );
 }
@@ -120,37 +89,13 @@ function gridVariantFor(tab: ProfileTabKey): "tiles" | "rows" {
 
 function TabGrid({ tab, items }: { tab: ProfileTabKey; items: unknown[] }) {
   if (tab === "blogs") {
-    return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-2.5">
-        {(items as BlogItem[]).map((b) => (
-          <BlogTabCard key={b?._id} blog={b} />
-        ))}
-      </div>
-    );
+    return <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5 lg:grid-cols-4">{(items as BlogItem[]).map((blog) => <BlogTabCard key={blog?._id} blog={blog} />)}</div>;
   }
   if (tab === "saved") {
-    return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-2.5">
-        {(items as SavedItem[]).map((s) => (
-          <SavedTabCard key={s?._id} item={s} />
-        ))}
-      </div>
-    );
+    return <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5 lg:grid-cols-4">{(items as SavedItem[]).map((item) => <SavedTabCard key={item?._id} item={item} />)}</div>;
   }
   if (tab === "orders") {
-    return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-        {(items as OrderItem[]).map((o) => (
-          <OrderTabCard key={o?._id} order={o} />
-        ))}
-      </div>
-    );
+    return <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">{(items as OrderItem[]).map((order) => <OrderTabCard key={order?._id} order={order} />)}</div>;
   }
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
-      {(items as CommentItem[]).map((c) => (
-        <CommentTabCard key={c?._id} item={c} />
-      ))}
-    </div>
-  );
+  return <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">{(items as CommentItem[]).map((comment) => <CommentTabCard key={comment?._id} item={comment} />)}</div>;
 }

@@ -22,15 +22,12 @@ export function SpendLineChart({ data }: Props) {
   const hasData = rows.some((r) => (r?.amount ?? 0) > 0);
 
   return (
-    <div className="rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-5">
+    <div className="dash-card p-4 sm:p-5">
       <div className="flex items-center justify-between">
-        <div>
+        <div className="space-y-1.5">
           <h3 className="text-sm font-semibold text-foreground">Spending</h3>
           <p className="text-xs text-muted-foreground">Last {rows.length} days</p>
         </div>
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-primary">
-          <Icon icon="solar:graph-up-bold-duotone" className="h-4 w-4" />
-        </span>
       </div>
 
       <div className="mt-4 h-64 text-primary">
@@ -45,33 +42,33 @@ export function SpendLineChart({ data }: Props) {
                   <stop offset="100%" stopColor="currentColor" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
               <XAxis
                 dataKey="date"
                 tickFormatter={fmtShortDate}
                 fontSize={11}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fill: "hsl(var(--muted-foreground))" }}
+                tick={{ fill: "var(--muted-foreground)" }}
               />
               <YAxis
                 fontSize={11}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fill: "hsl(var(--muted-foreground))" }}
+                tick={{ fill: "var(--muted-foreground)" }}
                 tickFormatter={(v) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))}
               />
               <Tooltip
                 cursor={{ stroke: "currentColor", strokeOpacity: 0.2 }}
                 contentStyle={{
-                  background: "hsl(var(--background))",
-                  border: "1px solid hsl(var(--border))",
+                  background: "var(--background)",
+                  border: "1px solid var(--border)",
                   borderRadius: 8,
                   fontSize: 12,
-                  color: "hsl(var(--foreground))",
+                  color: "var(--foreground)",
                 }}
-                labelStyle={{ color: "hsl(var(--foreground))" }}
-                itemStyle={{ color: "hsl(var(--foreground))" }}
+                labelStyle={{ color: "var(--foreground)" }}
+                itemStyle={{ color: "var(--foreground)" }}
                 formatter={(v: unknown) => [fmtBDT(Number(v)), "Spent"] as [string, string]}
               />
               <Area

@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  useGetMySavesQuery,
+  useLazyGetMySavesQuery,
   useGetSaveCountsQuery,
 } from "@/redux/featureApi/saveApi";
-import type { SavedTabKey } from "@/modules/dashboard/user/saved/types";
+import type { SaveRow, SavedTabKey } from "@/modules/dashboard/user/saved/types";
+import type { FetchPage } from "@/components/rest-os-ui/infinite-scroll";
 
 const LIMIT = 12;
 const STORAGE_KEY = "user-saved:tab";
@@ -26,8 +27,8 @@ export function useMySaves() {
   const [tab, setTab] = useState<SavedTabKey>("blog");
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [page, setPage] = useState(1);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [triggerSaves] = useLazyGetMySavesQuery();
 
   useEffect(() => {
     setTab(readInitialTab());
@@ -35,7 +36,6 @@ export function useMySaves() {
 
   const handleTabChange = useCallback((next: SavedTabKey) => {
     setTab(next);
-    setPage(1);
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -45,48 +45,39 @@ export function useMySaves() {
 
   const handleSearchChange = useCallback((value: string) => {
     setSearch(value);
-    setPage(1);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => setDebouncedSearch(value), 300);
   }, []);
 
-  const listQuery = useGetMySavesQuery(
-    {
+  const countsQuery = useGetSaveCountsQuery();
+  const counts = countsQuery.data?.data;
+  const fetchPage: FetchPage<SaveRow> = useCallback(async (page) => {
+    const response = await triggerSaves({
       type: tab,
       searchTerm: debouncedSearch || undefined,
       page,
       limit: LIMIT,
       sort: "-createdAt",
-    },
-    { refetchOnMountOrArgChange: true },
-  );
-
-  const countsQuery = useGetSaveCountsQuery();
-
-  const rows = listQuery.currentData?.data ?? listQuery.data?.data ?? [];
-  const meta = listQuery.currentData?.meta ?? listQuery.data?.meta;
-  const counts = countsQuery.data?.data;
-
-  // Skeleton shows for the FIRST load and whenever the user navigates to a
-  // set of args we don't have cached data for yet (tab change, new debounced
-  // search, new page). Background refetches with cached data stay silent.
-  const showSkeleton = listQuery.isFetching && !listQuery.currentData;
+    }).unwrap();
+    const rows = response.data ?? [];
+    const totalPages = response.meta?.totalPage;
+    return {
+      items: rows,
+      hasMore: typeof totalPages === "number" ? page < totalPages : rows.length === LIMIT,
+    };
+  }, [triggerSaves, tab, debouncedSearch]);
 
   return {
     tab,
     search,
-    page,
-    rows,
-    meta,
+    queryKey: `${tab}:${debouncedSearch}`,
+    fetchPage,
     counts,
     handleTabChange,
     handleSearchChange,
-    setPage,
-    isLoading: listQuery.isLoading,
-    isFetching: listQuery.isFetching,
-    showSkeleton,
-    isError: listQuery.isError,
-    refetch: listQuery.refetch,
+    isLoading: countsQuery.isLoading,
+    isError: countsQuery.isError,
+    refetch: countsQuery.refetch,
     isCountsLoading: countsQuery.isLoading,
   };
 }

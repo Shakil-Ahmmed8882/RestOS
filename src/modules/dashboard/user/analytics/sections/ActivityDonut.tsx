@@ -17,22 +17,16 @@ export function ActivityDonut({ activity }: Props) {
   ].filter((s) => s.value > 0);
 
   return (
-    <div className="rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-5">
+    <div className="dash-card min-h-[292px] p-4 sm:p-5">
       <div className="flex items-center justify-between">
-        <div>
-          <h3 className="text-sm font-semibold text-foreground">Your activity</h3>
-          <p className="text-xs text-muted-foreground">Lifetime engagement split</p>
-        </div>
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-primary">
-          <Icon icon="solar:pie-chart-2-bold-duotone" className="h-4 w-4" />
-        </span>
+        <h3 className="text-sm font-semibold text-foreground">Your activity</h3>
       </div>
 
       <div className="mt-4 h-64">
         {slices.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground">
             <Icon icon="solar:chat-square-bold-duotone" className="h-8 w-8 text-primary/60" />
-            <p className="text-xs">No activity yet — comment, vote, or save a blog.</p>
+            <p className="text-xs">No activity yet. Comment, vote, or save a blog.</p>
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
@@ -52,14 +46,14 @@ export function ActivityDonut({ activity }: Props) {
               </Pie>
               <Tooltip
                 contentStyle={{
-                  background: "hsl(var(--background))",
-                  border: "1px solid hsl(var(--border))",
+                  background: "var(--background)",
+                  border: "1px solid var(--border)",
                   borderRadius: 8,
                   fontSize: 12,
-                  color: "hsl(var(--foreground))",
+                  color: "var(--foreground)",
                 }}
-                labelStyle={{ color: "hsl(var(--foreground))" }}
-                itemStyle={{ color: "hsl(var(--foreground))" }}
+                labelStyle={{ color: "var(--foreground)" }}
+                itemStyle={{ color: "var(--foreground)" }}
               />
               <Legend wrapperStyle={{ fontSize: 11 }} />
             </PieChart>

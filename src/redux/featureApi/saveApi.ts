@@ -189,6 +189,7 @@ const saveApi = baseApi.injectEndpoints({
 
 export const {
   useGetMySavesQuery,
+  useLazyGetMySavesQuery,
   useGetSaveCountsQuery,
   useIsItemSavedQuery,
   useSaveItemMutation,

@@ -58,7 +58,7 @@ export interface OrderListResponse {
 
 export interface MyOrder {
   _id: string;
-  food: { _id: string; name?: string; image?: string; price?: number } | null;
+  food: { _id: string; foodName?: string; foodImage?: string; price?: number } | string | null;
   foodName: string;
   price: number;
   totalPrice: number;

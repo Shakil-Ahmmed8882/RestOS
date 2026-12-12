@@ -5,7 +5,6 @@ import { PageHeader } from "@/modules/dashboard/shared/sections/PageHeader";
 import { useMySaves } from "@/modules/dashboard/user/saved/hooks/useMySaves";
 import { SavedStatsRow } from "@/modules/dashboard/user/saved/sections/SavedStatsRow";
 import { SavedTabs } from "@/modules/dashboard/user/saved/sections/SavedTabs";
-import { SavedFilterBar } from "@/modules/dashboard/user/saved/sections/SavedFilterBar";
 import { SavedGrid } from "@/modules/dashboard/user/saved/sections/SavedGrid";
 import { SavedItemsSkeleton } from "@/modules/dashboard/user/saved/skeletons/SavedItemsSkeleton";
 
@@ -27,7 +26,6 @@ export function SavedItemsHomeLayout() {
         <div className="space-y-5">
           <SavedStatsRow saves={saves} />
           <SavedTabs saves={saves} />
-          <SavedFilterBar saves={saves} />
           <SavedGrid saves={saves} />
         </div>
       </DataBoundary>

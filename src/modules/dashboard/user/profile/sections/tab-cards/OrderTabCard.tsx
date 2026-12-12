@@ -15,6 +15,8 @@ export function OrderTabCard(props: Props) {
   if (!order?._id) return null;
 
   const food = order?.food;
+  const foodName = food?.name ?? food?.foodName ?? order.foodName ?? "Order item";
+  const foodImage = food?.image ?? food?.foodImage ?? order.foodImage;
   const status = (order?.status ?? "pending").toLowerCase();
   const href = food?._id ? `/food-details/${food._id}` : "#";
 
@@ -24,17 +26,17 @@ export function OrderTabCard(props: Props) {
       className="group rounded-xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] p-2.5 flex gap-2.5 hover:ring-primary/30 transition-all"
     >
       <div className="relative size-14 shrink-0 rounded-lg overflow-hidden bg-silk-with-hover">
-        <BaseImage src={food?.image} alt={food?.name ?? "Order"} imgClass="!w-full !h-full" />
+        <BaseImage src={foodImage} alt={foodName} imgClass="!w-full !h-full" />
       </div>
 
       <div className="flex-1 min-w-0 flex flex-col justify-between">
         <p className="text-sm font-semibold text-foreground truncate leading-tight">
-          {food?.name ?? "Unknown item"}
+          {foodName}
         </p>
         <div className="flex items-center justify-between gap-2 mt-0.5">
           <p className="text-[11px] text-muted-foreground">
             <span className="tabular-nums">{order?.quantity ?? 1}</span> ×{" "}
-            <span className="tabular-nums">${(order?.totalPrice ?? 0).toFixed(2)}</span>
+            <span className="tabular-nums">৳{(order?.totalPrice ?? 0).toFixed(2)}</span>
           </p>
           <span
             className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold capitalize ${STATUS_CHIP_STYLE}`}
