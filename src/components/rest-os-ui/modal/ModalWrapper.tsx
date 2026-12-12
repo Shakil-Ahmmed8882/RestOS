@@ -8,16 +8,17 @@ type Props = {
 	open: boolean;
 	setOpen: (open: boolean) => void;
 	children: ReactNode;
+	contentClassName?: string;
 };
 
-export function ModalWrapper({ open, setOpen, children }: Props) {
+export function ModalWrapper({ open, setOpen, children, contentClassName }: Props) {
 	useEffect(() => {
 		const html = document.documentElement;
-		if (open) {
-			html.classList.add("modal-lock");
-		} else {
+		if (!open) {
 			html.classList.remove("modal-lock");
+			return;
 		}
+		html.classList.add("modal-lock");
 
 		const onKeyDown = (e: KeyboardEvent) => {
 			if (e.key === "Escape") setOpen(false);
@@ -28,7 +29,7 @@ export function ModalWrapper({ open, setOpen, children }: Props) {
 			document.removeEventListener("keydown", onKeyDown);
 			html.classList.remove("modal-lock");
 		};
-	}, [open]);
+	}, [open, setOpen]);
 
 	if (typeof document === "undefined") return null;
 
@@ -54,7 +55,7 @@ export function ModalWrapper({ open, setOpen, children }: Props) {
 							exit={{ opacity: 0, scale: 0.98, y: 10 }}
 							transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
 							/* pointer-events-auto allows interaction with the modal itself */
-							className="relative w-full max-w-[610px] rounded-2xl bg-white shadow-2xl shadow-black/10 dark:bg-zinc-900 dark:shadow-black/60 pointer-events-auto my-auto"
+							className={`relative w-full max-w-[610px] rounded-2xl bg-white shadow-2xl shadow-black/10 dark:bg-zinc-900 dark:shadow-black/60 pointer-events-auto my-auto ${contentClassName ?? ""}`}
 							onClick={(e: React.MouseEvent) => e.stopPropagation()}
 						>
 							{children}

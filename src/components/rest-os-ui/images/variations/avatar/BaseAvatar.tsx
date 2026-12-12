@@ -48,7 +48,7 @@ export const BaseAvatar = (props: BaseAvatarProps) => {
 			aria-label={name || alt}
 		>
 			{isLoading ? (
-				<span className="absolute inset-0 animate-pulse bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100" />
+				<span className="absolute inset-0 animate-pulse bg-gradient-to-r from-primary/[0.04] via-primary/[0.10] to-primary/[0.04] dark:from-primary/[0.08] dark:via-primary/[0.16] dark:to-primary/[0.08]" />
 			) : showInitials ? (
 				<span className="font-medium">{name ? getInitials(name) : ""}</span>
 			) : (

@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
 import { PublicHeader } from "@/components/layouts/PublicHeader";
 import { PublicFooter } from "@/components/layouts/PublicFooter";
-import { Container } from "@/components/layouts/Container";
 import {
   MultipageModalProvider,
   useMultipageModalContextHelper,
@@ -83,7 +82,7 @@ function AuthModalPortal() {
                   animate="center"
                   exit="exit"
                   tabIndex={-1}
-                  className={`relative w-full rounded-3xl bg-background p-5 shadow-2xl ring-1 ring-zinc-200/60 pointer-events-auto my-auto outline-none dark:ring-white/[0.05] sm:p-7 ${activePage.props.maxWidth ?? "max-w-[750px]"}`}
+                  className={`relative w-full rounded-3xl bg-white text-zinc-900 p-5 shadow-2xl ring-1 ring-zinc-200/60 pointer-events-auto my-auto outline-none dark:bg-[#1a1a1a] dark:text-zinc-100 dark:ring-white/[0.05] sm:p-7 ${activePage.props.maxWidth ?? "max-w-[750px]"}`}
                   onClick={(e: React.MouseEvent) => e.stopPropagation()}
                 >
                   {canGoBack && activePage.props.backTitle && (
@@ -115,13 +114,11 @@ export function PublicLayoutWrapper({ children }: { children: ReactNode }) {
   return (
     <MultipageModalProvider value={controller}>
       <GlobalSearchProvider>
-        <Container>
-          <div className="flex min-h-screen flex-col bg-theme text-foreground ">
-            <PublicHeader />
-            <main className="flex-1">{children}</main>
-            <PublicFooter />
-          </div>
-        </Container>
+        <div className="flex min-h-screen flex-col bg-theme text-foreground">
+          <PublicHeader />
+          <main className="flex-1 bg-[#f4f4f5] pt-6 dark:bg-background">{children}</main>
+          <PublicFooter />
+        </div>
         {/* Portal lives inside provider — shares the same controller via context */}
         <AuthModalPortal />
         <GlobalSearchLayout />

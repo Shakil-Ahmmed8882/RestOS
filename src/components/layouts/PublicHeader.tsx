@@ -68,8 +68,8 @@ export function PublicHeader() {
   const dashboardHref =
     user?.role === USER_ROLE.ADMIN ? "/admin/dashboard" : "/user/dashboard";
   return (
-    <header className="sticky top-0 z-50 bg-background/90 shadow-[0_1px_0_rgba(24,24,27,0.06)] backdrop-blur supports-[backdrop-filter]:bg-background/75 dark:shadow-[0_1px_0_rgba(255,255,255,0.04)]">
-      <div className="flex h-16 items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 bg-background shadow-[0_1px_0_rgba(24,24,27,0.06)] dark:shadow-[0_1px_0_rgba(255,255,255,0.04)]">
+      <Container className="flex h-16 items-center justify-between gap-4">
        <Logo/>
 
         <nav className="hidden items-center gap-1 md:flex">
@@ -158,8 +158,8 @@ export function PublicHeader() {
                   </Avatar>
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 bg-card text-card-foreground shadow-lg ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
-                <DropdownMenuLabel className="space-y-0.5">
+              <DropdownMenuContent align="end" className="w-56 rounded-xl border-0 bg-card p-1.5 text-card-foreground shadow-lg ring-0">
+                <DropdownMenuLabel className="space-y-1 px-2.5 py-2.5">
                   <p className="text-sm font-semibold">
                     {user?.name ?? "Account"}
                   </p>
@@ -167,19 +167,19 @@ export function PublicHeader() {
                     {user?.email}
                   </p>
                 </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem className="cursor-pointer" onClick={() => router.push(dashboardHref)}>
+                <DropdownMenuSeparator className="my-1.5 bg-border/50" />
+                <DropdownMenuItem className="cursor-pointer gap-1.5 rounded-md px-2.5 py-2.5" onClick={() => router.push(dashboardHref)}>
                   <Icon icon="solar:widget-linear" className="mr-2 h-4 w-4" />{" "}
                   Dashboard
                 </DropdownMenuItem>
-                <DropdownMenuItem className="cursor-pointer"
+                <DropdownMenuItem className="cursor-pointer gap-1.5 rounded-md px-2.5 py-2.5"
                   onClick={() => router.push("/user/dashboard/profile")}
                 >
                   <Icon icon="solar:user-linear" className="mr-2 h-4 w-4" />{" "}
                   Profile
                 </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem className="cursor-pointer" onClick={handleLogout}>
+                <DropdownMenuSeparator className="my-1.5 bg-border/50" />
+                <DropdownMenuItem className="cursor-pointer gap-1.5 rounded-md px-2.5 py-2.5" onClick={handleLogout}>
                   <Icon icon="solar:logout-2-linear" className="mr-2 h-4 w-4" />{" "}
                   Sign out
                 </DropdownMenuItem>
@@ -204,7 +204,7 @@ export function PublicHeader() {
                   />
           </Button>
         </div>
-      </div>
+      </Container>
       <AnimatePresence>
         {open && (
           <motion.nav

@@ -42,7 +42,7 @@ export function FoodRow(props: Props) {
   const statusCls = STATUS_PILL[status] ?? STATUS_PILL.available;
 
   return (
-    <div className="grid grid-cols-[1fr_90px_90px_120px_40px] sm:grid-cols-[2fr_1fr_1fr_1fr_1fr_120px] gap-3 sm:gap-4 items-center px-3 sm:px-4 py-3 rounded-xl bg-zinc-50/60 dark:bg-white/[0.02] hover:bg-zinc-100/70 dark:hover:bg-white/[0.04] transition-colors">
+    <div className="grid grid-cols-[1fr_90px_90px_120px_40px] sm:grid-cols-[2fr_1fr_1fr_1fr_1fr_120px] gap-3 sm:gap-4 items-center px-3 sm:px-4 py-3 rounded-xl bg-zinc-50/60 dark:bg-white/[0.02] hover:bg-primary/[0.05] dark:hover:bg-primary/[0.10] transition-colors">
       <div className="flex items-center gap-3 min-w-0">
         <Avatar className="h-10 w-10 rounded-lg flex-shrink-0">
           <AvatarImage src={image} alt={name} className="object-cover object-top" />
@@ -93,7 +93,7 @@ export function FoodRow(props: Props) {
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 rounded-full hover:bg-zinc-100 dark:hover:bg-white/[0.06]"
+          className="h-8 w-8 rounded-full hover:bg-primary/[0.08] dark:hover:bg-primary/[0.16]"
           onClick={() => onEdit(food)}
           title="Edit"
         >

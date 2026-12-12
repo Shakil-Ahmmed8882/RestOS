@@ -71,12 +71,6 @@ export function PublicFooter() {
           </div>
         ))}
       </Container>
-      <div className="shadow-[inset_0_1px_0_rgba(24,24,27,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-        <Container className="flex flex-col items-center justify-between gap-2 py-5 text-xs text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} RestOS. All rights reserved.</p>
-          <p>Made with ♥ for food lovers.</p>
-        </Container>
-      </div>
     </footer>
   );
 }

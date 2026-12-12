@@ -49,7 +49,7 @@ export function UserProductionsSection(props: Props) {
             {productions.map((row) => (
               <tr
                 key={row.id}
-                className="group transition-colors hover:bg-muted/40"
+                className="group transition-colors hover:bg-primary/[0.05] dark:hover:bg-primary/[0.10]"
               >
                 <td className="py-3 pr-4">
                   <div className="flex items-center gap-3">

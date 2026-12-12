@@ -75,7 +75,7 @@ export function DataTable<TData, TValue>({
                 {table.getRowModel().rows.map((row) => (
                   <tr
                     key={row.id}
-                    className="border-t border-gray-200 dark:border-gray-800 hover:bg-gray-50/50 dark:hover:bg-white/[0.02] transition-colors"
+                    className="border-t border-gray-200 dark:border-gray-800 hover:bg-primary/[0.05] dark:hover:bg-primary/[0.10] transition-colors"
                   >
                     {row.getVisibleCells().map((cell) => (
                       <td key={cell.id} className="px-4 py-3">

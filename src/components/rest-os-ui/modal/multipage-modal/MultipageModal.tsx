@@ -101,7 +101,7 @@ function Root(props: RootProps) {
 										<button
 											type="button"
 											onClick={goBack}
-											className="!mb-3 z-10 flex items-center gap-1 rounded-full px-3 py-1 text-[12px] font-medium text-foreground bg-muted dark:bg-slate-800 hover:bg-muted/80 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+										className="!mb-3 z-10 flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-[12px] font-medium text-primary transition-colors hover:bg-primary/15 dark:bg-primary/10 dark:hover:bg-primary/20 cursor-pointer"
 											aria-label="Go back"
 										>
 											<ChevronLeft className="size-3.5" /> <span>{activePage.props.backTitle}</span>

@@ -35,10 +35,10 @@ const PRIMARY_50 = "hsl(var(--primary) / 0.6)";
 // Semantic colours kept minimal — only for status badges where meaning matters
 const STATUS_HEX: Record<string, string> = {
   pending: PRIMARY_80,
-  confirmed: "rgba(16, 185, 129, 0.65)",
+  confirmed: "hsl(var(--primary) / 0.65)",
   preparing: PRIMARY_50,
   delivered: PRIMARY,
-  cancelled: "hsl(var(--muted-foreground))",
+  cancelled: "var(--muted-foreground)",
 };
 const STATUS_ICON: Record<string, string> = {
   pending: "solar:clock-circle-bold-duotone",
@@ -52,7 +52,7 @@ const ROLE_HEX: Record<string, string> = { USER: PRIMARY, ADMIN: PRIMARY_80 };
 // Engagement uses a primary-adjacent palette
 const ENG_HEX: Record<string, string> = {
   upvote: PRIMARY,
-  downvote: "hsl(var(--muted-foreground))",
+  downvote: "var(--muted-foreground)",
   comment: PRIMARY_80,
   blog: PRIMARY_50,
   "unsave-blog": PRIMARY_80,
@@ -82,7 +82,7 @@ function fmtDate(s?: string) {
   });
 }
 function fallback(map: Record<string, string>, k: string, i: number) {
-  const d = [PRIMARY, PRIMARY_80, PRIMARY_50, PRIMARY, "hsl(var(--muted-foreground))", "rgba(16, 185, 129, 0.65)"];
+  const d = [PRIMARY, PRIMARY_80, PRIMARY_50, PRIMARY, "var(--muted-foreground)", "hsl(var(--primary) / 0.4)"];
   return map[k] ?? d[i % d.length];
 }
 
@@ -406,8 +406,8 @@ function RecentOrders({
                 variant="secondary"
                 className="h-4 px-1.5 text-[9px] capitalize font-semibold leading-none"
                 style={{
-                  backgroundColor: `color-mix(in srgb, ${STATUS_HEX[o.status] ?? "hsl(var(--muted-foreground))"} 12%, transparent)`,
-                  color: STATUS_HEX[o.status] ?? "hsl(var(--muted-foreground))",
+                  backgroundColor: `color-mix(in srgb, ${STATUS_HEX[o.status] ?? "var(--muted-foreground)"} 12%, transparent)`,
+                  color: STATUS_HEX[o.status] ?? "var(--muted-foreground)",
                 }}
               >
                 {o.status}
@@ -624,7 +624,7 @@ function AdminOverviewContent({
           value={confirmedCnt}
           icon="solar:check-circle-bold-duotone"
           loading={loading}
-          accent="rgba(16, 185, 129, 0.65)"
+          accent="hsl(var(--primary) / 0.65)"
         />
         <StatCard
           label="Pending"
@@ -661,7 +661,7 @@ function AdminOverviewContent({
           value={fmt$(m?.totalRevenue ?? 0)}
           icon="solar:wallet-money-bold-duotone"
           loading={loading}
-          accent="rgba(16, 185, 129, 0.65)"
+          accent="hsl(var(--primary) / 0.65)"
         />
         <StatCard
           label="Engagement"

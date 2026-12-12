@@ -85,7 +85,7 @@ function RoleSelectPage({
               className={`w-full rounded-2xl px-5 py-5 text-left transition-all duration-200 disabled:cursor-not-allowed ${
                 isSelected
                   ? "bg-primary/[0.06] dark:bg-primary/[0.12] shadow-lg shadow-primary/8 dark:shadow-primary/15"
-                  : "bg-gray-50 dark:bg-white/[0.03] hover:bg-gray-100/80 dark:hover:bg-white/[0.06]"
+                  : "bg-gray-50 dark:bg-white/[0.03] hover:bg-primary/[0.05] dark:hover:bg-primary/[0.12]"
               }`}
             >
               <div className="flex items-center gap-4">
@@ -151,7 +151,7 @@ function RoleSelectPage({
           variant="ghost"
           onClick={close}
           disabled={saving}
-          className="flex-1 h-11 bg-gray-100 dark:bg-white/[0.06] hover:bg-gray-200 dark:hover:bg-white/[0.1] border-0 shadow-none rounded-xl font-medium"
+          className="flex-1 h-11 bg-gray-100 dark:bg-white/[0.06] hover:bg-primary/[0.08] dark:hover:bg-primary/[0.16] border-0 shadow-none rounded-xl font-medium"
         >
           Cancel
         </Button>
@@ -227,7 +227,7 @@ export function RoleSelector({ currentRole, onRoleChange, disabled = false }: Ro
       <button
         onClick={() => setIsOpen(true)}
         disabled={disabled}
-        className="inline-flex items-center px-2 py-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="inline-flex items-center px-2 py-1.5 rounded-lg hover:bg-primary/[0.08] dark:hover:bg-primary/[0.16] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         title="Change user role"
       >
         <Badge

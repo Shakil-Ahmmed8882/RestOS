@@ -95,7 +95,7 @@ export function EditCategoryModalSection() {
           variant="ghost"
           onClick={close}
           disabled={saving}
-          className="rounded-full text-foreground hover:bg-zinc-100 dark:hover:bg-white/[0.06]"
+          className="rounded-full text-foreground hover:bg-primary/[0.08] dark:hover:bg-primary/[0.16]"
         >
           Cancel
         </Button>
