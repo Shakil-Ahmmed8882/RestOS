@@ -8,6 +8,7 @@ import { SaveButton } from "@/modules/saves";
 import { MultipageModal } from "@/components/rest-os-ui/modal/multipage-modal/MultipageModal";
 import { ShareSection } from "@/components/rest-os-ui/modal/share";
 import type { BlogItem, BlogAuthor } from "@/modules/blog/types/blog.types";
+import { useCommentsSelector } from "@/modules/blog/comments/context/CommentsContext";
 
 type Props = {
   blog: BlogItem;
@@ -43,6 +44,7 @@ function fmtDate(iso?: string) {
 
 export function BlogDetailsHeroSection(props: Props) {
   const { blog } = props;
+  const { commentCount } = useCommentsSelector();
   const [shareOpen, setShareOpen] = useState(false);
 
   if (!blog) return null;
@@ -84,7 +86,7 @@ export function BlogDetailsHeroSection(props: Props) {
             </p>
             <p className="text-[11px] text-muted-foreground">
               {(blog?.upvotes ?? 0).toLocaleString()} upvotes ·{" "}
-              {(blog?.commentsCount ?? 0).toLocaleString()} comments
+              {commentCount === null ? "Comments" : `${commentCount.toLocaleString()} comments`}
             </p>
           </div>
         </div>

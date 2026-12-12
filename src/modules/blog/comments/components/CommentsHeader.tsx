@@ -9,13 +9,13 @@ function formatCount(n: number) {
 }
 
 export function CommentsHeader() {
-  const { comments, sort, setSort } = useCommentsSelector();
-  const total = comments?.length ?? 0;
+  const { commentCount, sort, setSort } = useCommentsSelector();
+  const total = commentCount;
 
   return (
     <div className="flex items-center justify-between gap-3 flex-wrap">
       <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
-        Comments ({formatCount(total)})
+        {total === null ? "Comments" : `Comments (${formatCount(total)})`}
       </h2>
       <div className="inline-flex rounded-full bg-muted p-1 text-xs ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
         <button

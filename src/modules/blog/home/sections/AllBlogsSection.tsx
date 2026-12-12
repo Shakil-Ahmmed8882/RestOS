@@ -9,6 +9,7 @@ import { BlogListSkeleton } from "../loading/placeholder/BlogListSkeleton";
 import { useBlogHome } from "../hooks/useBlogHome";
 import { PendingBlogsStripSection } from "./PendingBlogsStripSection";
 import type { BlogItem } from "@/modules/blog/types/blog.types";
+import { InfiniteScrollSentinel } from "@/components/rest-os-ui/infinite-scroll";
 
 export function AllBlogsSection() {
   const {
@@ -22,6 +23,11 @@ export function AllBlogsSection() {
     filter,
     setFilter,
     filters,
+    hasMore,
+    loadMore,
+    isFetching,
+    listStatus,
+    retry,
   } = useBlogHome();
 
   const [drawerBlog, setDrawerBlog] = useState<BlogItem | null>(null);
@@ -57,7 +63,7 @@ export function AllBlogsSection() {
       <div className="mt-7">
         {showSkeleton && <BlogListSkeleton count={6} />}
 
-        {error && (
+        {Boolean(error) && (
           <div className="rounded-2xl bg-primary/5 px-5 py-4 flex items-center justify-between">
             <div className="text-sm text-primary">
               {(error as any)?.data?.message ?? "Couldn't load articles."}
@@ -100,6 +106,23 @@ export function AllBlogsSection() {
                 />
               ) : null,
             )}
+          </div>
+        )}
+
+        {items.length > 0 && (
+          <InfiniteScrollSentinel
+            onIntersect={loadMore}
+            enabled={hasMore && listStatus === "idle"}
+            className="flex min-h-12 items-center justify-center py-4 text-xs text-muted-foreground"
+          >
+            {listStatus === "loading" || isFetching ? "Loading more articles…" : null}
+          </InfiniteScrollSentinel>
+        )}
+        {listStatus === "error" && items.length > 0 && (
+          <div className="py-4 text-center">
+            <button type="button" onClick={retry} className="text-xs font-semibold text-primary hover:underline">
+              Couldn’t load more articles. Retry
+            </button>
           </div>
         )}
       </div>

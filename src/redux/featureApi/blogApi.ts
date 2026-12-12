@@ -13,7 +13,7 @@ const buildParams = (args: QueryArg) => {
 export type BlogStatus = "pending" | "approved" | "test-approved";
 
 export type MyBlogsQuery = {
-  user: string;
+  user?: string;
   searchTerm?: string;
   status?: BlogStatus | "all";
   page?: number;
@@ -32,7 +32,6 @@ export type BlogsListResponse = {
 
 const buildMyBlogParams = (q: MyBlogsQuery) => {
   const params = new URLSearchParams();
-  params.set("user", q.user);
   if (q.searchTerm) params.set("searchTerm", q.searchTerm);
   if (q.status && q.status !== "all") params.set("status", q.status);
   if (q.page) params.set("page", String(q.page));
@@ -48,8 +47,12 @@ const blogApi = baseApi.injectEndpoints({
       providesTags: [API_CACHE_TAGS.BLOG_LIST],
     }),
     getMyBlogs: builder.query<BlogsListResponse, MyBlogsQuery>({
-      query: (q) => ({ url: "/blogs", method: "GET", params: buildMyBlogParams(q) }),
+      query: (q) => ({ url: "/blogs/me", method: "GET", params: buildMyBlogParams(q) }),
       providesTags: [API_CACHE_TAGS.BLOG_LIST, API_CACHE_TAGS.BLOG_MY],
+    }),
+    getMyBlogsStats: builder.query<any, void>({
+      query: () => ({ url: "/blogs/me/stats", method: "GET" }),
+      providesTags: [API_CACHE_TAGS.BLOG_MY],
     }),
     getSingleBlog: builder.query<any, string | undefined>({
       query: (id) => ({ url: `/blogs/${id}`, method: "GET" }),
@@ -86,6 +89,7 @@ const blogApi = baseApi.injectEndpoints({
 export const {
   useGetAllBlogsQuery,
   useGetMyBlogsQuery,
+  useGetMyBlogsStatsQuery,
   useGetSingleBlogQuery,
   useCreateBlogMutation,
   useUpdateBlogMutation,

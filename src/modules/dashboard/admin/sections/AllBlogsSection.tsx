@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { Icon } from "@iconify/react";
 import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -9,13 +9,36 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BaseImage } from "@/components/common/BaseImage";
 import { DataTable } from "@/modules/dashboard/shared/sections/DataTable";
-import { useGetAllBlogsQuery, useDeleteBlogMutation } from "@/redux/featureApi/blogApi";
+import blogApi, { useDeleteBlogMutation } from "@/redux/featureApi/blogApi";
+import { useAppDispatch } from "@/redux/hooks";
+import { useInfiniteScrollController, InfiniteScrollSentinel } from "@/components/rest-os-ui/infinite-scroll";
 import type { BlogItem } from "@/modules/blog/types/blog.types";
 
+const PAGE_LIMIT = 12;
+
 export function AllBlogsSection() {
-  const { data, isLoading } = useGetAllBlogsQuery(undefined);
+  const dispatch = useAppDispatch();
   const [deleteBlog] = useDeleteBlogMutation();
-  const rows: BlogItem[] = (data as any)?.data ?? [];
+  const fetchPage = useCallback(async (page: number) => {
+    const response = await dispatch(blogApi.endpoints.getAllBlogs.initiate([
+      { name: "page", value: String(page) },
+      { name: "limit", value: String(PAGE_LIMIT) },
+      { name: "sort", value: "-createdAt" },
+    ], { forceRefetch: true })).unwrap();
+    const items: BlogItem[] = Array.isArray(response?.data) ? response.data : [];
+    const total = Number(response?.meta?.total ?? 0);
+    return { items, hasMore: items.length > 0 && page * PAGE_LIMIT < total };
+  }, [dispatch]);
+  const list = useInfiniteScrollController<BlogItem>({ fetchPage });
+  const rows = useMemo(() => {
+    const seen = new Set<string>();
+    return list.items.filter((blog) => {
+      if (!blog?._id || seen.has(blog._id)) return false;
+      seen.add(blog._id);
+      return true;
+    });
+  }, [list.items]);
+  const removeRow = list.removeItem;
 
   const columns = useMemo<ColumnDef<BlogItem>[]>(
     () => [
@@ -57,6 +80,7 @@ export function AllBlogsSection() {
                 if (!window.confirm("Delete this post?")) return;
                 try {
                   await deleteBlog(row.original._id).unwrap();
+                  removeRow((blog) => blog._id === row.original._id);
                   toast.success("Deleted");
                 } catch (e: any) {
                   toast.error(e?.data?.message ?? "Failed");
@@ -69,8 +93,27 @@ export function AllBlogsSection() {
         ),
       },
     ],
-    [deleteBlog],
+    [deleteBlog, removeRow],
   );
 
-  return <DataTable columns={columns} data={rows} isLoading={isLoading} emptyMessage="No posts yet." />;
+  return (
+    <div className="space-y-3">
+      <DataTable columns={columns} data={rows} isLoading={list.status === "loading" && rows.length === 0} emptyMessage="No posts yet." />
+      {list.status === "error" && (
+        <button type="button" onClick={list.retry} className="w-full py-3 text-sm font-medium text-primary">
+          Couldn’t load posts. Retry
+        </button>
+      )}
+      <InfiniteScrollSentinel
+        onIntersect={list.loadMore}
+        enabled={list.hasMore && list.status === "idle"}
+        className="flex min-h-10 items-center justify-center py-2 text-xs text-muted-foreground"
+      >
+        {list.status === "loading" && rows.length > 0 && "Loading more posts…"}
+      </InfiniteScrollSentinel>
+      {list.status === "done" && rows.length > 0 && (
+        <p className="py-2 text-center text-xs text-muted-foreground">You’re all caught up.</p>
+      )}
+    </div>
+  );
 }

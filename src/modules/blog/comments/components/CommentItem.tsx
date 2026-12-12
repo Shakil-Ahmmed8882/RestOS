@@ -54,6 +54,8 @@ export function CommentItem(props: Props) {
     blogId,
     replyOpenFor,
     toggleReplyOpen,
+    updateCommentInList,
+    removeCommentFromList,
   } = useCommentsSelector();
   const [showAllReplies, setShowAllReplies] = useState(false);
   const { requireAuth } = useRequireAuth();
@@ -188,7 +190,7 @@ export function CommentItem(props: Props) {
       return;
     }
     try {
-      await updateComment({
+      const response = await updateComment({
         id: comment._id,
         blogId,
         // Only send `comment` if it actually changed.
@@ -196,6 +198,8 @@ export function CommentItem(props: Props) {
         ...(pickedFile && { file: pickedFile }),
         ...(removed && !pickedFile && { removeImage: true }),
       }).unwrap();
+      const saved = response?.data as BlogComment | undefined;
+      updateCommentInList(saved?._id ? saved : { ...comment, comment: trimmed, ...(removed && !pickedFile ? { image: null } : {}), ...(pickedFile ? { image: URL.createObjectURL(pickedFile) } : {}) } as BlogComment);
       resetEditState();
     } catch (e: any) {
       toast.error(e?.data?.message ?? "Couldn't save comment");
@@ -205,6 +209,7 @@ export function CommentItem(props: Props) {
   const handleDelete = async () => {
     try {
       await deleteComment({ id: comment._id, blogId }).unwrap();
+      removeCommentFromList(comment._id);
       setConfirmOpen(false);
     } catch (e: any) {
       toast.error(e?.data?.message ?? "Couldn't delete comment");

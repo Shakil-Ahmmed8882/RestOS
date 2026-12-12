@@ -180,6 +180,10 @@ const buildUpdateBody = (args: UpdateCommentArgs) => {
 
 const commentApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    getCommentsPage: builder.query<{ data: BlogComment[]; meta?: { total: number; page: number; limit: number } }, { id: string; page: number; limit: number }>({
+      query: ({ id, page, limit }) => ({ url: `/comments/${id}`, method: "GET", params: { page, limit, sort: "-createdAt" } }),
+      providesTags: [API_CACHE_TAGS.COMMENT_LIST],
+    }),
     getAllCommentsOnSingleBlog: builder.query<BlogComment[], string>({
       query: (id) => ({ url: `/comments/${id}`, method: "GET" }),
       transformResponse: (res: any) =>
@@ -329,6 +333,7 @@ const commentApi = baseApi.injectEndpoints({
 });
 
 export const {
+  useGetCommentsPageQuery,
   useGetAllCommentsOnSingleBlogQuery,
   useAddCommentOnBlogMutation,
   useUpdateCommentOnBlogMutation,

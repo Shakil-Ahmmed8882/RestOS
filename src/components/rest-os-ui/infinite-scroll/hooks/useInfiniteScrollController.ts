@@ -77,6 +77,7 @@ export function useInfiniteScrollController<T>(
   const [status, setStatus] = useState<InfiniteScrollStatus>("idle");
   const [error, setError] = useState<unknown>(null);
   const [hasMore, setHasMore] = useState<boolean>(true);
+  const [resetVersion, setResetVersion] = useState(0);
 
   // Ref guards prevent stale-closure double fetches AND let us cancel
   // in-flight requests on unmount / reset without aborting them mid-flight.
@@ -138,11 +139,19 @@ export function useInfiniteScrollController<T>(
       setError(null);
       setHasMore(true);
       setStatus("idle");
-      // Schedule a fresh load on next tick so state has flushed.
-      if (refetch) queueMicrotask(() => loadMore());
+      // Trigger after the reset state has rendered so loadMore sees page 1
+      // and an idle status instead of the stale pre-reset closure.
+      if (refetch) setResetVersion((version) => version + 1);
     },
-    [initialItems, initialPage, loadMore],
+    [initialItems, initialPage],
   );
+
+  const observedResetRef = useRef(0);
+  useEffect(() => {
+    if (resetVersion === observedResetRef.current) return;
+    observedResetRef.current = resetVersion;
+    loadMore();
+  }, [resetVersion, loadMore]);
 
   const retry = useCallback(() => {
     if (status !== "error") return;
