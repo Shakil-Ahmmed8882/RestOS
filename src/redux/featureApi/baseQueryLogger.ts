@@ -28,6 +28,7 @@ import {
   type FetchBaseQueryError,
   type FetchBaseQueryMeta,
 } from "@reduxjs/toolkit/query/react";
+import { clearCredentials } from "@/redux/slices/authSlice";
 
 const rawBaseQuery = fetchBaseQuery({
   baseUrl: process.env.NEXT_PUBLIC_API_BASE_URL,
@@ -40,6 +41,19 @@ const rawBaseQuery = fetchBaseQuery({
 
 const isDev = process.env.NODE_ENV !== "production";
 
+function redactSensitive(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(redactSensitive);
+  if (!value || typeof value !== "object") return value;
+  return Object.fromEntries(
+    Object.entries(value).map(([key, entry]) => [
+      key,
+      /password|token|authorization|secret|cookie/i.test(key)
+        ? "[redacted]"
+        : redactSensitive(entry),
+    ]),
+  );
+}
+
 export const baseQueryWithLogger: BaseQueryFn<
   string | FetchArgs,
   unknown,
@@ -47,7 +61,23 @@ export const baseQueryWithLogger: BaseQueryFn<
   object,
   FetchBaseQueryMeta
 > = async (args, api, extraOptions) => {
-  if (!isDev) return rawBaseQuery(args, api, extraOptions);
+  const result = await rawBaseQuery(args, api, extraOptions);
+  const errorData = result.error?.data;
+  const errorMessage =
+    typeof errorData === "string"
+      ? errorData
+      : errorData && typeof errorData === "object" && "message" in errorData
+        ? String((errorData as { message?: unknown }).message ?? "")
+        : "";
+  const expiredAuth = /token (expired|invalid)|jwt (expired|malformed)|unauthorized/i.test(errorMessage);
+
+  // The API currently reports expired JWTs as either 401 or 500. Clear the
+  // persisted session in both cases so protected actions don't keep reusing it.
+  if (result.error && (result.error.status === 401 || expiredAuth)) {
+    api.dispatch(clearCredentials());
+  }
+
+  if (!isDev) return result;
 
   // ── Collect request info ────────────────────────────────────────────────
   const method = typeof args === "string" ? "GET" : (args.method ?? "GET").toUpperCase();
@@ -67,8 +97,6 @@ export const baseQueryWithLogger: BaseQueryFn<
   const requestTime = performance.now();
 
   // ── Fire the real request ───────────────────────────────────────────────
-  const result = await rawBaseQuery(args, api, extraOptions);
-
   const durationMs = (performance.now() - requestTime).toFixed(1);
   const statusCode = result.meta?.response?.status ?? (result.error ? "ERR" : "?");
   const isError = !!result.error;
@@ -89,7 +117,6 @@ export const baseQueryWithLogger: BaseQueryFn<
   // — Auth state —
   console.group("🔑 Auth");
   console.log("Token present:", !!token);
-  console.log("Token value  :", token ?? "(none)");
   console.log("User         :", user ?? "(not in store)");
   console.groupEnd();
 
@@ -106,9 +133,9 @@ export const baseQueryWithLogger: BaseQueryFn<
   console.log("Status :", statusCode);
   console.log("Duration:", `${durationMs}ms`);
   if (Object.keys(responseHeaders).length > 0) {
-    console.log("Headers:", responseHeaders);
+    console.log("Headers:", redactSensitive(responseHeaders));
   }
-  if (result.data !== undefined) console.log("Data   :", result.data);
+  if (result.data !== undefined) console.log("Data   :", redactSensitive(result.data));
   if (result.error) {
     console.error("Error  :", result.error);
   }
@@ -122,9 +149,8 @@ export const baseQueryWithLogger: BaseQueryFn<
         method,
         url,
         params: requestParams ?? null,
-        body: requestBody ?? null,
+        body: redactSensitive(requestBody ?? null),
         tokenPresent: !!token,
-        tokenValue: token ?? null,
         userId: user?.id ?? null,
         userEmail: user?.email ?? null,
       },
@@ -132,7 +158,7 @@ export const baseQueryWithLogger: BaseQueryFn<
         status: statusCode,
         durationMs: Number(durationMs),
         headers: responseHeaders,
-        data: result.data ?? null,
+        data: redactSensitive(result.data ?? null),
         error: result.error ?? null,
       },
     },
