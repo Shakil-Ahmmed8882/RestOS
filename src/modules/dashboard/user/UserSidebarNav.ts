@@ -5,7 +5,6 @@ export const USER_NAV: DashboardNavGroup[] = [
     title: "Overview",
     items: [
       { label: "Dashboard", href: "/user/dashboard", icon: "solar:widget-bold-duotone" },
-      { label: "Featured recipes", href: "/user/dashboard/featured-recipes", icon: "solar:chef-hat-linear" },
     ],
   },
   {
@@ -13,6 +12,7 @@ export const USER_NAV: DashboardNavGroup[] = [
     items: [
       { label: "Orders", href: "/user/dashboard/orderlist", icon: "solar:bag-3-linear" },
       { label: "Purchases", href: "/user/dashboard/purchasedList", icon: "solar:bag-check-linear" },
+      { label: "Chat", href: "/user/dashboard/chat", icon: "solar:chat-round-dots-linear", unreadBadge: true },
     ],
   },
   {

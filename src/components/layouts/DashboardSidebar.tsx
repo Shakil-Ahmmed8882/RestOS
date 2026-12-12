@@ -5,11 +5,13 @@ import { usePathname } from "next/navigation";
 import { Icon } from "@iconify/react";
 import { cn } from "@/lib/utils";
 import { Logo } from "./PublicHeader";
+import { useOptionalChat } from "@/modules/dashboard/user/chat/ChatProvider";
 
 export interface DashboardNavItem {
   label: string;
   href: string;
   icon: string;
+  unreadBadge?: boolean;
 }
 
 export interface DashboardNavGroup {
@@ -27,8 +29,11 @@ export function DashboardSidebar({
   variant: "admin" | "user";
 }) {
   const pathname = usePathname();
+  const chat = useOptionalChat();
+
   return (
     <aside
+      aria-label={`${brand} dashboard navigation`}
       className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col rounded-r-2xl bg-card shadow-sm ring-1 ring-zinc-200/60 md:flex dark:ring-white/[0.04]"
     >
       <Logo/>
@@ -47,12 +52,20 @@ export function DashboardSidebar({
                     "flex items-center gap-3 px-3 py-2 text-sm font-medium transition",
                     "rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
                     active
-                      ? "bg-primary/10 text-primary"
+                      ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:bg-primary/5 hover:text-primary",
                   )}
                 >
                   <Icon icon={item.icon} className="h-4 w-4" />
                   {item.label}
+                  {item.unreadBadge && (chat?.unreadCount ?? 0) > 0 ? (
+                    <span
+                      aria-label={`${chat?.unreadCount ?? 0} unread messages`}
+                      className="ml-auto inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground"
+                    >
+                      {chat?.unreadCount ?? 0}
+                    </span>
+                  ) : null}
                 </Link>
               );
             })}
