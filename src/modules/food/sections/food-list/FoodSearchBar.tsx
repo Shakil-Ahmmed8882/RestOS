@@ -60,11 +60,11 @@ export function FoodSearchBar({ onOpenFilters, showFilterTrigger }: Props) {
 
   return (
     <div
-      className={`sticky top-16 z-30 w-full bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70 transition-transform duration-300 ease-out ${
+      className={`sticky top-16 z-30 w-full bg-transparent transition-transform duration-300 ease-out ${
         hidden ? "-translate-y-[120%]" : "translate-y-0"
       }`}
     >
-      <div className="flex items-center justify-start gap-3 py-3">
+      <div className="flex w-full items-center justify-end gap-3 px-4 py-3 sm:px-6 lg:px-8 2xl:px-10">
         {showFilterTrigger && (
           <button
             type="button"
@@ -84,7 +84,7 @@ export function FoodSearchBar({ onOpenFilters, showFilterTrigger }: Props) {
           </button>
         )}
 
-        <div className="relative flex-1 lg:flex-none lg:w-1/2 lg:max-w-2xl">
+        <div className="relative flex-1 lg:flex-none lg:w-[min(34rem,50vw)]">
           <Icon
             icon="solar:magnifer-linear"
             className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground pointer-events-none"
@@ -93,7 +93,7 @@ export function FoodSearchBar({ onOpenFilters, showFilterTrigger }: Props) {
             value={filters.search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search dishes, cuisines, restaurants…"
-            className="h-11 rounded-full border-0 bg-silk-with-hover pl-11 pr-4 text-sm focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="h-11 rounded-full border-0 bg-card pl-11 pr-4 text-sm shadow-sm focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           />
         </div>
       </div>

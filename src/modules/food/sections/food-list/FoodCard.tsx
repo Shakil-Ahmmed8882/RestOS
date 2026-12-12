@@ -27,21 +27,21 @@ export function FoodCard({ food }: { food: FoodItem }) {
   const detailHref = `/food-details/${food?._id ?? ""}`;
 
   return (
-    <div className="group relative h-full overflow-hidden rounded-2xl bg-card ring-1 ring-zinc-200/60 transition-shadow hover:shadow-md dark:ring-white/[0.04]">
+    <div className="group relative h-full overflow-hidden rounded-2xl bg-card shadow-sm transition-shadow hover:shadow-md">
       <Link
         href={detailHref}
         aria-label={displayName}
-        className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       />
 
       <div className="relative flex h-full flex-col">
-        <div className="relative h-44 w-full overflow-hidden sm:h-48">
+        <div className="relative h-40 w-full overflow-hidden sm:h-44 2xl:h-48">
           <BaseImage
             src={displayImage}
             alt={displayName}
             fill
             containerClassName="h-full w-full"
-            className="object-cover outline outline-1 -outline-offset-1 outline-black/10 transition-transform duration-300 group-hover:scale-105 dark:outline-white/10"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
 
           {discountPercent > 0 && (
@@ -72,7 +72,7 @@ export function FoodCard({ food }: { food: FoodItem }) {
             </div>
           </div>
 
-          {/* Meta row — only renders fields the server actually returned */}
+          {/* Meta row only renders fields the server actually returned */}
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
             {typeof prepTime === "number" && prepTime > 0 && (
               <span className="inline-flex items-center gap-1">
@@ -100,7 +100,7 @@ export function FoodCard({ food }: { food: FoodItem }) {
             )}
           </div>
 
-          {/* Price — dynamic. Shows discounted + struck-through original when applicable */}
+          {/* Price is dynamic and can include the original amount when discounted. */}
           <div className="mt-auto flex items-baseline gap-2 pt-3 shadow-[inset_0_1px_0_rgba(24,24,27,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
             <span className="text-lg font-bold text-primary">
               ৳{discountedPrice}

@@ -8,8 +8,8 @@ import { BaseSelect } from "@/components/rest-os-ui/forms";
 
 const SORT_OPTIONS = [
   { label: "Newest", value: "newest", icon: "solar:clock-circle-linear" },
-  { label: "Price: Low → High", value: "price-asc", icon: "solar:sort-from-bottom-to-top-linear" },
-  { label: "Price: High → Low", value: "price-desc", icon: "solar:sort-from-top-to-bottom-linear" },
+  { label: "Price: Low to High", value: "price-asc", icon: "solar:sort-from-bottom-to-top-linear" },
+  { label: "Price: High to Low", value: "price-desc", icon: "solar:sort-from-top-to-bottom-linear" },
   { label: "Top rated", value: "rating", icon: "solar:star-bold" },
   { label: "Fastest prep", value: "fastest", icon: "solar:bolt-linear" },
 ] as const;
@@ -29,7 +29,7 @@ const AVAILABILITY = [
 const RATING_STEPS = [4.5, 4, 3.5, 3] as const;
 
 /**
- * Renders the inner panel — used by both the desktop aside and the
+ * Renders the inner panel, used by both the desktop aside and the
  * mobile drawer.
  */
 export function FoodSidebarContent({ onApply }: { onApply?: () => void }) {
@@ -134,7 +134,7 @@ export function FoodSidebarContent({ onApply }: { onApply?: () => void }) {
         </div>
       </Section>
 
-      {/* Category — every available category is visible as a read-only chip.
+      {/* Category: every available category is visible as a read-only chip.
           Tapping a chip applies it as a filter; nothing here mutates the
           category records themselves. */}
       {categories.length > 0 && (
@@ -254,10 +254,10 @@ export function FoodSidebarContent({ onApply }: { onApply?: () => void }) {
                 className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold transition-colors ${
                   active
                     ? "bg-primary text-primary-foreground"
-                    : "bg-silk-with-hover text-foreground hover:text-primary"
+                    : "bg-primary/10 text-primary hover:bg-primary/15"
                 }`}
               >
-                <Icon icon="solar:star-bold" className="h-4 w-4" />
+                <Icon icon="solar:star-bold" className="h-4 w-4 text-primary" />
                 {r}+
               </button>
             );
@@ -319,18 +319,18 @@ function Section({
 }
 
 /**
- * Desktop sidebar — rendered as a sticky aside in the layout.
+ * Desktop sidebar rendered as a sticky aside in the layout.
  * On medium/small devices the parent layout swaps this for a drawer
  * trigger, so the aside is only mounted at the lg breakpoint and up.
  */
 export function FoodSidebar() {
   return (
-    <aside className="w-80 shrink-0">
-      <div className="rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+    <div className="w-full min-w-0">
+      <div className="rounded-2xl bg-card p-5 shadow-sm">
         <div className="max-h-[calc(100vh-9rem)] overflow-y-auto pr-1 scrollbar-hidden">
           <FoodSidebarContent />
         </div>
       </div>
-    </aside>
+    </div>
   );
 }
