@@ -27,3 +27,14 @@ Pink-only accent, borderless silky surfaces, airy but information-rich layouts, 
 ## Data and capture status
 
 The backend did not reach a connected state and the frontend returned a Next.js 500 during global CSS compilation. No API names, counts, prices, titles, authors, or image URLs were available for this run at the time of writing. No current screenshots have been produced yet; visual judgments are pending the build blocker.
+
+## Chat (locked 2026-12-10)
+- Icon: Fixy "happy" on SOLID pink hsl(336 100% 68%). Pink is the only accent (me-bubbles, send, badges, status chips at primary/10). Glyph locked; disc swappable.
+- Popup + page mirror the HelpTech picks. Backdrop for the references is a mock dashboard built from DARK-THEME.md (no real reference exists yet).
+
+
+## Owner visual rule: borderless surfaces
+- Keep selected layouts' silhouette, spacing, and button shape. Remove decorative outlines around cards, provider choices, credential fields, and buttons.
+- Separate content with surface tone, spacing, and restrained hairline dividers only where the reference uses them.
+- Preserve a clear keyboard focus ring; it is an interaction cue, not a persistent border.
+- Apply this rule to future RestOS UI work in both light and dark themes.

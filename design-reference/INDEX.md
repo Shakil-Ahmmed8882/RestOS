@@ -1,7 +1,22 @@
 # Design reference index
 
-All images here are reference mock sheets created from mounted component/source structure. Live desktop/mobile captures could not be completed because Next.js fails its global CSS build; API data was unavailable, so all dynamic content and imagery use neutral placeholders. Variant counts follow the owner’s polish-first rule: 10 for weak composition/control sections and 3 light treatments for source-clear cards and preview/grid sections.
+Home-first standalone variants and implementation notes: [ALL-PAGE-VARIANTS.md](ALL-PAGE-VARIANTS.md).
 
+The older sheets below remain source-driven references. The current payment variation run has three HTML layouts and a full implementation spec per screen. The owner selected five variants for implementation.
+
+## Payments (current variation run)
+
+| Screen | Base | v1 | v2 | v3 | Spec | Status | Owner notes |
+|---|---|---|---|---|---|---|
+| Method chooser modal /cart | waived | [HTML](payments/method-chooser-modal/v1.html) | [HTML](payments/method-chooser-modal/v2.html) | [HTML](payments/method-chooser-modal/v3.html) | [Spec](payments/method-chooser-modal/spec.md) | implemented v2 | SSLCommerz and bKash |
+| bKash test wallets /cart | waived | [HTML](payments/bkash-test-wallets/v1.html) | [HTML](payments/bkash-test-wallets/v2.html) | [HTML](payments/bkash-test-wallets/v3.html) | [Spec](payments/bkash-test-wallets/spec.md) | implemented v1 | Sandbox-only wallet helper |
+| Payment success /payment-success | waived | [HTML](payments/payment-success/v1.html) | [HTML](payments/payment-success/v2.html) | [HTML](payments/payment-success/v3.html) | [Spec](payments/payment-success/spec.md) | implemented v3 | Real checkout session data |
+| Payment failure /payment-failed (cancelled and verification states included) | waived | [HTML](payments/payment-failure/v1.html) | [HTML](payments/payment-failure/v2.html) | [HTML](payments/payment-failure/v3.html) | [Spec](payments/payment-failure/spec.md) | implemented v3 | Failed, cancelled and pending copy |
+| Checkout summary /checkout | waived | [HTML](payments/checkout-summary/v1.html) | [HTML](payments/checkout-summary/v2.html) | [HTML](payments/checkout-summary/v3.html) | [Spec](payments/checkout-summary/spec.md) | implemented v1 | Live cart values |
+
+The owner waived base screenshots and asked that Playwriter be turned off for this implementation. All three HTML variants and the implementation spec for each screen are available above. Selected designs are recorded in `locked.json`; they are implemented with light and dark theme styles. PNG renders were not generated.
+
+All older images below are reference mock sheets created from mounted component/source structure. Their prior live capture and data notes describe that earlier run, not this payment variation pass.
 ## Tier 1 — Public pages
 
 | Screen | Sheet | Variants |

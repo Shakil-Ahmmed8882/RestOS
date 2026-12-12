@@ -1,0 +1,90 @@
+[
+  {
+    "num": "01",
+    "section": "chat-final-icon",
+    "variant": 1,
+    "name": "Solid pink · happy",
+    "reference": "reference/chat-final-icon-1.png",
+    "source": "source/chat-final-icon-variants.mjs",
+    "spec": "sections/01-chat-final-icon.md",
+    "date": "2026-12-10",
+    "note": "Fixy happy on SOLID pink (the only accent). Mirrors the Help Tag pick. Glyph locked, disc swappable."
+  },
+  {
+    "num": "02",
+    "section": "chat-final-popup",
+    "variant": 1,
+    "name": "Pinned context chip above input · icon 08",
+    "reference": "reference/chat-final-popup-1.png",
+    "source": "source/chat-final-popup-variants.mjs",
+    "spec": "sections/02-chat-final-popup.md",
+    "date": "2026-12-10",
+    "note": "Same structure as Help Tag pick (popup 08): borderless glass, floating input, pinned context chip; pink only."
+  },
+  {
+    "num": "03",
+    "section": "chat-final-page",
+    "variant": 1,
+    "name": "Soft accent glow in the thread corner",
+    "reference": "reference/chat-final-page-1.png",
+    "source": "source/chat-final-page-variants.mjs",
+    "spec": "sections/03-chat-final-page.md",
+    "date": "2026-12-10",
+    "note": "Same structure as Help Tag pick (page 11): inbox + thread + drawer, soft pink glow in thread corner."
+  },
+  {
+    "num": "04",
+    "section": "payments/bkash-test-wallets",
+    "variant": 1,
+    "name": "Recommendation first, paired groups",
+    "reference": "payments/bkash-test-wallets/v1.html",
+    "source": "src/modules/cart/sections/payment-demo/PaymentDemoModal.tsx",
+    "spec": "payments/bkash-test-wallets/spec.md",
+    "date": "2026-12-12",
+    "note": "Selected by owner for implementation; sandbox-only wallet list and copy controls."
+  },
+  {
+    "num": "05",
+    "section": "payments/checkout-summary",
+    "variant": 1,
+    "name": "Price ledger review and pay",
+    "reference": "payments/checkout-summary/v1.html",
+    "source": "src/modules/checkout/sections/CheckoutSummaryCard.tsx",
+    "spec": "payments/checkout-summary/spec.md",
+    "date": "2026-12-12",
+    "note": "Selected by owner for implementation; retains live cart amounts and checkout action."
+  },
+  {
+    "num": "06",
+    "section": "payments/method-chooser-modal",
+    "variant": 2,
+    "name": "Provider choices and order receipt",
+    "reference": "payments/method-chooser-modal/v2.html",
+    "source": "src/modules/cart/sections/payment-demo/PaymentDemoModal.tsx",
+    "spec": "payments/method-chooser-modal/spec.md",
+    "date": "2026-12-12",
+    "note": "Selected by owner for implementation; SSLCommerz and bKash choices."
+  },
+  {
+    "num": "07",
+    "section": "payments/payment-failure",
+    "variant": 3,
+    "name": "Wide result header and actions",
+    "reference": "payments/payment-failure/v3.html",
+    "source": "src/modules/payment-result/error/PaymentErrorLayout.tsx",
+    "spec": "payments/payment-failure/spec.md",
+    "date": "2026-12-12",
+    "note": "Selected by owner for implementation; failed, cancelled, and verification states."
+  },
+  {
+    "num": "08",
+    "section": "payments/payment-success",
+    "variant": 3,
+    "name": "Payment record and action rail",
+    "reference": "payments/payment-success/v3.html",
+    "source": "src/modules/payment-result/success/PaymentSuccessLayout.tsx",
+    "spec": "payments/payment-success/spec.md",
+    "date": "2026-12-12",
+    "note": "Selected by owner for implementation; displayed payment amount comes from checkout session data."
+  }
+]
