@@ -15,6 +15,7 @@ export interface FoodItem {
   discount?: number;
   discountPercent?: number;
   isVeg?: boolean;
+  isSpicy?: boolean;
   tags?: string[];
   preparationTime?: number;
   orders?: number;

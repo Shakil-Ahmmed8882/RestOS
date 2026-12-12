@@ -90,9 +90,9 @@ export function RelatedFoodCard({ food }: { food: FoodItem }) {
           <div className="flex items-center justify-between gap-2 pt-1">
             <div className="flex items-baseline gap-2">
               <span className="font-bold">৳{food.price.toFixed(2)}</span>
-              {food.discountPercent > 0 && (
+              {(food.discountPercent ?? 0) > 0 && (
                 <span className="text-xs text-muted-foreground line-through">
-                  ৳{(food.price / (1 - food.discountPercent / 100)).toFixed(2)}
+                  ৳{(food.price / (1 - (food.discountPercent ?? 0) / 100)).toFixed(2)}
                 </span>
               )}
             </div>
@@ -113,7 +113,7 @@ export function RelatedFoodCard({ food }: { food: FoodItem }) {
                 {food.preparationTime}m
               </span>
             )}
-            {food.quantity > 0 && (
+            {(food.quantity ?? 0) > 0 && (
               <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 font-medium text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300">In Stock</span>
             )}
           </div>

@@ -17,15 +17,17 @@ import type { FoodItem } from "@/modules/food/types/food.types";
 
 export function FoodDetailsSection({ id }: { id: string }) {
   const { data, isLoading } = useGetSingleFoodQuery(id);
-  const food = data as FoodItem | undefined;
+  const food = (data?.food ?? data) as FoodItem | undefined;
+  const displayName = food?.foodName || food?.name || "Dish";
+  const displayImage = food?.foodImage || food?.image;
   const [qty, setQty] = useState(1);
   const dispatch = useAppDispatch();
   const router = useRouter();
 
   const handleAdd = () => {
     if (!food) return;
-    dispatch(addToCart({ id: food._id, name: food.name, price: food.price, image: food.image, quantity: qty }));
-    toast.success(`Added ${qty} × ${food.name} to cart`);
+    dispatch(addToCart({ id: food._id, name: displayName, price: food.price, image: displayImage ?? "", quantity: qty }));
+    toast.success(`Added ${qty} × ${displayName} to cart`);
   };
 
   return (
@@ -47,15 +49,15 @@ export function FoodDetailsSection({ id }: { id: string }) {
         {food ? (
           <div className="grid gap-10 md:grid-cols-2">
             <BaseImage
-              src={food.image ?? null}
-              alt={food.name}
+              src={displayImage}
+              alt={displayName}
               fill
               sizes="(max-width: 640px) 100vw, 50vw"
               containerClassName="aspect-square w-full rounded-2xl"
             />
             <div className="flex flex-col gap-4">
               {food.category ? <Badge variant="secondary" className="w-fit">{food.category}</Badge> : null}
-              <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{food.name}</h1>
+              <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{displayName}</h1>
               {food.rating ? (
                 <div className="flex items-center gap-1">
                   <Icon icon="solar:star-bold" className="h-5 w-5 text-yellow-500" />

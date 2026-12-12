@@ -1,5 +1,12 @@
 import { baseApi } from "@/redux/featureApi/baseApi";
 import { API_CACHE_TAGS } from "@/cache/API_CACHE_KEY";
+import type { FoodItem } from "@/modules/food/types/food.types";
+
+type FoodDetailsResponse = Partial<FoodItem> & {
+  food?: FoodItem;
+  relatedFoods?: FoodItem[];
+  message?: string;
+};
 
 type QueryArg = Record<string, string> | undefined;
 
@@ -9,12 +16,12 @@ const foodApi = baseApi.injectEndpoints({
       query: (data) => ({ url: "/foods/create-food", method: "POST", body: data }),
       // Cache patched optimistically via redux/featureApi/optimistic/food.
     }),
-    getTopSellingFoods: builder.query<{ data: unknown[]; meta: Record<string, unknown> }, void>({
+    getTopSellingFoods: builder.query<{ data: FoodItem[]; meta: Record<string, unknown> }, void>({
       query: () => ({ url: "/foods/top-selling-food", method: "GET" }),
       transformResponse: (res: any) => ({ data: res?.data || [], meta: res?.meta || {} }),
       providesTags: [API_CACHE_TAGS.FOOD_LIST],
     }),
-    getSingleFood: builder.query<any, string | undefined>({
+    getSingleFood: builder.query<FoodDetailsResponse, string | undefined>({
       query: (id) => ({ url: `/foods/${id}`, method: "GET" }),
       transformResponse: (res: any) => res?.data || {},
       providesTags: [API_CACHE_TAGS.FOOD_DETAILS],

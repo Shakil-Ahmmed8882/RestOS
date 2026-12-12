@@ -7,6 +7,7 @@ import { useGetSingleFoodQuery } from "@/redux/featureApi/foodApi";
 import { DataBoundary } from "@/components/rest-os-ui/layouts/wrapper/DataBoundary";
 import { BaseSkeleton } from "@/components/rest-os-ui/placeholder/skeletons/BaseSkeleton";
 import { EditFoodForm } from "./EditFoodForm";
+import type { FoodItem } from "@/modules/dashboard/admin/food/types/food.types";
 
 type Props = {
   foodId: string;
@@ -57,7 +58,7 @@ export function EditFoodLayout(props: Props) {
           <p className="text-muted-foreground mt-2">Update the food details</p>
         </div>
 
-        <EditFoodForm foodId={foodId} food={data} />
+        <EditFoodForm foodId={foodId} food={data?.food ?? (data as FoodItem)} />
       </div>
     </DataBoundary>
   );

@@ -596,7 +596,7 @@ function AdminOverviewContent({
   res: ReturnType<typeof useGetAnalyticsMatrixQuery>["data"];
 }) {
   const loading = false;
-  const m = res?.data;
+  const m: AnalyticsMatrix | undefined = res?.data;
 
   // derived
   const totalStatus = (m?.ordersByStatus ?? []).reduce(

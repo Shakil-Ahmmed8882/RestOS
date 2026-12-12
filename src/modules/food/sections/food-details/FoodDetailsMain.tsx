@@ -24,6 +24,7 @@ export function FoodDetailsMain({ id }: { id: string }) {
   const displayName = food?.foodName || "Untitled Dish";
   const displayImage = food?.foodImage || "https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=1200&h=900&fit=crop";
   const maxQuantity = food?.quantity || 10;
+  const quantity = food?.quantity ?? 0;
   const category = food?.foodCategory || "Uncategorized";
   const prepTime = food?.preparationTime;
   const rating = food?.averageRating ?? food?.rating ?? 0;
@@ -88,9 +89,9 @@ export function FoodDetailsMain({ id }: { id: string }) {
                     <small className="block text-[9px] text-muted-foreground">Price</small>
                     <strong className="mt-0.5 block text-[29px] leading-tight tracking-[-0.035em]">৳{food.price.toFixed(2)}</strong>
                   </div>
-                  <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[10px] font-semibold ${food.quantity > 0 ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-muted text-muted-foreground"}`}>
-                    <Icon icon={food.quantity > 0 ? "solar:check-circle-linear" : "solar:close-circle-linear"} className="h-3.5 w-3.5" />
-                    {food.quantity > 0 ? `${food.quantity} in stock` : "Out of stock"}
+                  <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[10px] font-semibold ${quantity > 0 ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-muted text-muted-foreground"}`}>
+                    <Icon icon={quantity > 0 ? "solar:check-circle-linear" : "solar:close-circle-linear"} className="h-3.5 w-3.5" />
+                    {quantity > 0 ? `${quantity} in stock` : "Out of stock"}
                   </span>
                 </div>
 
@@ -100,7 +101,7 @@ export function FoodDetailsMain({ id }: { id: string }) {
                     <span>{qty}</span>
                     <button type="button" aria-label="Increase quantity" disabled={qty >= maxQuantity} onClick={() => setQty((value) => Math.min(maxQuantity, value + 1))} className="text-muted-foreground disabled:opacity-40">+</button>
                   </div>
-                  <Button onClick={handleAddToCart} disabled={food.quantity <= 0} className="h-[42px] rounded-full px-4 text-xs font-bold shadow-[0_8px_18px_rgba(255,66,145,0.14)]">
+                  <Button onClick={handleAddToCart} disabled={quantity <= 0} className="h-[42px] rounded-full px-4 text-xs font-bold shadow-[0_8px_18px_rgba(255,66,145,0.14)]">
                     <Icon icon="solar:bag-3-linear" className="mr-1.5 h-4 w-4" />Add to Cart
                   </Button>
                   <SaveButton type="food" itemId={food._id} variant="default" size="md" className="h-[42px] rounded-full bg-primary/[0.07] px-4 text-xs font-bold text-primary hover:bg-primary/10" />
