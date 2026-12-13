@@ -107,3 +107,6 @@ export const CHAT_SUGGESTIONS = [
   { label: "Explore recipes", href: "/recipe" },
 ] as const;
 
+// The legacy chat UI still references this target, but the route is no longer mounted.
+export const CHAT_ROUTE = "/user/dashboard/chat";
+
