@@ -60,8 +60,8 @@ export function MyBlogCard({ blog }: Props) {
 
   return (
     <>
-      <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.035] transition-shadow hover:shadow-md hover:shadow-zinc-900/[0.08] dark:shadow-black/20 dark:hover:shadow-black/30">
-        <Link href={`/blogs/${blog._id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60">
+      <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.035] transition-shadow hover:shadow-[0_2px_8px_rgba(15,23,42,0.055)] dark:shadow-black/20 dark:hover:shadow-[0_2px_10px_rgba(0,0,0,0.22)]">
+        <Link href={`/blog/${blog._id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60">
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
             <BaseImage
               src={blog?.image ?? ""}
@@ -87,7 +87,7 @@ export function MyBlogCard({ blog }: Props) {
 
         <div className="space-y-3 p-4">
           <Link
-            href={`/blogs/${blog._id}`}
+            href={`/blog/${blog._id}`}
             className="line-clamp-2 block rounded-sm text-sm font-semibold text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {blog?.title ?? "Untitled"}
@@ -106,14 +106,6 @@ export function MyBlogCard({ blog }: Props) {
             </div>
 
             <div className="flex items-center gap-1.5">
-              <Link
-                href={`/blogs/${blog._id}/edit`}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-zinc-100 text-muted-foreground transition-colors hover:bg-zinc-200 hover:text-foreground dark:bg-white/[0.07] dark:hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-                aria-label="Edit blog"
-                title="Edit"
-              >
-                <Icon icon="solar:pen-bold" className="h-3.5 w-3.5" />
-              </Link>
               <button
                 type="button"
                 onClick={() => setConfirmOpen(true)}

@@ -30,7 +30,7 @@ export interface OrderDoc {
   food: string | { _id: string; foodName?: string; price?: number; foodImage?: string } | null;
   user: string | { _id?: string; name?: string; email?: string } | null;
   foodName?: string;
-  status?: "pending" | "confirmed" | "cancelled" | string;
+  status?: "pending" | "confirmed" | "canceled";
   paymentStatus?: "pending" | "completed" | "failed" | string;
   totalPrice?: number;
   quantity?: number;

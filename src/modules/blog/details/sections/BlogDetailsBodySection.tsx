@@ -20,7 +20,7 @@ export function BlogDetailsBodySection(props: Props) {
       {description && <TruncatedDescription text={description} limit={560} />}
 
       {instructions.length > 0 && (
-        <div className="space-y-5 rounded-2xl bg-card p-5 shadow-sm sm:p-7">
+        <div className="space-y-5 rounded-2xl bg-silk p-5 sm:p-7">
           <div className="flex items-center gap-2">
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <Icon icon="solar:checklist-minimalistic-linear" className="h-5 w-5" />

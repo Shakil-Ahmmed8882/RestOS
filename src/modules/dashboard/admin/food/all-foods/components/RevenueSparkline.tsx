@@ -14,7 +14,8 @@ type Props = {
  * fill is derived via opacity layers.
  */
 export function RevenueSparkline(props: Props) {
-  const { points, labels } = props;
+  const points = props.points.length > 0 ? props.points : [0, 0, 0];
+  const labels = props.labels.length > 0 ? props.labels : points.map(() => " ");
 
   const view = useMemo(() => {
     if (points.length === 0) {

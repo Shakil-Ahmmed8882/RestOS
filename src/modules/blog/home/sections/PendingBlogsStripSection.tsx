@@ -39,7 +39,7 @@ export function PendingBlogsStripSection({search}: {search: string}) {
   return (
 
     <ShowIf condition={!search.trim()}>
-    <section className="mt-5 w-full rounded-2xl bg-zinc-100 p-4 dark:bg-zinc-900 sm:p-5">
+    <section className="mt-4 w-full rounded-2xl bg-zinc-100/75 p-4 dark:bg-white/[0.025] sm:p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-200/70 text-muted-foreground dark:bg-zinc-800">
@@ -84,7 +84,7 @@ export function PendingBlogsStripSection({search}: {search: string}) {
 
 function PendingCard({ blog }: { blog: BlogItem }) {
   return (
-    <div className="group relative w-[280px] shrink-0 overflow-hidden rounded-2xl bg-card shadow-sm sm:w-[320px]">
+    <div className="group relative w-[280px] shrink-0 overflow-hidden rounded-2xl bg-card shadow-[0_1px_2px_rgba(15,23,42,0.025)] sm:w-[320px] dark:shadow-[0_1px_3px_rgba(0,0,0,0.1)]">
       <div className="relative h-[125px] overflow-hidden">
         <BaseImage
           src={blog?.image}

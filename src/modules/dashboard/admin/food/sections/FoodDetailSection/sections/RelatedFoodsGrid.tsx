@@ -2,6 +2,7 @@ import { useRouter } from "next/navigation";
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
 import type { FoodItem } from "@/modules/dashboard/admin/food/types/food.types";
+import { formatBDT } from "@/lib/currency";
 
 type Props = {
   foods: FoodItem[];
@@ -47,7 +48,7 @@ export function RelatedFoodsGrid(props: Props) {
 
               <div className="flex items-center justify-between pt-3">
                 <div>
-                  <span className="font-semibold text-sm">${food.price?.toFixed(2)}</span>
+                  <span className="font-semibold text-sm">{formatBDT(food.price)}</span>
                   {rating > 0 && (
                     <div className="flex items-center gap-1 text-xs mt-1">
                       <Icon icon="solar:star-bold" className="h-3 w-3 text-yellow-500" />

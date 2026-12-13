@@ -1,68 +1,43 @@
 "use client";
 
-import { useMemo } from "react";
 import { Icon } from "@iconify/react";
 import { RevenueSparkline } from "../components/RevenueSparkline";
-import type { FoodItem } from "@/modules/dashboard/admin/food/types/food.types";
-
-const MONTHS = ["Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"];
+import type { OrderByStatus } from "@/modules/dashboard/admin/types/analytics.types";
 
 type Props = {
-  foods: ReadonlyArray<FoodItem | null | undefined> | null | undefined;
+  ordersByStatus?: OrderByStatus[];
 };
 
-export function RevenueGrowthSection(props: Props) {
-  const { foods } = props;
+const STATUSES = ["pending", "confirmed", "canceled"] as const;
+const LABELS = ["Pending", "Confirmed", "Canceled"];
 
-  const points = useMemo(() => {
-    // Bucket the foods into 7 evenly-sized chunks by creation order
-    // and sum revenue per bucket. With sparse data this yields a
-    // monotonically rising line — which is honest given we're showing
-    // cumulative growth.
-    const safe = (foods ?? []).filter((f): f is FoodItem => Boolean(f));
-    if (safe.length === 0) return MONTHS.map(() => 0);
-    const sorted = [...safe].sort(
-      (a, b) =>
-        new Date(a?.createdAt ?? 0).getTime() -
-        new Date(b?.createdAt ?? 0).getTime(),
-    );
-    const buckets = MONTHS.map(() => 0);
-    sorted.forEach((f, i) => {
-      const bucket = Math.min(
-        MONTHS.length - 1,
-        Math.floor((i / sorted.length) * MONTHS.length),
-      );
-      buckets[bucket] += (f?.orders ?? 0) * (f?.price ?? 0);
-    });
-    // make cumulative
-    let acc = 0;
-    return buckets.map((b) => (acc += b));
-  }, [foods]);
+export function RevenueGrowthSection({ ordersByStatus }: Props) {
+  const points = STATUSES.map((status) =>
+    ordersByStatus?.find((item) => item.status === status)?.revenue ?? 0,
+  );
 
   return (
     <div className="dash-card rounded-2xl p-5 sm:p-6">
-      <div className="flex items-start justify-between gap-3 flex-wrap mb-4">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-foreground">
-            Revenue growth
-          </h3>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Cumulative revenue from order data
+          <h3 className="text-base font-semibold text-foreground">Order value by status</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Total order amounts from the order API
           </p>
         </div>
         <div className="flex items-center gap-3 text-xs">
           <span className="inline-flex items-center gap-1.5 text-muted-foreground">
             <span className="h-2 w-2 rounded-full bg-primary" />
-            Revenue
+            Order value
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-foreground">
-            <Icon icon="solar:calendar-linear" className="h-3.5 w-3.5" />
-            Last 7 months
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-silk px-2.5 py-1 text-foreground">
+            <Icon icon="solar:chart-square-linear" className="h-3.5 w-3.5" />
+            All statuses
           </span>
         </div>
       </div>
 
-      <RevenueSparkline points={points} labels={MONTHS} />
+      <RevenueSparkline points={points} labels={LABELS} />
     </div>
   );
 }

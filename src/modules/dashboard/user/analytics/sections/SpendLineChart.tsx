@@ -1,8 +1,6 @@
 "use client";
 
 import {
-  LineChart,
-  Line,
   XAxis,
   YAxis,
   Tooltip,
@@ -40,7 +38,7 @@ export function SpendLineChart({ data, days = 30 }: Props) {
                   <stop offset="100%" stopColor="currentColor" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="color-mix(in srgb, var(--muted-foreground) 14%, transparent)" />
               <XAxis
                 dataKey="date"
                 tickFormatter={fmtShortDate}
@@ -60,8 +58,8 @@ export function SpendLineChart({ data, days = 30 }: Props) {
               <Tooltip
                 cursor={{ stroke: "currentColor", strokeOpacity: 0.2 }}
                 contentStyle={{
-                  background: "var(--background)",
-                  border: "1px solid var(--border)",
+                  background: "var(--card)",
+                  border: "1px solid color-mix(in srgb, var(--muted-foreground) 8%, var(--card))",
                   borderRadius: 8,
                   fontSize: 12,
                   color: "var(--foreground)",
@@ -77,7 +75,6 @@ export function SpendLineChart({ data, days = 30 }: Props) {
                 strokeWidth={2}
                 fill="url(#spendFill)"
               />
-              <Line type="monotone" dataKey="amount" stroke="currentColor" strokeWidth={2} dot={false} />
             </AreaChart>
           </ResponsiveContainer>
       </div>

@@ -15,8 +15,8 @@ export function SavedBlogCard({ row }: Props) {
   if (!b?._id) return null;
 
   return (
-    <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.035] transition-shadow hover:shadow-md hover:shadow-zinc-900/[0.08] dark:shadow-black/20 dark:hover:shadow-black/30">
-      <Link href={`/blogs/${b._id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60">
+    <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.035] transition-shadow hover:shadow-[0_2px_8px_rgba(15,23,42,0.055)] dark:shadow-black/20 dark:hover:shadow-[0_2px_10px_rgba(0,0,0,0.22)]">
+      <Link href={`/blog/${b._id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60">
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
           <BaseImage
             src={b?.image ?? ""}
@@ -33,7 +33,7 @@ export function SavedBlogCard({ row }: Props) {
 
       <div className="space-y-3 p-4">
         <Link
-          href={`/blogs/${b._id}`}
+          href={`/blog/${b._id}`}
           className="line-clamp-2 block rounded-sm text-sm font-semibold text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           {b?.title ?? "Untitled"}

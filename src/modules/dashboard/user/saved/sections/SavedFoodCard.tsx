@@ -26,7 +26,7 @@ export function SavedFoodCard({ row }: Props) {
   const discounted = discountPercent > 0 ? price * (1 - discountPercent / 100) : price;
 
   return (
-    <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.035] transition-shadow hover:shadow-md hover:shadow-zinc-900/[0.08] dark:shadow-black/20 dark:hover:shadow-black/30">
+    <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.035] transition-shadow hover:shadow-[0_2px_8px_rgba(15,23,42,0.055)] dark:shadow-black/20 dark:hover:shadow-[0_2px_10px_rgba(0,0,0,0.22)]">
       <Link href={`/food-details/${f._id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60">
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
           <BaseImage

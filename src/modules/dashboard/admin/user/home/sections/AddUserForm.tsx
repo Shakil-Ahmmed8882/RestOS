@@ -42,12 +42,9 @@ export function AddUserForm({ successPageId = "add-user-success", callbacks }: P
   return (
     <div className="dash-card w-full overflow-hidden rounded-3xl">
       {/* Header */}
-      <div className="relative flex flex-col items-center bg-muted/35 px-5 pt-8 pb-6 shadow-[0_1px_0_0_rgba(24,24,27,0.06)] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.04)]">
-        <div className="relative mb-5">
-          <div className="absolute inset-0 rounded-full bg-primary/10 blur-xl scale-150 opacity-60" />
-          <div className="relative h-20 w-20 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 dark:from-primary/30 dark:to-primary/10 border-2 border-primary/20 dark:border-primary/30 flex items-center justify-center shadow-lg">
-            <Icon icon="solar:user-plus-rounded-bold-duotone" className="h-9 w-9 text-primary/80" />
-          </div>
+      <div className="flex flex-col items-center bg-muted/30 px-5 pt-8 pb-6">
+        <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-muted">
+          <Icon icon="solar:user-plus-rounded-bold-duotone" className="h-9 w-9 text-primary" />
         </div>
         <h2 className="text-2xl font-semibold tracking-tight text-foreground">
           Create New User
@@ -58,7 +55,7 @@ export function AddUserForm({ successPageId = "add-user-success", callbacks }: P
       </div>
 
       {/* Form */}
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 px-5 py-6 sm:px-8 sm:py-7">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 px-5 py-6 sm:px-8 sm:py-7">
         {/* Name */}
         <div className="space-y-1.5">
           <Label htmlFor="name" className="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -160,16 +157,16 @@ export function AddUserForm({ successPageId = "add-user-success", callbacks }: P
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="group flex w-full flex-col items-center justify-center gap-2.5 rounded-2xl bg-muted/40 py-7 ring-1 ring-dashed ring-zinc-300/70 transition-all duration-200 hover:bg-primary/5 hover:ring-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.08]"
+              className="group flex w-full flex-col items-center justify-center gap-3 rounded-2xl bg-muted/45 py-8 transition-colors duration-200 hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted transition-colors group-hover:bg-primary/10">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-background transition-colors group-hover:bg-background/80">
                 <Icon
                   icon="solar:cloud-upload-linear"
-                  className="h-5 w-5 text-muted-foreground transition-colors group-hover:text-primary"
+                  className="h-5 w-5 text-muted-foreground"
                 />
               </div>
               <div className="text-center">
-                <p className="text-sm font-medium text-muted-foreground transition-colors group-hover:text-primary">
+                <p className="text-sm font-medium text-foreground">
                   Click to upload photo
                 </p>
                 <p className="mt-0.5 text-xs text-muted-foreground">

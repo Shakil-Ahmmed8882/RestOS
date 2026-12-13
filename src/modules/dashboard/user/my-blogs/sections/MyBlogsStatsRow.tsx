@@ -6,8 +6,8 @@ import type { useMyBlogs } from "@/modules/dashboard/user/my-blogs/hooks/useMyBl
 type Props = { blogs: ReturnType<typeof useMyBlogs> };
 
 export function MyBlogsStatsRow({ blogs }: Props) {
-  const { counts, isCountsLoading } = blogs;
-  const ready = !isCountsLoading;
+  const { counts, isCountsLoading, isCountsError, hasStats } = blogs;
+  const ready = !isCountsLoading && !isCountsError && hasStats;
 
   const stats = [
     {

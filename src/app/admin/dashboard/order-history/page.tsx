@@ -5,7 +5,7 @@ export default function Page() {
   return (
     <>
       <PageHeader title="Order history" description="Completed and archived orders." />
-      <OrdersSection filterStatus="delivered" />
+      <OrdersSection filterStatuses={["confirmed", "canceled"]} />
     </>
   );
 }

@@ -5,6 +5,7 @@ import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
 import { BaseImage } from "@/components/rest-os-ui/images/BaseImage";
 import type { FoodItem } from "@/modules/dashboard/admin/food/types/food.types";
+import { formatBDT } from "@/lib/currency";
 
 type Props = {
   food: FoodItem | null | undefined;
@@ -98,7 +99,7 @@ export function FoodGridCard(props: Props) {
             {name}
           </h3>
           <span className="text-sm font-bold text-primary whitespace-nowrap">
-            ${price.toFixed(2)}
+            {formatBDT(price)}
           </span>
         </div>
         {description && (

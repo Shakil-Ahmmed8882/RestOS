@@ -17,9 +17,8 @@ export function TopBlogsTable({ rows }: Props) {
       </div>
 
       {items.length === 0 ? (
-        <div className="mt-6 flex flex-1 flex-col items-center justify-center gap-2 text-muted-foreground">
-          <Icon icon="solar:notebook-bold-duotone" className="h-8 w-8 text-primary/60" />
-          <p className="text-sm leading-5">No blogs published yet.</p>
+        <div className="mt-6 flex flex-1 items-center justify-center text-center text-sm leading-6 text-muted-foreground">
+          <p>No blogs published yet.</p>
         </div>
       ) : (
         <ul className="mt-3 divide-y divide-black/[0.05] dark:divide-white/[0.05]">
@@ -28,7 +27,7 @@ export function TopBlogsTable({ rows }: Props) {
             return (
               <li key={b.blogId} className="py-3">
                 <Link
-                  href={`/blog-details/${b.blogId}`}
+                  href={`/blog/${b.blogId}`}
                   className="group flex items-center justify-between gap-3 rounded-lg text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <div className="flex min-w-0 items-center gap-3">

@@ -5,7 +5,7 @@ export default function Page() {
   return (
     <>
       <PageHeader title="Purchased orders" description="Orders that have been paid for." />
-      <OrdersSection filterStatus="preparing" />
+      <OrdersSection filterPaymentStatus="completed" />
     </>
   );
 }

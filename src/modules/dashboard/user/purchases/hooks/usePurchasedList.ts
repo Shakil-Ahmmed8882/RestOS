@@ -54,19 +54,9 @@ export function usePurchasedList() {
     return allRows.filter((row) => row?.status === (filter as PaymentStatus));
   }, [allRows, filter]);
 
-  const loadedCounts = useMemo(() => {
-    return allRows.reduce(
-      (acc, row) => {
-        const status = (row?.status ?? "") as PaymentStatus;
-        if (status === "completed") acc.completed += 1;
-        else if (status === "pending") acc.pending += 1;
-        acc.all += 1;
-        return acc;
-      },
-      { completed: 0, pending: 0, all: 0 },
-    );
-  }, [allRows]);
-  const counts = paymentSummaryQuery.data?.data ?? loadedCounts;
+  // The current page is only a partial slice; never label its count as the
+  // user's total if the all-history summary is still loading or unavailable.
+  const counts = paymentSummaryQuery.data?.data;
 
   const summaryRaw = (summaryQuery.data as { data?: OrderSummaryShape } | undefined)?.data;
   const summary = {
@@ -103,5 +93,7 @@ export function usePurchasedList() {
     isError: historyQuery.isError,
     refetch: historyQuery.refetch,
     isSummaryLoading: summaryQuery.isLoading,
+    isCountsLoading: paymentSummaryQuery.isLoading,
+    isCountsError: paymentSummaryQuery.isError,
   };
 }

@@ -57,14 +57,6 @@ export function ProfileHeaderSection(props: Props) {
                 <span>Edit</span>
               </span>
             </BaseButton>
-            <BaseButton
-              intent="ghost"
-              size="sm"
-              className="rounded-full size-8 px-0"
-              aria-label="More options"
-            >
-              <Icon icon="solar:menu-dots-bold" className="size-4" />
-            </BaseButton>
           </div>
         </div>
 

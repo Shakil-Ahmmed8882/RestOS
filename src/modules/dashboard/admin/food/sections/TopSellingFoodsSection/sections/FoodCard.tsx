@@ -2,6 +2,7 @@ import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
 import { BaseImage } from "@/components/rest-os-ui/images/BaseImage";
 import type { FoodItem } from "@/modules/dashboard/admin/food/types/food.types";
+import { formatBDT } from "@/lib/currency";
 
 type Props = {
   food: FoodItem;
@@ -40,7 +41,7 @@ export function FoodCard(props: Props) {
 
         {/* Price and Action */}
         <div className="flex items-center justify-between pt-2 shadow-[0_-1px_0_0_rgba(24,24,27,0.06)] dark:shadow-[0_-1px_0_0_rgba(255,255,255,0.04)]">
-          <span className="font-semibold text-sm">${food.price?.toFixed(2) || "0.00"}</span>
+          <span className="font-semibold text-sm">{formatBDT(food.price)}</span>
           <Button size="sm" variant="ghost" onClick={onViewDetails}>
             <Icon icon="solar:eye-linear" className="h-4 w-4" />
           </Button>

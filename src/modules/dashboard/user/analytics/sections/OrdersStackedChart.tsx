@@ -35,7 +35,7 @@ export function OrdersStackedChart({ data, days = 30 }: Props) {
       <div className="mt-4 h-64">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={rows} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="color-mix(in srgb, var(--muted-foreground) 14%, transparent)" />
               <XAxis
                 dataKey="date"
                 tickFormatter={fmtShortDate}
@@ -55,8 +55,8 @@ export function OrdersStackedChart({ data, days = 30 }: Props) {
               <Tooltip
                 cursor={{ fill: "color-mix(in srgb, var(--muted-foreground) 8%, transparent)" }}
                 contentStyle={{
-                  background: "var(--background)",
-                  border: "1px solid var(--border)",
+                  background: "var(--card)",
+                  border: "1px solid color-mix(in srgb, var(--muted-foreground) 8%, var(--card))",
                   borderRadius: 8,
                   fontSize: 12,
                   color: "var(--foreground)",

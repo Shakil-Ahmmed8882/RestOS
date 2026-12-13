@@ -37,8 +37,8 @@ export function AllBlogsSection() {
 
   return (
     <section id="latest" className="scroll-mt-24 bg-zinc-50 dark:bg-background">
-      <div className="mx-auto max-w-[1280px] px-4 pb-16 pt-12 sm:px-6 sm:pt-14 lg:px-8 lg:pb-20">
-        <div className="mb-5 w-full rounded-2xl bg-card p-5 shadow-sm sm:p-6">
+      <div className="mx-auto max-w-[1280px] px-4 pb-16 pt-8 sm:px-6 sm:pt-10 lg:px-8 lg:pb-20">
+        <div className="mb-4 w-full rounded-2xl bg-card p-5 shadow-[0_1px_3px_rgba(15,23,42,0.035)] sm:p-6 dark:shadow-[0_1px_3px_rgba(0,0,0,0.16)]">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-2xl font-bold leading-[1.35] tracking-[-0.025em] text-foreground sm:text-[26px]">
@@ -64,11 +64,11 @@ export function AllBlogsSection() {
 
         <PendingBlogsStripSection search={search} />
 
-        <div className="mt-5 w-full rounded-2xl bg-zinc-100/80 p-4 dark:bg-zinc-900/70 sm:p-5">
+        <div className="mt-4 w-full rounded-2xl bg-zinc-100/75 p-4 dark:bg-white/[0.025] sm:p-5">
           {showSkeleton && <BlogListSkeleton count={6} />}
 
           {Boolean(error) && (
-            <div className="flex items-center justify-between rounded-xl bg-card px-5 py-4 shadow-sm">
+            <div className="flex items-center justify-between rounded-xl bg-card px-5 py-4 shadow-[0_1px_3px_rgba(15,23,42,0.035)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.16)]">
               <div className="text-sm text-muted-foreground">
                 {(error as { data?: { message?: string } })?.data?.message ?? "Couldn't load articles."}
               </div>
@@ -83,7 +83,7 @@ export function AllBlogsSection() {
           )}
 
           {isEmpty && (
-            <div className="rounded-xl bg-card p-12 text-center shadow-sm">
+            <div className="rounded-xl bg-card p-12 text-center shadow-[0_1px_3px_rgba(15,23,42,0.035)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.16)]">
               <Icon
                 icon="solar:document-text-linear"
                 className="h-10 w-10 mx-auto mb-3 text-muted-foreground/40"

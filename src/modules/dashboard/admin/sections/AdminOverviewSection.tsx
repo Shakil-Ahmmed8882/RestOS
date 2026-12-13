@@ -25,6 +25,7 @@ import type {
   RecentUser,
 } from "../types/analytics.types";
 import { cn } from "@/lib/utils";
+import { formatBDT } from "@/lib/currency";
 
 // ─── design tokens ─────────────────────────────────────────────────────────────
 // Primary ≈ hsl(336 100% 63%) — rose/pink. All accents branch from this.
@@ -36,9 +37,7 @@ const PRIMARY_50 = "hsl(var(--primary) / 0.6)";
 const STATUS_HEX: Record<string, string> = {
   pending: PRIMARY_80,
   confirmed: "hsl(var(--primary) / 0.65)",
-  preparing: PRIMARY_50,
-  delivered: PRIMARY,
-  cancelled: "var(--muted-foreground)",
+  canceled: "var(--muted-foreground)",
 };
 const ROLE_HEX: Record<string, string> = { USER: PRIMARY, ADMIN: PRIMARY_80 };
 
@@ -59,13 +58,6 @@ function initials(n: string) {
     .join("")
     .toUpperCase()
     .slice(0, 2);
-}
-function fmt$(n: number) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(n);
 }
 function fmtDate(s?: string) {
   if (!s) return "—";
@@ -291,7 +283,7 @@ function StatusBars({ m, loading }: { m?: AnalyticsMatrix; loading: boolean }) {
       </div>
     );
   const orderStatuses = new Map((m?.ordersByStatus ?? []).map((item) => [item.status, item]));
-  const statusIds = [...new Set(["pending", "confirmed", "preparing", "delivered", "cancelled", ...orderStatuses.keys()])];
+  const statusIds = [...new Set(["pending", "confirmed", "canceled", ...orderStatuses.keys()])];
   const statusRows = statusIds.map((status) => orderStatuses.get(status) ?? { status, count: 0, revenue: 0 });
   const total = statusRows.reduce((sum, item) => sum + (item?.revenue ?? 0), 0);
   return (
@@ -309,7 +301,7 @@ function StatusBars({ m, loading }: { m?: AnalyticsMatrix; loading: boolean }) {
                 </span>
               </div>
               <span className="text-sm font-bold tabular-nums">
-                ${s.revenue.toFixed(0)}
+                {formatBDT(s.revenue, 0)}
               </span>
             </div>
             <div className="h-2 w-full overflow-hidden rounded-full bg-silk">
@@ -384,7 +376,7 @@ function RecentOrders({
             </div>
             <div className="shrink-0 flex flex-col items-end gap-0.5">
               <span className="text-sm font-semibold tabular-nums">
-                ${(o?.totalPrice ?? 0).toFixed(2)}
+                {formatBDT(o?.totalPrice)}
               </span>
               <Badge
                 variant="secondary"
@@ -642,7 +634,7 @@ function AdminOverviewContent({
         />
         <StatCard
           label="Total Revenue"
-          value={fmt$(m?.totalRevenue ?? 0)}
+          value={formatBDT(m?.totalRevenue, 0)}
           icon="solar:wallet-money-bold-duotone"
           loading={loading}
           accent="hsl(var(--primary) / 0.65)"

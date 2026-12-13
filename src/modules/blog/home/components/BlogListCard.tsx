@@ -27,7 +27,7 @@ export function BlogListCard({ blog, onOpenComments }: Props) {
   const author = blog.author?.name ?? "Anonymous";
 
   return (
-    <article className="blog-post-card group flex min-h-full flex-col overflow-hidden rounded-2xl bg-card shadow-sm transition-shadow duration-150 hover:shadow-md">
+    <article className="blog-post-card group flex min-h-full flex-col overflow-hidden rounded-2xl border-0 bg-card transition-shadow duration-150">
       <div className="relative aspect-[2.2/1] overflow-hidden">
         <Link href={`/blog/${blog._id}`} aria-label={`Read ${blog.title}`} className="absolute inset-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
           <BaseImage
@@ -44,7 +44,7 @@ export function BlogListCard({ blog, onOpenComments }: Props) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
         {blog.category ? (
           <span className="mb-3 w-fit rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-medium text-muted-foreground dark:bg-zinc-800">
             {blog.category}
@@ -59,7 +59,7 @@ export function BlogListCard({ blog, onOpenComments }: Props) {
           <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted-foreground">{excerpt}</p>
         ) : null}
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-black/[0.04] pt-4 dark:border-white/[0.04]">
+        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <div className="flex min-w-0 items-center gap-2.5">
             <Avatar className="h-7 w-7 shrink-0">
               <AvatarImage src={blog.author?.photo ?? undefined} alt="" />

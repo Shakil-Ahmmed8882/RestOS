@@ -105,7 +105,7 @@ export function CommentComposer(props: Props) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-2xl bg-card p-4 shadow-sm sm:p-5"
+      className="space-y-5 rounded-2xl bg-card p-5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] sm:p-6 dark:shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
     >
       <div className="flex items-start gap-3">
         <Avatar className="h-10 w-10 flex-shrink-0">
@@ -118,10 +118,10 @@ export function CommentComposer(props: Props) {
         <BaseTextarea
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          rows={2}
+          rows={3}
           autoFocus={autoFocus}
           placeholder={placeholder}
-          className="min-h-[44px] flex-1 border-0 bg-transparent py-2 text-[15px] text-foreground outline-none placeholder:text-muted-foreground/70 focus:ring-0 focus-visible:ring-2 focus-visible:ring-primary/50"
+          className="min-h-[76px] flex-1 border-0 bg-transparent py-2 text-base leading-7 text-foreground outline-none placeholder:text-muted-foreground/70 focus:ring-0 focus-visible:ring-2 focus-visible:ring-primary/50"
           onKeyDown={(e) => {
             if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
               void handleSubmit(e as unknown as React.FormEvent);
@@ -131,7 +131,7 @@ export function CommentComposer(props: Props) {
       </div>
 
       {preview && (
-        <div className="relative ml-[52px] aspect-[4/3] w-full max-w-[300px] overflow-hidden rounded-2xl ring-1 ring-black/[0.06] dark:ring-white/[0.06]">
+        <div className="relative ml-[52px] aspect-[4/3] w-full max-w-[300px] overflow-hidden rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.06)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.2)]">
           <BaseImage
             src={preview}
             alt="attachment preview"
@@ -148,11 +148,11 @@ export function CommentComposer(props: Props) {
         </div>
       )}
 
-      <div className="flex items-center justify-between gap-2 pl-[52px]">
+      <div className="flex items-center justify-between gap-3 pl-[52px]">
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-zinc-100 px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-silk px-4 text-sm font-medium text-foreground transition-colors hover:bg-black/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:hover:bg-white/[0.09]"
           title="Attach image"
         >
           <Icon icon="solar:gallery-add-linear" className="h-4 w-4" />
@@ -169,7 +169,7 @@ export function CommentComposer(props: Props) {
         <button
           type="submit"
           disabled={submitting || (!value.trim() && !file)}
-          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-zinc-200 px-5 text-sm font-semibold text-foreground transition-colors hover:bg-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60 dark:bg-zinc-700 dark:hover:bg-zinc-600"
+          className="inline-flex h-11 items-center gap-2 rounded-full bg-zinc-200 px-6 text-sm font-semibold text-foreground transition-colors hover:bg-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60 dark:bg-zinc-700 dark:hover:bg-zinc-600"
         >
           {submitting ? (
             <>

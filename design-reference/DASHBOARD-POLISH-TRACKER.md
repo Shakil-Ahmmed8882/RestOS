@@ -11,12 +11,12 @@
 
 | Route | Reference | Status | Verification |
 | --- | --- | --- | --- |
-| `/user/dashboard` | `user-dashboard/overview`, `user-overview-stats`, `user-overview-activity`, `user-overview-trends` | Implemented; visual review pending | Playwriter reconnect required |
-| `/user/dashboard/saved` | `user-dashboard/user-saved-*` | Implemented; visual review pending | Playwriter reconnect required |
-| `/user/dashboard/purchasedList` | `user-dashboard/purchases`, `user-purchases-*` | Implemented; visual review pending | Playwriter reconnect required |
-| `/user/dashboard/orderlist` | `user-dashboard/orders`, `user-orders-*` | Implemented; visual review pending | Playwriter reconnect required |
-| `/user/dashboard/profile` | `user-dashboard/user-profile-*` | Implemented; visual review pending | Playwriter reconnect required |
-| `/user/dashboard/my-blogs` | `user-dashboard/my-blogs`, `user-my-blogs-*` | Implemented; visual review pending | Playwriter reconnect required |
+| `/user/dashboard` | `user-dashboard/overview`, `user-overview-stats`, `user-overview-activity`, `user-overview-trends` | Static/API audit passed; visual review pending | Playwriter extension disconnected |
+| `/user/dashboard/saved` | `user-dashboard/user-saved-*` | Static/API audit passed; visual review pending | Playwriter extension disconnected |
+| `/user/dashboard/purchasedList` | `user-dashboard/purchases`, `user-purchases-*` | Static/API audit passed; visual review pending | Playwriter extension disconnected |
+| `/user/dashboard/orderlist` | `user-dashboard/orders`, `user-orders-*` | Static/API audit passed; visual review pending | Playwriter extension disconnected |
+| `/user/dashboard/profile` | `user-dashboard/user-profile-*` | Static/API audit passed; visual review pending | Playwriter extension disconnected |
+| `/user/dashboard/my-blogs` | `user-dashboard/my-blogs`, `user-my-blogs-*` | Static/API audit passed; visual review pending | Playwriter extension disconnected |
 | `/user/dashboard/chat` | No chat API exists | Removed; API unavailable | N/A |
 
 ### Current page design plan: `/user/dashboard`
@@ -70,8 +70,21 @@
 - `/admin/dashboard/all-blogs` keeps the moderation list structure. Tabs expose their selected state, search and row actions have accessible names, and retry/completion states use neutral card surfaces. Visual confirmation is pending.
 - `/admin/dashboard/all-foods` keeps its metric, search, and food-card layout. Food images fit without cropping, card shadows are softer, and load errors use a neutral retry surface. Visual confirmation is pending.
 - Shared neutral surfaces no longer mix in primary pink; utility fills are subtle gray in light mode and charcoal gray in dark mode, including shared skeletons. Visual confirmation is pending.
-- Static verification: focused client checks of 15 dashboard/chart files and the backend analytics service report 0 diagnostics. Full app builds and browser verification remain pending because Node and Playwriter are unavailable in this shell.
+- Static verification: the frontend type check and backend build pass. Browser verification remains pending because the Playwriter Chrome extension is disconnected; no alternate browser was used.
 - `/user/dashboard/chat` was removed from navigation and routing because its conversations are local seed data and the server has no chat API.
 - `/admin/dashboard/discounts` and `/admin/dashboard/blog-categories` were removed from navigation and routing because they were placeholders without corresponding management APIs.
 - User and admin dashboard charts keep their existing chart types at zero values, using zero series and neutral empty rings instead of icon or generic empty placeholders.
 - Blog analytics now reads `/analytics/matrix` and uses API counts for posts, comments, votes, saves, and daily engagement.
+- User profile suggestions no longer show inactive follow, see-all, or more-options controls without supporting API actions.
+- Admin order views use the API's paginated `result` data, `totalPrice`, BDT, and real statuses. Purchased orders filter by completed payment; order history combines confirmed and canceled orders.
+- Admin order lists now expose further API pages through a neutral load-more control, preserving the existing table layout.
+- User dashboard blog links now use the existing singular `/blog/[id]` detail route. The write CTA returns to `/blog`, where the create-story flow is available; the unsupported per-user edit route was removed from the card actions.
+- Admin food table edit actions now target the existing `/admin/dashboard/foods/[foodId]/edit` API-backed route instead of a stale path.
+- `/admin/dashboard/all-users` create-user and role-change overlays keep their existing API and modal flow. Removed the create form's decorative glow/gradient and visible dashed upload outline; role choices and utility surfaces now use neutral fills with a pink selection cue and visible keyboard focus. Browser review remains pending because Playwriter is disconnected.
+- Admin add/edit food image pickers no longer use high-contrast dashed outlines; the upload action is keyboard-accessible with a visible focus cue, previews preserve the image instead of cropping it, and category selects use a soft neutral fill with a subtle focus ring. Existing fields, validation, API calls, and form layout are preserved. Browser review remains pending because Playwriter is disconnected.
+- Latest static checks: `npm run type-check` and `npm run build` pass; targeted lint for the updated admin form components reports warnings only. Full `npm run lint` remains blocked by the existing `no-unused-expressions` error in `src/components/rest-os-ui/utils/events/useEscapeHelper.ts`. Playwriter session 62 is present but cannot connect because the Chrome extension is disconnected; no alternate browser was used.
+- `/user/dashboard` overview charts retain their native zero-value shapes; reduced chart grid and tooltip border contrast and removed the duplicate spend-series overlay. `/user/dashboard/saved` empty, retry, and completion messages now sit on quiet card surfaces; saved item image fit remains `contain`.
+- `/user/dashboard/profile` retained its two-column card layout and API-driven content. Removed an unnecessary ring from the taste add control, gave profile-completion actions visible keyboard focus and a neutral hover surface, and changed tab retry from an outlined utility button to a neutral surface.
+- Current continuation pass: user overview trend-chart tooltips now use a lower-contrast outline, and empty Top foods / Top blogs panels no longer replace their content area with decorative icons. User saved/blog card hover elevations are reduced to keep cards quiet. Type-check/build and browser review are pending for these latest edits.
+- User-route audit: all six routed user dashboard pages were checked against their current hooks and API endpoints. Overview uses `/users/me/analytics`; Saved uses `/saves` and `/saves/counts`; Purchases uses `/payments/history`, `/payments/history/summary`, and the order summary endpoint; Orders uses `/orders/me` and `/orders/me/summary`; Profile uses `/profile/me` and `/profile/me/content/:tab`; My blogs uses `/blogs/me` and `/blogs/me/stats`. The chat route is absent. Overview charts retain Pie/Area/Bar/Line chart components with zero-series fallbacks; the two ranking panels keep their text empty states rather than decorative icons.
+- User purchases accuracy fix: removed the fallback that presented only currently loaded payment rows as account-wide filter counts. Purchases KPI/tab counts now show an em dash until the summary API has data, and My blogs KPI cards show an em dash if its independent stats request fails. Frontend type-check passes after these changes. Rendered review remains pending because session 62's Playwriter extension is disconnected.

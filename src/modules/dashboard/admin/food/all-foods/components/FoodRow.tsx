@@ -4,6 +4,7 @@ import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { FoodItem } from "@/modules/dashboard/admin/food/types/food.types";
+import { formatBDT } from "@/lib/currency";
 
 type Props = {
   food: FoodItem;
@@ -64,7 +65,7 @@ export function FoodRow(props: Props) {
       </div>
 
       <div className="hidden sm:block text-sm font-semibold text-foreground">
-        ${(food.price ?? 0).toFixed(2)}
+        {formatBDT(food.price)}
       </div>
 
       <div className="hidden sm:block text-sm text-muted-foreground">

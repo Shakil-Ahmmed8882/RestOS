@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { Icon } from "@iconify/react";
 import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -8,29 +8,32 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/modules/dashboard/shared/sections/DataTable";
 import {
-  useGetAllOrdersQuery,
+  default as orderApi,
   useUpdateOrderMutation,
   useDeleteOrderMutation,
 } from "@/redux/featureApi/orderApi";
+import { useAppDispatch } from "@/redux/hooks";
+import { formatBDT } from "@/lib/currency";
 import { DataBoundary } from "@/components/rest-os-ui/layouts/wrapper/DataBoundary";
 import { BaseSkeleton } from "@/components/rest-os-ui/placeholder/skeletons/BaseSkeleton";
+import { useInfiniteScrollController } from "@/components/rest-os-ui/infinite-scroll";
 
-export type OrderStatus = "pending" | "preparing" | "delivered" | "cancelled";
+const PAGE_LIMIT = 25;
+
+export type OrderStatus = "pending" | "confirmed" | "canceled";
 
 interface OrderRow {
   _id: string;
   status: OrderStatus;
-  total?: number;
-  amounts?: { total: number };
-  user?: { name: string; email?: string };
+  totalPrice?: number;
+  user?: { name?: string; email?: string };
   createdAt?: string;
 }
 
 const STATUS_VARIANT: Record<OrderStatus, "default" | "secondary" | "outline"> = {
   pending: "secondary",
-  preparing: "outline",
-  delivered: "default",
-  cancelled: "secondary",
+  confirmed: "default",
+  canceled: "secondary",
 };
 
 export function OrdersTableSkeleton() {
@@ -56,12 +59,51 @@ export function OrdersTableSkeleton() {
   );
 }
 
-export function OrdersSection({ filterStatus }: { filterStatus?: OrderStatus }) {
-  const args = filterStatus ? [{ name: "status", value: filterStatus }] : undefined;
-  const { data, isLoading, isError, refetch } = useGetAllOrdersQuery(args);
+export function OrdersSection({
+  filterStatus,
+  filterStatuses,
+  filterPaymentStatus,
+}: {
+  filterStatus?: OrderStatus;
+  filterStatuses?: OrderStatus[];
+  filterPaymentStatus?: "pending" | "completed" | "failed" | "cancelled";
+}) {
+  const dispatch = useAppDispatch();
+  const statuses = useMemo(
+    () => filterStatuses?.length ? [...filterStatuses] : [filterStatus],
+    [filterStatuses, filterStatus],
+  );
+  const fetchPage = useCallback(async (page: number) => {
+    const responses = await Promise.all(statuses.map(async (status) => {
+      const args = [{ name: "page", value: String(page) }, { name: "limit", value: String(PAGE_LIMIT) }, { name: "sort", value: "-createdAt" }];
+      if (status) args.push({ name: "status", value: status });
+      if (filterPaymentStatus) args.push({ name: "paymentStatus", value: filterPaymentStatus });
+      return dispatch(orderApi.endpoints.getAllOrders.initiate(args, { forceRefetch: true })).unwrap();
+    }));
+    const items = responses.flatMap((response) => response.data?.result ?? [])
+      .map((order): OrderRow => ({
+        _id: order._id,
+        status: order.status ?? "pending",
+        totalPrice: order.totalPrice,
+        user: typeof order.user === "object" && order.user ? order.user : undefined,
+        createdAt: order.createdAt,
+      }));
+    const total = Math.max(...responses.map((response) => response.data?.meta?.total ?? 0));
+    items.sort((a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime());
+    return { items, hasMore: page * PAGE_LIMIT < total };
+  }, [dispatch, filterPaymentStatus, statuses]);
+  const list = useInfiniteScrollController<OrderRow>({ fetchPage });
+  const {
+    items: rows,
+    status: listStatus,
+    hasMore,
+    loadMore,
+    retry,
+    replaceItem,
+    removeItem,
+  } = list;
   const [updateOrder] = useUpdateOrderMutation();
   const [deleteOrder] = useDeleteOrderMutation();
-  const rows: OrderRow[] = (data as any)?.data ?? [];
 
   const columns = useMemo<ColumnDef<OrderRow>[]>(
     () => [
@@ -82,8 +124,8 @@ export function OrdersSection({ filterStatus }: { filterStatus?: OrderStatus }) 
       },
       {
         header: "Total",
-        accessorKey: "total",
-        cell: ({ row }) => `$${(row.original.amounts?.total ?? row.original.total ?? 0).toFixed(2)}`,
+        accessorKey: "totalPrice",
+        cell: ({ row }) => formatBDT(row.original.totalPrice),
       },
       {
         header: "Status",
@@ -105,7 +147,14 @@ export function OrdersSection({ filterStatus }: { filterStatus?: OrderStatus }) 
               defaultValue={row.original.status}
               onChange={async (e) => {
                 try {
-                  await updateOrder({ id: row.original._id, data: { status: e.target.value } }).unwrap();
+                  const status = e.target.value as OrderStatus;
+                  await updateOrder({ id: row.original._id, data: { status } }).unwrap();
+                  const matchesPage = !filterStatus && !filterStatuses?.length || statuses.includes(status);
+                  if (matchesPage) {
+                    replaceItem((order) => order._id === row.original._id, { ...row.original, status });
+                  } else {
+                    removeItem((order) => order._id === row.original._id);
+                  }
                   toast.success("Order updated");
                 } catch (err: any) {
                   toast.error(err?.data?.message ?? "Failed");
@@ -114,9 +163,8 @@ export function OrdersSection({ filterStatus }: { filterStatus?: OrderStatus }) 
               className="h-9 rounded-lg border-0 bg-zinc-100 px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:bg-white/[0.06]"
             >
               <option value="pending">pending</option>
-              <option value="preparing">preparing</option>
-              <option value="delivered">delivered</option>
-              <option value="cancelled">cancelled</option>
+              <option value="confirmed">confirmed</option>
+              <option value="canceled">canceled</option>
             </select>
             <Button
               variant="ghost"
@@ -125,6 +173,7 @@ export function OrdersSection({ filterStatus }: { filterStatus?: OrderStatus }) 
                 if (!window.confirm("Delete this order?")) return;
                 try {
                   await deleteOrder(row.original._id).unwrap();
+                  removeItem((order) => order._id === row.original._id);
                   toast.success("Deleted");
                 } catch (e: any) {
                   toast.error(e?.data?.message ?? "Failed");
@@ -137,17 +186,29 @@ export function OrdersSection({ filterStatus }: { filterStatus?: OrderStatus }) 
         ),
       },
     ],
-    [updateOrder, deleteOrder],
+    [updateOrder, deleteOrder, filterStatus, filterStatuses, statuses, replaceItem, removeItem],
   );
 
   return (
     <DataBoundary
-      isLoading={isLoading}
-      isError={isError}
-      onReset={() => refetch()}
+      isLoading={!rows.length && (listStatus === "idle" || listStatus === "loading")}
+      isError={!rows.length && listStatus === "error"}
+      onReset={retry}
       skeleton={<OrdersTableSkeleton />}
     >
-      <DataTable columns={columns} data={rows} isLoading={false} emptyMessage="No orders found." />
+      <div className="space-y-3">
+        <DataTable columns={columns} data={rows} isLoading={false} emptyMessage="No orders found." />
+        {rows.length > 0 && hasMore && (
+          <Button variant="ghost" onClick={loadMore} disabled={listStatus === "loading"} className="min-h-11 w-full rounded-xl bg-silk-with-hover text-foreground hover:bg-silk-with-hover/80">
+            {listStatus === "loading" ? "Loading more orders…" : "Load more orders"}
+          </Button>
+        )}
+        {rows.length > 0 && listStatus === "error" && (
+          <Button variant="ghost" onClick={retry} className="min-h-11 w-full rounded-xl bg-silk-with-hover text-foreground hover:bg-silk-with-hover/80">
+            Couldn’t load more orders. Retry
+          </Button>
+        )}
+      </div>
     </DataBoundary>
   );
 }

@@ -23,6 +23,7 @@ export function PurchasesStatsRow(props: Props) {
   const { summary, counts } = purchases;
 
   const summaryReady = !purchases.isSummaryLoading;
+  const countsReady = !!counts && !purchases.isCountsError;
 
   const stats: Stat[] = [
     {
@@ -34,13 +35,13 @@ export function PurchasesStatsRow(props: Props) {
     {
       icon: "solar:bag-check-bold-duotone",
       label: "Completed",
-      value: String(counts.completed),
+      value: countsReady ? String(counts.completed) : "—",
       hint: "Paid orders",
     },
     {
       icon: "solar:clock-circle-bold-duotone",
       label: "Awaiting payment",
-      value: String(counts.pending),
+      value: countsReady ? String(counts.pending) : "—",
       hint: "Resume below",
     },
     {

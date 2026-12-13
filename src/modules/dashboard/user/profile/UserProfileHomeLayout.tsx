@@ -12,7 +12,7 @@ import { ProfileTabsStrip } from "./sections/ProfileTabsStrip";
 import { ProfileTabContent } from "./sections/ProfileTabContent";
 import { ProfileHeaderSkeleton } from "./skeletons/ProfileHeaderSkeleton";
 import { EditProfileModal } from "./sections/edit-profile/EditProfileModal";
-import type { ProfileTabKey } from "./types";
+import type { ProfileTabKey, ProfileUser } from "./types";
 
 // Compact two-column composition: main column holds the identity card,
 // tastes strip and tab content; the rail holds suggested people. Stacks on
@@ -69,7 +69,7 @@ export function UserProfileHomeLayout() {
 }
 
 // Surfaces missing profile fields so the rail stays useful instead of empty.
-function CompletenessCard({ user, onEdit }: { user: any; onEdit: () => void }) {
+function CompletenessCard({ user, onEdit }: { user: ProfileUser; onEdit: () => void }) {
   const checks = [
     { key: "photo", label: "Profile photo", done: !!user?.photo },
     { key: "bio", label: "Short bio", done: !!user?.bio },
@@ -111,7 +111,7 @@ function CompletenessCard({ user, onEdit }: { user: any; onEdit: () => void }) {
               <button
                 type="button"
                 onClick={onEdit}
-                className="w-full flex items-center gap-2 text-xs text-foreground/80 hover:text-primary transition-colors px-1.5 py-1 rounded cursor-pointer"
+                className="w-full flex items-center gap-2 rounded-lg px-1.5 py-1 text-xs text-foreground/80 transition-colors hover:bg-silk-with-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
               >
                 <Icon
                   icon="solar:add-circle-linear"

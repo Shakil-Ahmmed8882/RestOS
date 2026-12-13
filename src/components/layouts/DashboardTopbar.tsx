@@ -49,10 +49,7 @@ export function DashboardTopbar({ title }: { title?: string }) {
     <header
       className={cn(
         "sticky top-0 z-10 flex h-16 items-center justify-between gap-2 px-4 backdrop-blur sm:gap-4 sm:px-6",
-        "rounded-2xl bg-background/90",
-        pathname === "/user/dashboard"
-          ? "shadow-none"
-          : "shadow-sm ring-1 ring-zinc-200/60 dark:ring-white/[0.04]",
+        "rounded-2xl bg-background/95 shadow-[0_4px_18px_rgba(24,24,27,0.035)]",
       )}
     >
       <h1 className="shrink-0 whitespace-nowrap text-sm font-semibold tracking-tight sm:text-lg">{resolvedTitle}</h1>

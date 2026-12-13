@@ -75,8 +75,7 @@ export function EditFoodForm(props: Props) {
       <div className="space-y-3">
         <label className="text-sm font-medium">Food Image</label>
         <div
-          className="cursor-pointer rounded-2xl bg-zinc-50 p-6 text-center ring-1 ring-dashed ring-zinc-950/[0.08] transition-colors hover:bg-zinc-100 dark:bg-white/[0.025] dark:ring-white/[0.08] dark:hover:bg-white/[0.045]"
-          onClick={() => fileInputRef.current?.click()}
+          className="rounded-2xl bg-muted/45 p-7 text-center dark:bg-white/[0.025]"
         >
           {imagePreview || foodImage ? (
             <div className="space-y-2">
@@ -84,7 +83,7 @@ export function EditFoodForm(props: Props) {
                 src={imagePreview || foodImage}
                 alt="Preview"
                 sizes="160px"
-                className="mx-auto h-40 w-40 rounded-2xl bg-muted"
+                className="mx-auto h-40 w-40 rounded-2xl bg-muted object-contain"
               />
               <Button
                 type="button"
@@ -99,11 +98,15 @@ export function EditFoodForm(props: Props) {
               </Button>
             </div>
           ) : (
-            <div className="space-y-2">
-              <Icon icon="solar:cloud-upload-linear" className="h-8 w-8 mx-auto opacity-50" />
-              <p className="text-sm text-muted-foreground">Click to upload image</p>
-              <p className="text-xs text-muted-foreground">JPG, PNG or WebP (max 5MB)</p>
-            </div>
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="flex w-full flex-col items-center gap-2 rounded-xl p-2 transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:hover:bg-white/[0.06]"
+            >
+              <Icon icon="solar:cloud-upload-linear" className="h-8 w-8 text-muted-foreground" />
+              <span className="text-sm font-medium text-foreground">Click to upload image</span>
+              <span className="text-xs text-muted-foreground">JPG, PNG or WebP (max 5MB)</span>
+            </button>
           )}
           <input
             ref={fileInputRef}
@@ -131,7 +134,7 @@ export function EditFoodForm(props: Props) {
         <div className="space-y-2">
           <label className="text-sm font-medium">Price *</label>
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">৳</span>
             <BaseInput
               type="text"
               placeholder="0.00"
@@ -148,7 +151,7 @@ export function EditFoodForm(props: Props) {
           <select
             {...register("foodCategory")}
             disabled={updating}
-            className="w-full px-3 py-2 border border-input rounded-md bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="h-11 w-full rounded-xl border-0 bg-muted/45 px-3 text-sm text-foreground ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:bg-white/[0.045]"
           >
             <option value="">Select category</option>
             {FOOD_CATEGORIES.map((cat) => (

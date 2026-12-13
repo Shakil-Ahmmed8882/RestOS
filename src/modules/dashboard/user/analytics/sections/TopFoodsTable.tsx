@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Icon } from "@iconify/react";
 import type { TopFood } from "@/modules/dashboard/user/analytics/types";
 import { fmtBDT, fmtCount } from "@/modules/dashboard/user/analytics/utils/format";
 
@@ -17,9 +16,8 @@ export function TopFoodsTable({ rows }: Props) {
       </div>
 
       {items.length === 0 ? (
-        <div className="mt-6 flex flex-1 flex-col items-center justify-center gap-2 text-muted-foreground">
-          <Icon icon="solar:plate-bold-duotone" className="h-8 w-8 text-primary/60" />
-          <p className="text-sm leading-5">No confirmed orders yet.</p>
+        <div className="mt-6 flex flex-1 items-center justify-center text-center text-sm leading-6 text-muted-foreground">
+          <p>No confirmed orders yet.</p>
         </div>
       ) : (
         <ul className="mt-3 divide-y divide-black/[0.05] dark:divide-white/[0.05]">

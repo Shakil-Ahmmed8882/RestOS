@@ -15,16 +15,8 @@ export function ProfileRecommendationsPanel(props: Props) {
 
   return (
     <section className="rounded-2xl bg-card p-4 shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15">
-      <div className="flex items-center justify-between mb-3">
+      <div className="mb-3">
         <h2 className="text-base font-semibold tracking-tight text-foreground">Suggested</h2>
-        <ShowIf condition={items.length > 0}>
-          <button
-            type="button"
-            className="cursor-pointer rounded text-xs font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-          >
-            See all
-          </button>
-        </ShowIf>
       </div>
 
       <ShowIf condition={items.length === 0}>
@@ -38,7 +30,7 @@ export function ProfileRecommendationsPanel(props: Props) {
       </ShowIf>
 
       <ShowIf condition={items.length > 0}>
-        <ul className="flex flex-col gap-1.5">
+        <ul className="flex flex-col gap-2">
           {items.map((rec) => (
             <RecommendationRow key={rec?._id} rec={rec} />
           ))}
@@ -51,7 +43,7 @@ export function ProfileRecommendationsPanel(props: Props) {
 function RecommendationRow({ rec }: { rec: ProfileRecommendation }) {
   if (!rec?._id) return null;
   return (
-    <li className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 hover:bg-silk-with-hover transition-colors cursor-pointer">
+    <li className="flex items-center gap-3 rounded-lg px-2 py-2">
       <BaseAvatar src={rec?.photo} name={rec?.name} size="sm" />
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-foreground truncate">{rec?.name ?? "User"}</p>
@@ -59,12 +51,6 @@ function RecommendationRow({ rec }: { rec: ProfileRecommendation }) {
         <p className="text-xs text-muted-foreground truncate">{rec?.bio}</p>
         </ShowIf>
       </div>
-      <button
-        type="button"
-        className="min-h-9 shrink-0 rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-zinc-200 dark:bg-white/[0.07] dark:hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-      >
-        Follow
-      </button>
     </li>
   );
 }

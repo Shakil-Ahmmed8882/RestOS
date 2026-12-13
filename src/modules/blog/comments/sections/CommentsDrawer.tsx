@@ -114,7 +114,7 @@ export function CommentsDrawer(props: Props) {
           </button>
         }
       >
-        <div className="p-4 sm:p-5">
+        <div className="px-4 pb-6 pt-5 sm:px-6 sm:pb-8">
           <CommentsSection />
         </div>
       </SideDrawer>
@@ -126,7 +126,7 @@ export function CommentsDrawer(props: Props) {
         initialPageId="comments-full"
       >
         <MultipageModal.Page id="comments-full" maxWidth="max-w-3xl">
-          <div className="space-y-5">
+          <div className="space-y-7">
             {/* Window header: post context on the left, window controls right */}
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">

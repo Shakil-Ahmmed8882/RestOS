@@ -65,7 +65,7 @@ export function AddFoodForm({ initial, foodId }: { initial?: Partial<Form>; food
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="price">Price ($)</Label>
+            <Label htmlFor="price">Price (৳)</Label>
             <BaseInput id="price" type="number" step="0.01" {...register("price")} />
             <ShowIf condition={!!errors.price}><p className="text-xs text-destructive">{errors.price?.message}</p></ShowIf>
           </div>

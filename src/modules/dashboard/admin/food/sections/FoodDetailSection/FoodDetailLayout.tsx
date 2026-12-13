@@ -6,6 +6,7 @@ import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useGetSingleFoodQuery, useDeleteFoodMutation } from "@/redux/featureApi/foodApi";
+import { formatBDT } from "@/lib/currency";
 import { AddReviewForm } from "./sections/AddReviewForm";
 import { ReviewsList } from "./sections/ReviewsList";
 import { RelatedFoodsGrid } from "./sections/RelatedFoodsGrid";
@@ -140,7 +141,7 @@ function FoodDetailContent({
                 <p className="text-muted-foreground mt-1">{food.foodCategory || food.category}</p>
               </div>
               <div className="text-right">
-                <div className="text-3xl font-bold">${food.price?.toFixed(2)}</div>
+                <div className="text-3xl font-bold">{formatBDT(food.price)}</div>
                 <Badge variant={food.isAvailable === false ? "destructive" : "default"}>
                   {food.isAvailable === false ? "Unavailable" : "Available"}
                 </Badge>

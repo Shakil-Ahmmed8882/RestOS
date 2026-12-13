@@ -57,8 +57,8 @@ function RoleSelectPage({
     <div>
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
-        <div className="h-11 w-11 rounded-2xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-          <Icon icon="solar:shield-admin-linear" className="h-6 w-6 text-primary" />
+        <div className="h-11 w-11 rounded-2xl bg-muted/70 flex items-center justify-center flex-shrink-0">
+          <Icon icon="solar:shield-admin-linear" className="h-6 w-6 text-muted-foreground" />
         </div>
         <div>
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white leading-tight">
@@ -82,16 +82,17 @@ function RoleSelectPage({
               type="button"
               onClick={() => setSelected(role.value)}
               disabled={saving}
-              className={`w-full rounded-2xl px-5 py-5 text-left transition-all duration-200 disabled:cursor-not-allowed ${
+              aria-pressed={isSelected}
+              className={`w-full rounded-2xl px-5 py-5 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:cursor-not-allowed ${
                 isSelected
-                  ? "bg-primary/[0.06] dark:bg-primary/[0.12] shadow-lg shadow-primary/8 dark:shadow-primary/15"
-                  : "bg-gray-50 dark:bg-white/[0.03] hover:bg-primary/[0.05] dark:hover:bg-primary/[0.12]"
+                  ? "bg-muted/70 dark:bg-white/[0.08]"
+                  : "bg-muted/30 hover:bg-muted/60 dark:bg-white/[0.03] dark:hover:bg-white/[0.07]"
               }`}
             >
               <div className="flex items-center gap-4">
                 {/* Radio */}
                 <div
-                  className={`h-5 w-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all ${
+                  className={`h-5 w-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
                     isSelected
                       ? "border-primary bg-primary"
                       : "border-gray-300 dark:border-gray-600"
@@ -106,8 +107,8 @@ function RoleSelectPage({
                 <div
                   className={`h-10 w-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors ${
                     isSelected
-                      ? "bg-primary/15 dark:bg-primary/25"
-                      : "bg-gray-100 dark:bg-white/[0.07]"
+                      ? "bg-muted dark:bg-white/[0.1]"
+                      : "bg-background dark:bg-white/[0.05]"
                   }`}
                 >
                   <Icon
@@ -130,12 +131,12 @@ function RoleSelectPage({
                       {role.label}
                     </span>
                     {isCurrent && (
-                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-gray-200/80 dark:bg-white/[0.08] text-gray-500 dark:text-gray-400">
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-muted dark:bg-white/[0.08] text-muted-foreground">
                         Current
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-gray-400 dark:text-gray-500 mt-1 leading-relaxed">
+                  <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
                     {role.description}
                   </p>
                 </div>
@@ -151,7 +152,7 @@ function RoleSelectPage({
           variant="ghost"
           onClick={close}
           disabled={saving}
-          className="flex-1 h-11 bg-gray-100 dark:bg-white/[0.06] hover:bg-primary/[0.08] dark:hover:bg-primary/[0.16] border-0 shadow-none rounded-xl font-medium"
+          className="flex-1 h-11 bg-muted/70 dark:bg-white/[0.06] hover:bg-muted dark:hover:bg-white/[0.1] border-0 shadow-none rounded-xl font-medium"
         >
           Cancel
         </Button>
@@ -159,7 +160,7 @@ function RoleSelectPage({
           onClick={handleConfirm}
           disabled={!hasChanged || saving}
           loading={saving}
-          className="flex-1 h-11 text-white rounded-xl font-medium shadow-sm hover:shadow-md transition-shadow"
+          className="flex-1 h-11 text-white rounded-xl font-medium"
         >
           {saving ? "Saving..." : hasChanged ? "Change Role" : "No Changes"}
         </Button>
@@ -175,11 +176,8 @@ function RoleSuccessPage({ newRole }: { newRole: Role }) {
   return (
     <div className="flex overflow-hidden flex-col items-center text-center">
       {/* Icon */}
-      <div className="relative mb-7">
-        <div className="absolute inset-0 rounded-full bg-green-500/20 blur-xl scale-[1.4]" />
-        <div className="relative h-24 w-24 rounded-full bg-green-50 dark:bg-green-500/10 flex items-center justify-center">
+      <div className="mb-7 flex h-24 w-24 items-center justify-center rounded-full bg-green-50 dark:bg-green-500/10">
           <Icon icon="solar:check-circle-bold" className="h-12 w-12 text-green-500" />
-        </div>
       </div>
 
       <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-2">
@@ -227,8 +225,9 @@ export function RoleSelector({ currentRole, onRoleChange, disabled = false }: Ro
       <button
         onClick={() => setIsOpen(true)}
         disabled={disabled}
-        className="inline-flex items-center px-2 py-1.5 rounded-lg hover:bg-primary/[0.08] dark:hover:bg-primary/[0.16] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         title="Change user role"
+        aria-label={`Change role from ${roleDef?.label ?? "user"}`}
+        className="inline-flex items-center px-2 py-1.5 rounded-lg transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-50 disabled:cursor-not-allowed dark:hover:bg-white/[0.07]"
       >
         <Badge
           variant={currentRole === "ADMIN" ? "default" : "secondary"}

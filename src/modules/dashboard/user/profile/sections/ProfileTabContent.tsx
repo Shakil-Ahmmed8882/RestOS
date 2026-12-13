@@ -58,9 +58,9 @@ export function ProfileTabContent({ tab }: Props) {
       loader={<ProfileGridSkeleton count={3} variant={gridVariantFor(tab)} />}
       empty={<EmptyState copy={copy} />}
       error={(retry) => (
-        <div className="flex items-center justify-center gap-3 py-5 text-sm text-muted-foreground">
+        <div className="flex items-center justify-center gap-3 rounded-xl bg-silk-with-hover px-4 py-4 text-sm text-muted-foreground">
           <span>Couldn&apos;t load more items.</span>
-          <Button type="button" size="sm" variant="outline" onClick={retry}>Retry</Button>
+          <Button type="button" size="sm" variant="ghost" onClick={retry} className="bg-silk-with-hover">Retry</Button>
         </div>
       )}
       endMessage={<p className="py-3 text-center text-xs text-muted-foreground">You&apos;ve reached the end.</p>}

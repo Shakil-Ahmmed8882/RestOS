@@ -21,7 +21,7 @@ export function MyBlogsHomeLayout() {
         description="Everything you've written — drafts, pending reviews, and published posts."
         action={
           <Link
-            href="/blogs/create"
+            href="/blog"
             className="inline-flex h-9 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
           >
             <Icon icon="solar:pen-new-square-bold" className="h-4 w-4" />

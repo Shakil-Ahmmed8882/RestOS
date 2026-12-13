@@ -29,7 +29,7 @@ export function BlogFilterBar(props: Props) {
               className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                 isActive
                   ? "bg-primary/10 font-semibold text-primary"
-                  : "bg-zinc-100 text-foreground hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+                  : "bg-silk text-foreground hover:bg-black/[0.06] dark:hover:bg-white/[0.09]"
               }`}
             >
               {f === ALL_FILTER && (
@@ -44,7 +44,7 @@ export function BlogFilterBar(props: Props) {
         })}
       </div>
 
-      <div className="flex h-12 w-full shrink-0 items-center rounded-xl bg-zinc-100 px-3.5 transition-colors focus-within:ring-2 focus-within:ring-primary/20 dark:bg-zinc-800 sm:w-[340px]">
+      <div className="flex h-12 w-full shrink-0 items-center rounded-xl bg-silk px-4 transition-colors focus-within:ring-2 focus-within:ring-primary/20 sm:w-[340px]">
         <Icon
           icon="solar:magnifer-linear"
           className="size-5 shrink-0 text-muted-foreground"

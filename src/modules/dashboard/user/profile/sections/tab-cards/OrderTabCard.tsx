@@ -23,7 +23,7 @@ export function OrderTabCard(props: Props) {
   return (
     <Link
       href={href}
-      className="group rounded-xl bg-white dark:bg-zinc-900/60 shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15 p-2.5 flex gap-2.5 transition-shadow hover:shadow-md hover:shadow-zinc-900/[0.07] dark:hover:shadow-black/30"
+      className="group rounded-xl bg-white dark:bg-zinc-900/60 shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15 p-2.5 flex gap-2.5 transition-shadow hover:shadow-[0_2px_8px_rgba(15,23,42,0.05)] dark:hover:shadow-[0_2px_10px_rgba(0,0,0,0.22)]"
     >
       <div className="relative size-14 shrink-0 rounded-lg overflow-hidden bg-silk-with-hover">
         <BaseImage src={foodImage} alt={foodName} imgClass="!w-full !h-full" />

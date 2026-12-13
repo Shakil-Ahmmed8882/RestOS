@@ -108,10 +108,10 @@ export function SideDrawer(props: Props) {
             animate={{ x: 0 }}
             exit={{ x: initialX }}
             transition={{ type: "tween", duration: 0.25, ease: "easeOut" }}
-            className={`fixed top-0 ${sideClass} z-[999999] h-full w-full ${widthClass} bg-theme shadow-[0_0_40px_rgba(0,0,0,0.25)] flex flex-col`}
+            className={`fixed top-0 ${sideClass} z-[999999] h-full w-full ${widthClass} bg-theme shadow-[0_12px_36px_rgba(0,0,0,0.12)] flex flex-col dark:shadow-[0_12px_36px_rgba(0,0,0,0.24)]`}
           >
             {(title || description || headerActions) && (
-              <header className="flex items-start justify-between gap-3 px-5 py-4 border-b border-zinc-100 dark:border-white/[0.06]">
+              <header className="flex items-start justify-between gap-3 border-b border-black/[0.025] px-5 py-5 dark:border-white/[0.025]">
                 <div className="min-w-0">
                   {title && (
                     <h2 className="text-base font-semibold text-foreground truncate">
@@ -130,7 +130,7 @@ export function SideDrawer(props: Props) {
                     type="button"
                     onClick={() => onOpenChange(false)}
                     aria-label="Close"
-                    className="h-8 w-8 rounded-full flex items-center justify-center text-muted-foreground hover:bg-zinc-100 dark:hover:bg-white/[0.06]"
+                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:hover:bg-white/[0.06]"
                   >
                     <Icon icon="solar:close-circle-linear" className="h-5 w-5" />
                   </button>

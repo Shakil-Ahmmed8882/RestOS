@@ -69,7 +69,7 @@ export function ReplyComposer(props: Props) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-5 flex items-center gap-3"
+      className="mt-6 grid grid-cols-[36px_minmax(0,1fr)] items-center gap-x-3 gap-y-3 sm:flex"
     >
       <Avatar className="h-9 w-9 flex-shrink-0">
         <AvatarImage src={user?.photoURL ?? undefined} alt={user?.name} />
@@ -81,12 +81,12 @@ export function ReplyComposer(props: Props) {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder="Write a reply…"
-        className="h-11 flex-1 rounded-full border-0 bg-silk px-4 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-primary/50"
+        className="h-12 w-full min-w-0 rounded-full border-0 bg-silk px-5 text-[15px] text-foreground placeholder:text-muted-foreground/70 outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-primary/50 sm:flex-1"
       />
       <button
         type="submit"
         disabled={submitting || !value.trim()}
-        className="inline-flex h-11 items-center gap-1.5 rounded-full bg-zinc-200 px-5 text-sm font-semibold text-foreground transition-colors hover:bg-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60 dark:bg-zinc-700 dark:hover:bg-zinc-600"
+        className="col-start-2 inline-flex h-12 cursor-pointer items-center justify-self-end gap-2 rounded-full bg-zinc-200 px-5 text-sm font-semibold text-foreground transition-colors hover:bg-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60 dark:bg-zinc-700 dark:hover:bg-zinc-600 sm:col-auto sm:ml-0"
       >
         {submitting ? (
           <Icon icon="solar:refresh-linear" className="h-3.5 w-3.5 animate-spin" />

@@ -16,9 +16,10 @@ const TABS: { key: PurchasesFilter; label: string }[] = [
 
 export function PurchasesFilterTabs(props: Props) {
   const { purchases } = props;
-  const { filter, setFilter, counts } = purchases;
+  const { filter, setFilter, counts, isCountsError } = purchases;
 
   const countFor = (key: PurchasesFilter) => {
+    if (!counts || isCountsError) return "—";
     if (key === "completed") return counts.completed;
     if (key === "pending") return counts.pending;
     return counts.all;

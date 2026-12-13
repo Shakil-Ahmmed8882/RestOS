@@ -3,6 +3,7 @@
 import { Icon } from "@iconify/react";
 import { BaseImage } from "@/components/rest-os-ui/images/BaseImage";
 import type { FoodItem } from "@/modules/dashboard/admin/food/types/food.types";
+import { formatBDT } from "@/lib/currency";
 
 type Props = {
   food: FoodItem | null | undefined;
@@ -54,7 +55,7 @@ export function TopSellingCard(props: Props) {
             {name}
           </p>
           <p className="text-sm font-bold text-primary whitespace-nowrap">
-            ${price.toFixed(2)}
+            {formatBDT(price)}
           </p>
         </div>
         <div className="flex items-center justify-between text-[11px] text-muted-foreground">

@@ -26,7 +26,7 @@ export function BlogHeroSection() {
 
   return (
     <section className="blog-hero">
-      <div className="mx-auto grid max-w-[1280px] items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:min-h-[470px] lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 lg:px-8 lg:py-16">
+      <div className="mx-auto grid max-w-[1280px] items-center gap-8 px-4 py-12 sm:px-6 sm:py-14 lg:min-h-[440px] lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 lg:px-8 lg:py-14">
         <div className="relative z-10 max-w-[620px]">
           <h1 className="max-w-[650px] text-[clamp(2.4rem,5vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.045em] text-foreground">
             Good food starts with a good story.
@@ -38,7 +38,7 @@ export function BlogHeroSection() {
             <button
               type="button"
               onClick={handleWrite}
-              className="inline-flex h-12 w-full max-w-[280px] items-center justify-center gap-2 rounded-lg bg-primary px-7 text-base font-semibold text-primary-foreground shadow-sm shadow-primary/20 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex h-12 w-full max-w-[280px] items-center justify-center gap-2 rounded-xl bg-primary px-7 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <Icon icon="solar:pen-new-square-linear" className="h-[18px] w-[18px]" />
               Write a story
@@ -53,7 +53,7 @@ export function BlogHeroSection() {
             ))}
           </ul>
         </div>
-        <div className="relative mx-auto aspect-[1.42/1] w-full max-w-[610px] overflow-hidden rounded-xl lg:aspect-[1.2/1] lg:max-w-none">
+        <div className="relative mx-auto aspect-[1.42/1] w-full max-w-[610px] overflow-hidden rounded-2xl shadow-[0_2px_8px_rgba(15,23,42,0.06)] lg:aspect-[1.2/1] lg:max-w-none dark:shadow-[0_2px_8px_rgba(0,0,0,0.18)]">
           <Image
             src="/images/restos-blog-workspace.png"
             alt="A bright kitchen workspace with a laptop, fresh ingredients, coffee, and herbs"

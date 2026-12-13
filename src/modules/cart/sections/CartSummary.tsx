@@ -15,7 +15,7 @@ export function CartSummary() {
 
   return (
     <>
-      <Card className="space-y-5 rounded-2xl border-0 bg-card p-5 shadow-sm sm:p-6 lg:sticky lg:top-24">
+      <Card className="space-y-6 rounded-2xl border-0 bg-card p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-6 lg:sticky lg:top-24 dark:shadow-[0_1px_3px_rgba(0,0,0,0.16)]">
         <h2 className="text-xl font-semibold tracking-tight">Order summary</h2>
         <div className="space-y-3 text-sm">
           <div className="flex justify-between">
@@ -23,7 +23,7 @@ export function CartSummary() {
             <span>৳{subtotal.toFixed(2)}</span>
           </div>
         </div>
-        <Separator className="bg-black/[0.07] dark:bg-white/[0.06]" />
+        <Separator className="bg-black/[0.025] dark:bg-white/[0.025]" />
         <div className="flex items-baseline justify-between text-lg font-bold">
           <span>Total</span>
           <span>৳{subtotal.toFixed(2)}</span>

@@ -46,7 +46,7 @@ export function ActivityDonut({ activity }: Props) {
                 <Tooltip
                   contentStyle={{
                     background: "var(--card)",
-                    border: "1px solid color-mix(in srgb, var(--muted-foreground) 14%, var(--card))",
+                    border: "1px solid color-mix(in srgb, var(--muted-foreground) 8%, var(--card))",
                     borderRadius: 10,
                     fontSize: 12,
                     color: "var(--foreground)",

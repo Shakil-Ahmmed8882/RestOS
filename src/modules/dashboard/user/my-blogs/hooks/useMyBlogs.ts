@@ -80,6 +80,8 @@ export function useMyBlogs() {
     refetch: list.reset, hasMore: list.hasMore, loadMore: list.loadMore,
     listStatus: list.status, retry: list.retry,
     isCountsLoading: statsQuery.isLoading,
+    isCountsError: statsQuery.isError,
+    hasStats: Boolean(stats),
   };
 }
 

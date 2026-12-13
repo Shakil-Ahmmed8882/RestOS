@@ -1,37 +1,31 @@
 "use client";
 
 import { StatCard } from "../components/StatCard";
-import { useFoodStats } from "../hooks/useFoodStats";
-import type { FoodItem } from "@/modules/dashboard/admin/food/types/food.types";
-
-const fmtCurrency = (n: number) =>
-  `$${n.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
+import { formatBDT } from "@/lib/currency";
+import type { AnalyticsMatrix } from "@/modules/dashboard/admin/types/analytics.types";
 
 type Props = {
-  foods: ReadonlyArray<FoodItem | null | undefined> | null | undefined;
+  matrix?: Pick<AnalyticsMatrix, "totalOrders" | "availableFoods" | "totalRevenue">;
 };
 
 export function FoodStatsSection(props: Props) {
-  const stats = useFoodStats(props.foods);
+  const { matrix } = props;
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <StatCard
         icon="solar:bag-3-linear"
         label="Total orders"
-        value={stats.totalOrders.toLocaleString()}
-        delta={stats.totalDelta}
+        value={(matrix?.totalOrders ?? 0).toLocaleString("en-BD")}
       />
       <StatCard
         icon="solar:dish-linear"
         label="Active dishes"
-        value={stats.activeDishes.toLocaleString()}
-        delta={stats.activeDelta}
+        value={(matrix?.availableFoods ?? 0).toLocaleString("en-BD")}
       />
       <StatCard
-        icon="solar:dollar-minimalistic-linear"
-        label="Revenue"
-        value={fmtCurrency(stats.revenue)}
-        delta={stats.revenueDelta}
+        icon="solar:wallet-money-linear"
+        label="Paid revenue"
+        value={formatBDT(matrix?.totalRevenue, 0)}
       />
     </div>
   );

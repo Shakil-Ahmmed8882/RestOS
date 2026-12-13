@@ -11,6 +11,7 @@ import { BaseImage } from "@/components/common/BaseImage";
 import { DataTable } from "@/modules/dashboard/shared/sections/DataTable";
 import { useGetAllFoodsQuery, useDeleteFoodMutation } from "@/redux/featureApi/foodApi";
 import type { FoodItem } from "@/modules/food/types/food.types";
+import { formatBDT } from "@/lib/currency";
 
 const getFieldValue = (obj: any, ...keys: string[]): any => {
   for (const key of keys) {
@@ -47,7 +48,7 @@ export function AllFoodsSection() {
       {
         header: "Price",
         accessorKey: "price",
-        cell: ({ row }) => <span className="font-semibold text-gray-900 dark:text-white">${row.original.price?.toFixed(2)}</span>,
+        cell: ({ row }) => <span className="font-semibold text-gray-900 dark:text-white">{formatBDT(row.original.price)}</span>,
       },
       {
         header: "Orders",
@@ -105,7 +106,7 @@ export function AllFoodsSection() {
           return (
             <div className="flex justify-end gap-1">
               <Button asChild variant="ghost" size="icon" className="h-8 w-8">
-                <Link href={`/admin/dashboard/foods/edit?id=${row.original._id}`}>
+                <Link href={`/admin/dashboard/foods/${row.original._id}/edit`}>
                   <Icon icon="solar:pen-linear" className="h-4 w-4" />
                 </Link>
               </Button>

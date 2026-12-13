@@ -9,17 +9,12 @@ import { TopSellingCard } from "../components/TopSellingCard";
 import { TopSellingStripSkeleton } from "../loading/placeholder/TopSellingSkeleton";
 import type { FoodItem } from "@/modules/dashboard/admin/food/types/food.types";
 
-const fmtMoney = (n: number) =>
-  `$${n.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
-
 function StripShell({
   count,
-  totalRevenue,
   onViewAll,
   children,
 }: {
   count: number;
-  totalRevenue: number;
   onViewAll: () => void;
   children: React.ReactNode;
 }) {
@@ -38,12 +33,8 @@ function StripShell({
               Top selling
             </h3>
           </div>
-          <p className="text-xs text-muted-foreground mt-1 ml-9">
-            Drag to scroll · {count} dishes ·{" "}
-            <span className="text-foreground font-medium">
-              {fmtMoney(totalRevenue)}
-            </span>{" "}
-            in tracked revenue
+          <p className="mt-1 ml-9 text-sm text-muted-foreground">
+            Ranked by order count · {count} dishes
           </p>
         </div>
         <button
@@ -73,17 +64,11 @@ export function TopSellingStripSection() {
       ? raw.data
       : [];
 
-  const totalRevenue = foods.reduce(
-    (sum, f) => sum + (f?.orders ?? 0) * (f?.price ?? 0),
-    0,
-  );
-
   const onViewAll = () => router.push("/admin/dashboard/all-foods");
 
   return (
     <StripShell
       count={foods.length}
-      totalRevenue={totalRevenue}
       onViewAll={onViewAll}
     >
       <DataBoundary

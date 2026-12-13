@@ -178,7 +178,7 @@ function AddCircle({ onClick }: { onClick: () => void }) {
       onClick={onClick}
       className="group flex w-[62px] shrink-0 flex-col items-center gap-1 rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
     >
-      <div className="size-14 rounded-full bg-silk-with-hover ring-2 ring-zinc-200/50 dark:ring-white/[0.04] flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:ring-primary/20 transition-colors">
+      <div className="size-14 rounded-full bg-silk-with-hover flex items-center justify-center text-muted-foreground transition-colors group-hover:bg-zinc-100 group-hover:text-primary dark:group-hover:bg-white/[0.08]">
         <Icon icon="solar:add-circle-linear" className="size-5" />
       </div>
       <p className="text-[11px] text-muted-foreground leading-tight text-center">New</p>

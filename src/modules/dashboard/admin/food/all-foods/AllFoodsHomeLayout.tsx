@@ -1,6 +1,9 @@
 "use client";
 
 import { useCallback } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
+import { DataBoundary } from "@/components/rest-os-ui/layouts/wrapper/DataBoundary";
+import { useGetAnalyticsMatrixQuery } from "@/redux/featureApi/analyticsApi";
 import {
   FoodActionsProvider,
   FoodActionsModalLayout,
@@ -37,6 +40,7 @@ function asFoodItem(row: FoodCacheRow): FoodItem {
 
 export function AllFoodsHomeLayout() {
   const foods = useAdminFoods();
+  const analytics = useGetAnalyticsMatrixQuery();
   const { prependItem, replaceItem, removeItem } = foods;
 
   const onCreated = useCallback(
@@ -66,8 +70,32 @@ export function AllFoodsHomeLayout() {
         </div>
 
         <TopSellingStripSection />
-        <FoodStatsSection foods={foods.items} />
-        <RevenueGrowthSection foods={foods.items} />
+        <DataBoundary
+          isLoading={analytics.isLoading}
+          isError={analytics.isError}
+          onReset={() => analytics.refetch()}
+          skeleton={(
+            <div className="space-y-5">
+              <div className="grid gap-4 sm:grid-cols-3">
+                {Array.from({ length: 3 }).map((_, index) => (
+                  <div key={index} className="dash-card space-y-4 rounded-2xl p-5">
+                    <Skeleton className="h-4 w-28" />
+                    <Skeleton className="h-8 w-32" />
+                  </div>
+                ))}
+              </div>
+              <div className="dash-card space-y-4 rounded-2xl p-5 sm:p-6">
+                <Skeleton className="h-4 w-44" />
+                <Skeleton className="h-44 w-full" />
+              </div>
+            </div>
+          )}
+        >
+          <div className="space-y-5">
+            <FoodStatsSection matrix={analytics.data?.data} />
+            <RevenueGrowthSection ordersByStatus={analytics.data?.data?.ordersByStatus} />
+          </div>
+        </DataBoundary>
         <FoodsGridSection foods={foods} />
       </div>
       <FoodActionsModalLayout />

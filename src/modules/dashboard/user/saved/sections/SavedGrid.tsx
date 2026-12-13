@@ -32,14 +32,20 @@ export function SavedGrid({ saves }: Props) {
       initialLoader={<SavedGridSkeleton />}
       loader={<SavedGridSkeleton />}
       error={(retry) => (
-        <div className="flex items-center justify-center gap-3 py-5 text-sm text-muted-foreground">
+        <div className="dash-card flex items-center justify-center gap-3 rounded-2xl px-5 py-4 text-sm text-muted-foreground">
           <span>Couldn&apos;t load more saved items.</span>
-          <Button type="button" size="sm" variant="outline" onClick={retry}>Retry</Button>
+          <Button type="button" size="sm" variant="ghost" onClick={retry} className="bg-silk-with-hover">Retry</Button>
         </div>
       )}
-      empty={<NoResultFoundWrapper data={[]} title={empty.title} description={empty.description}><div /></NoResultFoundWrapper>}
+      empty={
+        <div className="dash-card rounded-2xl px-5">
+          <NoResultFoundWrapper data={[]} title={empty.title} description={empty.description}>
+            <div />
+          </NoResultFoundWrapper>
+        </div>
+      }
       endMessage={
-        <p className="py-4 text-center text-xs text-muted-foreground">You&apos;ve reached the end.</p>
+        <p className="dash-card rounded-xl py-4 text-center text-xs text-muted-foreground">You&apos;ve reached the end.</p>
       }
       className="space-y-5"
     >

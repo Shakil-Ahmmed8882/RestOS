@@ -90,7 +90,7 @@ export function ReplyItem(props: Props) {
   };
 
   return (
-    <div className={`flex items-start gap-2.5 ${isPending ? "opacity-75" : ""}`}>
+    <div className={`flex items-start gap-3 ${isPending ? "opacity-75" : ""}`}>
       <Avatar className="h-8 w-8 flex-shrink-0">
         <AvatarImage src={author?.photo ?? undefined} alt={author?.name} />
         <AvatarFallback className="bg-primary/10 text-primary text-[11px] font-semibold">
@@ -101,12 +101,12 @@ export function ReplyItem(props: Props) {
       <div className="flex-1 min-w-0">
         <div
           className={`max-w-full rounded-2xl rounded-tl-md px-3 py-1.5 align-top ${
-            editing ? "block bg-transparent px-0 py-0" : "inline-block bg-muted/60"
+            editing ? "block bg-transparent px-0 py-0" : "inline-block bg-silk px-3.5 py-2.5"
           }`}
         >
           {!editing && (
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="cursor-pointer text-[13px] font-semibold leading-tight text-foreground hover:underline">
+              <span className="cursor-pointer text-sm font-semibold leading-5 text-foreground hover:underline">
                 {author?.name}
               </span>
             </div>
@@ -142,14 +142,14 @@ export function ReplyItem(props: Props) {
               </div>
             </div>
           ) : (
-            <p className="mt-1 text-sm leading-relaxed text-foreground whitespace-pre-wrap break-words">
+            <p className="mt-1 text-[15px] leading-relaxed text-foreground whitespace-pre-wrap break-words">
               {reply?.comment ?? reply?.replyText}
             </p>
           )}
         </div>
 
         {!editing && (
-        <div className="mt-2 flex items-center gap-2.5 pl-3 text-[11px] text-muted-foreground">
+        <div className="mt-3 flex min-h-7 flex-wrap items-center gap-3 pl-3 text-xs text-muted-foreground">
             {isPending ? (
               <span className="font-semibold text-primary">Posting…</span>
             ) : (
@@ -159,7 +159,7 @@ export function ReplyItem(props: Props) {
                     type="button"
                     onClick={() => setEditing(true)}
                     disabled={busy}
-                    className="font-semibold text-foreground/70 hover:text-primary transition-colors"
+                    className="cursor-pointer font-semibold text-foreground/70 transition-colors hover:text-primary"
                   >
                     Edit
                   </button>
@@ -169,7 +169,7 @@ export function ReplyItem(props: Props) {
                     type="button"
                     onClick={() => setConfirmOpen(true)}
                     disabled={busy}
-                    className="font-semibold text-foreground/70 hover:text-primary transition-colors"
+                    className="cursor-pointer font-semibold text-foreground/70 transition-colors hover:text-primary"
                   >
                     Delete
                   </button>

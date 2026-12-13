@@ -19,7 +19,7 @@ export default function AdminDashboardLayout({
           <DashboardSidebar brand="Admin" groups={ADMIN_NAV} variant="admin" />
           <div className="flex w-full min-w-0 flex-col">
             <DashboardTopbar title="Admin dashboard" />
-            <main className="flex-1 px-6 py-6">{children}</main>
+            <main className="flex-1 bg-[#f4f4f5] px-6 py-6 dark:bg-transparent">{children}</main>
           </div>
         </div>
       </Container>
