@@ -25,8 +25,8 @@ export function PurchasedListHomeLayout() {
       >
         <div className="space-y-5">
           <PurchasesStatsRow purchases={purchases} />
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold tracking-tight text-foreground">Activity</h2>
+          <div className="flex flex-col gap-3 rounded-2xl bg-card p-3 shadow-sm shadow-zinc-900/[0.025] sm:flex-row sm:items-center sm:justify-between sm:px-4 dark:shadow-black/10">
+            <h2 className="text-base font-semibold tracking-tight text-foreground">Activity</h2>
             <PurchasesFilterTabs purchases={purchases} />
           </div>
           <PurchasesList purchases={purchases} />

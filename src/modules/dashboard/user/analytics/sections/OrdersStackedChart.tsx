@@ -26,8 +26,8 @@ export function OrdersStackedChart({ data }: Props) {
     <div className="dash-card p-4 sm:p-5">
       <div className="flex items-center justify-between">
         <div className="space-y-1.5">
-          <h3 className="text-sm font-semibold text-foreground">Orders per day</h3>
-          <p className="text-xs text-muted-foreground">Confirmed, pending & cancelled</p>
+          <h3 className="text-base font-semibold leading-5 text-foreground">Orders per day</h3>
+          <p className="text-sm leading-5 text-muted-foreground">Confirmed, pending & cancelled</p>
         </div>
       </div>
 
@@ -35,7 +35,7 @@ export function OrdersStackedChart({ data }: Props) {
         {!hasData ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground">
             <Icon icon="solar:cart-cross-bold-duotone" className="h-8 w-8 text-primary/60" />
-            <p className="text-xs">No orders in this range yet.</p>
+            <p className="text-sm leading-5">No orders in this range yet.</p>
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
@@ -44,13 +44,13 @@ export function OrdersStackedChart({ data }: Props) {
               <XAxis
                 dataKey="date"
                 tickFormatter={fmtShortDate}
-                fontSize={11}
+                fontSize={12}
                 tickLine={false}
                 axisLine={false}
                 tick={{ fill: "var(--muted-foreground)" }}
               />
               <YAxis
-                fontSize={11}
+                fontSize={12}
                 tickLine={false}
                 axisLine={false}
                 allowDecimals={false}
@@ -68,7 +68,7 @@ export function OrdersStackedChart({ data }: Props) {
                 labelStyle={{ color: "var(--foreground)" }}
                 itemStyle={{ color: "var(--foreground)" }}
               />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
+              <Legend wrapperStyle={{ color: "var(--muted-foreground)", fontSize: 12 }} />
               <Bar dataKey="confirmed" stackId="s" fill="hsl(var(--primary) / 0.8)" radius={[2, 2, 0, 0]} />
               <Bar dataKey="pending" stackId="s" fill="hsl(var(--primary))" fillOpacity={0.55} />
               <Bar dataKey="canceled" stackId="s" fill="hsl(var(--primary))" fillOpacity={0.2} radius={[0, 0, 2, 2]} />

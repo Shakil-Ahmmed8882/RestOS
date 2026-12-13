@@ -34,7 +34,7 @@ export function OrdersFilterBar(props: Props) {
   };
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-2xl bg-card p-3 shadow-sm shadow-zinc-900/[0.025] sm:flex-row sm:items-center sm:justify-between sm:px-4 dark:shadow-black/10">
       {/* Search */}
       <div className="relative w-full max-w-sm">
         <Icon
@@ -46,7 +46,7 @@ export function OrdersFilterBar(props: Props) {
           value={search}
           onChange={(e) => handleSearchChange(e.target.value)}
           placeholder="Search by food name…"
-          className="h-11 w-full rounded-xl border-0 bg-card pl-9 pr-9 text-sm text-foreground shadow-sm shadow-zinc-900/[0.03] ring-1 ring-zinc-200/60 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 dark:ring-white/[0.04] dark:shadow-black/10"
+          className="h-11 w-full rounded-xl border-0 bg-zinc-100/80 pl-9 pr-9 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/35 dark:bg-white/[0.055]"
         />
         <ShowIf condition={search.length > 0}>
           <button
@@ -66,7 +66,7 @@ export function OrdersFilterBar(props: Props) {
           size="sm"
           disabled={cancelling}
           onClick={handleClearPending}
-          className="shrink-0 rounded-full bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50"
+          className="shrink-0 rounded-full bg-zinc-100 text-foreground hover:bg-zinc-200 dark:bg-white/[0.08] dark:hover:bg-white/[0.12] focus-visible:ring-2 focus-visible:ring-primary/50"
         >
           <ShowIf
             condition={cancelling}

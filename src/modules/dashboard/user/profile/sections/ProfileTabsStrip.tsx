@@ -29,7 +29,7 @@ export function ProfileTabsStrip(props: Props) {
   const { active, stats, onChange } = props;
 
   return (
-    <div className="overflow-y-hidden border-b border-primary/10">
+    <div className="overflow-y-hidden">
       <div className="flex items-stretch gap-0.5 sm:gap-1 overflow-x-auto overflow-y-hidden scrollbar-hidden">
         {PROFILE_TABS.map((tab) => {
           const isActive = tab.id === active;
@@ -39,7 +39,7 @@ export function ProfileTabsStrip(props: Props) {
               type="button"
               onClick={() => onChange(tab.id)}
               className={cn(
-                "relative inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-4",
+                "relative inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-4",
                 isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
               )}
               aria-current={isActive ? "page" : undefined}

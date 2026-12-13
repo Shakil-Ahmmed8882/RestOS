@@ -25,8 +25,8 @@ export function SpendLineChart({ data }: Props) {
     <div className="dash-card p-4 sm:p-5">
       <div className="flex items-center justify-between">
         <div className="space-y-1.5">
-          <h3 className="text-sm font-semibold text-foreground">Spending</h3>
-          <p className="text-xs text-muted-foreground">Last {rows.length} days</p>
+          <h3 className="text-base font-semibold leading-5 text-foreground">Spending</h3>
+          <p className="text-sm leading-5 text-muted-foreground">Last {rows.length} days</p>
         </div>
       </div>
 
@@ -46,13 +46,13 @@ export function SpendLineChart({ data }: Props) {
               <XAxis
                 dataKey="date"
                 tickFormatter={fmtShortDate}
-                fontSize={11}
+                fontSize={12}
                 tickLine={false}
                 axisLine={false}
                 tick={{ fill: "var(--muted-foreground)" }}
               />
               <YAxis
-                fontSize={11}
+                fontSize={12}
                 tickLine={false}
                 axisLine={false}
                 tick={{ fill: "var(--muted-foreground)" }}
@@ -91,7 +91,7 @@ function EmptyChart({ message, icon }: { message: string; icon: string }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground">
       <Icon icon={icon} className="h-8 w-8 text-primary/60" />
-      <p className="text-xs">{message}</p>
+            <p className="text-sm leading-5">{message}</p>
     </div>
   );
 }

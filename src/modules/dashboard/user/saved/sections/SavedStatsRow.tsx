@@ -32,10 +32,10 @@ export function SavedStatsRow({ saves }: Props) {
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="min-h-[126px] rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
+          className="dash-card min-h-[126px] rounded-2xl p-4"
         >
           <div className="flex items-center justify-between">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <p className="text-sm font-medium text-muted-foreground">
               {stat.label}
             </p>
             <Icon icon={stat.icon} className="h-4 w-4 text-primary" />

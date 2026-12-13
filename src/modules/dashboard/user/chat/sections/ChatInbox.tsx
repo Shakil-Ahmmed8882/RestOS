@@ -41,7 +41,7 @@ export function ChatInbox({
     <aside
       aria-label="Conversations"
       className={cn(
-        "z-50 h-full shrink-0 flex-col bg-background/80 backdrop-blur-xl ring-1 ring-inset ring-zinc-200/60 dark:bg-[#151515]/90 dark:ring-white/[0.04] md:relative md:z-auto md:flex md:w-[300px] md:backdrop-blur-0 lg:w-[340px]",
+        "z-50 h-full shrink-0 flex-col bg-card md:relative md:z-auto md:flex md:w-[300px] lg:w-[340px]",
         mobileOpen
           ? "fixed inset-y-3 left-3 flex w-[min(340px,calc(100vw-24px))] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.28)] md:static md:z-auto md:rounded-none md:shadow-none"
           : "hidden md:flex",
@@ -76,7 +76,7 @@ export function ChatInbox({
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search conversations"
             aria-label="Search conversations"
-            className="h-[38px] rounded-xl pl-9 pr-3 text-xs"
+          className="h-10 rounded-xl bg-zinc-100/80 pl-9 pr-3 text-sm dark:bg-white/[0.055]"
           />
         </div>
       </div>
@@ -95,7 +95,7 @@ export function ChatInbox({
                 aria-label={`Open ${conversation?.title ?? "conversation"}`}
                 className={cn(
                   "flex w-full items-start gap-3 rounded-xl p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
-                  active ? "bg-silk-with-hover" : "hover:bg-silk-with-hover",
+                      active ? "bg-zinc-100 dark:bg-white/[0.07]" : "hover:bg-zinc-50 dark:hover:bg-white/[0.04]",
                 )}
               >
                 <FixyIcon size={40} withShadow={false} />

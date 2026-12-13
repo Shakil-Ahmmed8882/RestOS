@@ -15,15 +15,15 @@ export function SavedBlogCard({ row }: Props) {
   if (!b?._id) return null;
 
   return (
-    <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.03] ring-1 ring-zinc-200/60 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md hover:shadow-zinc-900/10 dark:ring-white/[0.04] dark:shadow-black/20">
+    <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.035] transition-shadow hover:shadow-md hover:shadow-zinc-900/[0.08] dark:shadow-black/20 dark:hover:shadow-black/30">
       <Link href={`/blogs/${b._id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60">
-        <div className="relative h-36 w-full overflow-hidden bg-muted ring-1 ring-inset ring-zinc-950/10 dark:ring-white/10">
+        <div className="relative h-36 w-full overflow-hidden bg-muted">
           <BaseImage
             src={b?.image ?? ""}
             alt={b?.title ?? "Saved blog"}
             className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]"
           />
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary backdrop-blur">
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-zinc-800 shadow-sm backdrop-blur dark:bg-zinc-900/90 dark:text-zinc-100">
             <Icon icon="solar:document-text-bold" className="h-3 w-3" />
             {b?.category ?? "Blog"}
           </span>

@@ -21,7 +21,7 @@ export function CommentTabCard(props: Props) {
   return (
     <Link
       href={href}
-      className="group rounded-xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] overflow-hidden flex hover:ring-primary/30 transition-all"
+      className="group rounded-xl bg-white dark:bg-zinc-900/60 shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15 overflow-hidden flex transition-shadow hover:shadow-md hover:shadow-zinc-900/[0.07] dark:hover:shadow-black/30"
     >
       {/* Blog image — prominent, always visible */}
       <div className="relative w-24 sm:w-28 shrink-0 self-stretch bg-silk-with-hover">

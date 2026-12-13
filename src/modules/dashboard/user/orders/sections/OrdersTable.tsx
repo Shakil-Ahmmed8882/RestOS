@@ -54,7 +54,7 @@ function TableRowSkeleton() {
   return (
     <>
       {Array.from({ length: 5 }).map((_, i) => (
-        <tr key={i} className="border-b border-zinc-100 dark:border-white/[0.04]">
+      <tr key={i} className="border-b border-zinc-950/[0.045] dark:border-white/[0.035]">
           <td className="px-5 py-4">
             <div className="flex items-center gap-3">
               <Skeleton className="h-10 w-10 shrink-0 rounded-xl" />
@@ -122,7 +122,7 @@ function OrderRow({ row, onPay, paying, payingId }: OrderRowProps) {
   const isThisRowPaying = paying && payingId === row._id;
 
   return (
-    <tr className="group border-b border-zinc-200/50 transition-colors hover:bg-primary/[0.05] dark:hover:bg-primary/[0.10] dark:border-white/[0.04]">
+    <tr className="group border-b border-zinc-950/[0.045] transition-colors hover:bg-zinc-950/[0.02] dark:border-white/[0.035] dark:hover:bg-white/[0.025]">
       {/* Food */}
       <td className="px-5 py-4">
         <div className="flex items-center gap-3">
@@ -148,7 +148,7 @@ function OrderRow({ row, onPay, paying, payingId }: OrderRowProps) {
       </td>
       {/* Status */}
       <td className="px-5 py-4">
-        <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${style.chip}`}>
+        <span className={`inline-flex min-h-7 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${style.chip}`}>
           <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
           {style.label}
         </span>
@@ -236,15 +236,15 @@ export function OrdersTable(props: Props) {
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+    <div className="overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.04] dark:shadow-black/20">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] text-sm">
           <thead>
-            <tr className="border-b border-zinc-200/50 bg-muted/60 dark:border-white/[0.04]">
+            <tr className="border-b border-zinc-950/[0.045] bg-zinc-50/80 dark:border-white/[0.035] dark:bg-white/[0.025]">
               {["Food", "Qty", "Unit price", "Total", "Status", "Payment", "Placed", ""].map((h) => (
                 <th
                   key={h}
-                  className={`px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-muted-foreground ${h === "Unit price" || h === "Total" ? "text-right" : ""}`}
+                  className={`px-5 py-4 text-left text-xs font-semibold text-muted-foreground ${h === "Unit price" || h === "Total" ? "text-right" : ""}`}
                 >
                   {h}
                 </th>

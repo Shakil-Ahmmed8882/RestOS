@@ -19,14 +19,14 @@ export function ActivityDonut({ activity }: Props) {
   return (
     <div className="dash-card min-h-[292px] p-4 sm:p-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-foreground">Your activity</h3>
+        <h3 className="text-base font-semibold leading-5 text-foreground">Your activity</h3>
       </div>
 
       <div className="mt-4 h-64">
         {slices.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground">
             <Icon icon="solar:chat-square-bold-duotone" className="h-8 w-8 text-primary/60" />
-            <p className="text-xs">No activity yet. Comment, vote, or save a blog.</p>
+            <p className="text-sm leading-5">No activity yet. Comment, vote, or save a blog.</p>
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
@@ -55,7 +55,7 @@ export function ActivityDonut({ activity }: Props) {
                 labelStyle={{ color: "var(--foreground)" }}
                 itemStyle={{ color: "var(--foreground)" }}
               />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
+              <Legend wrapperStyle={{ color: "var(--muted-foreground)", fontSize: 12 }} />
             </PieChart>
           </ResponsiveContainer>
         )}

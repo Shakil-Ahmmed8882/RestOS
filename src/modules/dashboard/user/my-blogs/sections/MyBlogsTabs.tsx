@@ -11,7 +11,7 @@ export function MyBlogsTabs({ blogs }: Props) {
   const { tab, handleTabChange, counts } = blogs;
 
   return (
-    <div className="flex flex-wrap gap-1 border-b border-primary/10">
+    <div className="flex flex-wrap gap-1 rounded-2xl bg-card p-1 shadow-sm shadow-zinc-900/[0.025] dark:shadow-black/10">
       {MY_BLOG_TABS.map((t) => {
         const active = t.key === tab;
         const n = counts[t.key];
@@ -21,7 +21,7 @@ export function MyBlogsTabs({ blogs }: Props) {
             type="button"
             onClick={() => handleTabChange(t.key)}
             className={cn(
-              "relative inline-flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:rounded-full after:transition-colors",
+              "relative inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:rounded-full after:transition-colors",
               active
                 ? "text-primary after:bg-primary"
                 : "text-muted-foreground after:bg-transparent hover:text-foreground",

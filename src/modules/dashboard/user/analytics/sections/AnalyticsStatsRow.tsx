@@ -38,13 +38,13 @@ export function AnalyticsStatsRow({ analytics }: Props) {
           key={stat.label}
           className="dash-card min-h-[132px] p-4 sm:p-5"
         >
-          <p className="text-[11px] font-medium leading-5 tracking-wide text-muted-foreground uppercase">
+          <p className="text-xs font-medium leading-5 text-muted-foreground">
             {stat.label}
           </p>
           <p className="mt-4 text-2xl font-bold tabular-nums tracking-tight text-foreground">
             {stat.value}
           </p>
-          <p className="mt-2.5 text-[11px] text-muted-foreground">{stat.hint}</p>
+          <p className="mt-2.5 text-xs leading-5 text-muted-foreground">{stat.hint}</p>
         </div>
       ))}
     </div>

@@ -30,7 +30,7 @@ export function ChatMessages({ messages, isTyping, compact = false, onNavigate }
       aria-label="Chat messages"
       aria-live="polite"
       className={cn(
-        "scrollbar-thin flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto",
+        "scrollbar-thin flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto",
         compact ? "px-4 py-4" : "px-6 py-5",
       )}
     >
@@ -48,12 +48,12 @@ export function ChatMessages({ messages, isTyping, compact = false, onNavigate }
             <p
               className={cn(
                 "rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
-                isUser ? "rounded-br-md bg-primary text-primary-foreground" : "rounded-bl-md bg-silk text-foreground",
+                isUser ? "rounded-br-md bg-primary text-primary-foreground" : "rounded-bl-md bg-card text-foreground shadow-sm shadow-zinc-900/[0.03] dark:shadow-black/10",
               )}
             >
               {message?.content ?? ""}
             </p>
-            <time className="px-1 font-mono text-[10px] text-muted-foreground" dateTime={message?.time ?? ""}>
+            <time className="px-1 text-xs text-muted-foreground" dateTime={message?.time ?? ""}>
               {message?.time ?? ""}
             </time>
           </div>

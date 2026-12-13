@@ -116,7 +116,7 @@ function StatsInlineRow({ stats }: { stats: ProfileStats }) {
       {items.map((it) => (
         <div key={it.label} className="inline-flex items-baseline gap-1.5">
           <span className="text-sm font-bold text-foreground tabular-nums">{it.value}</span>
-          <span className="text-[11px] text-muted-foreground uppercase tracking-wide">
+          <span className="text-xs text-muted-foreground">
             {it.label}
           </span>
         </div>

@@ -31,16 +31,10 @@ export function ChatThread({
     <section
       aria-label={`${title} conversation`}
       className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
-      style={{
-        background:
-          "radial-gradient(45% 35% at 95% 100%, hsl(var(--primary) / 0.15), transparent 70%), radial-gradient(40% 30% at 5% 95%, hsl(var(--primary) / 0.09), transparent 70%)",
-      }}
+      style={{ background: "hsl(var(--muted) / 0.28)" }}
     >
       <header
-        className="relative flex shrink-0 items-center gap-3 bg-white/65 px-4 py-3.5 ring-1 ring-inset ring-zinc-200/50 dark:bg-[#1a1a1a]/55 dark:ring-white/[0.04] sm:px-6"
-        style={{
-          backgroundImage: "radial-gradient(60% 220% at 0 0, hsl(var(--primary) / 0.3), transparent 70%)",
-        }}
+        className="relative flex shrink-0 items-center gap-3 bg-card px-4 py-4 shadow-sm shadow-zinc-900/[0.025] dark:shadow-black/10 sm:px-6"
       >
         <button
           type="button"
@@ -72,7 +66,7 @@ export function ChatThread({
         onNavigate={onNavigate}
       />
 
-      <footer className="shrink-0 bg-background/15 pt-2 ring-1 ring-inset ring-zinc-200/40 dark:ring-white/[0.04]">
+      <footer className="shrink-0 bg-card pt-2 shadow-[0_-2px_8px_rgba(0,0,0,0.025)] dark:shadow-[0_-2px_8px_rgba(0,0,0,0.12)]">
         <ChatComposer
           onSend={onSend}
           isTyping={typingConversationId === activeId}

@@ -5,7 +5,7 @@ export function ProfileHeaderSkeleton() {
     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-3 sm:gap-4">
       <div className="space-y-3 sm:space-y-4 min-w-0">
         {/* Identity card */}
-        <div className="rounded-2xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] p-4 sm:p-5">
+        <div className="rounded-2xl bg-white dark:bg-zinc-900/60 shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15 p-4 sm:p-5">
           <div className="flex gap-4 sm:gap-5 items-start">
             <BaseSkeleton className="size-24 rounded-full shrink-0" />
             <div className="flex-1 space-y-2">
@@ -25,7 +25,7 @@ export function ProfileHeaderSkeleton() {
         </div>
 
         {/* Tastes */}
-        <div className="rounded-2xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] p-4">
+        <div className="rounded-2xl bg-white dark:bg-zinc-900/60 shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15 p-4">
           <BaseSkeleton className="h-3.5 w-16 rounded-md mb-3" />
           <div className="flex gap-2.5">
             {Array.from({ length: 6 }).map((_, i) => (
@@ -35,7 +35,7 @@ export function ProfileHeaderSkeleton() {
         </div>
 
         {/* Tabs panel */}
-        <div className="rounded-2xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] p-4 sm:p-5">
+        <div className="rounded-2xl bg-white dark:bg-zinc-900/60 shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15 p-4 sm:p-5">
           <div className="flex gap-3 border-b border-zinc-200/60 pb-3">
             {Array.from({ length: 4 }).map((_, i) => (
               <BaseSkeleton key={i} className="h-7 w-24 rounded-md" />
@@ -50,7 +50,7 @@ export function ProfileHeaderSkeleton() {
       </div>
 
       <aside className="space-y-3 sm:space-y-4">
-        <div className="rounded-2xl bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] p-4 space-y-2">
+        <div className="rounded-2xl bg-white dark:bg-zinc-900/60 shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15 p-4 space-y-2">
           <BaseSkeleton className="h-3.5 w-20 rounded-md mb-1" />
           {Array.from({ length: 4 }).map((_, i) => (
             <BaseSkeleton key={i} className="h-10 w-full rounded-lg" />

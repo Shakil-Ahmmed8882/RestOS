@@ -43,7 +43,7 @@ const STATUS_STYLE: Record<PaymentStatus, { label: string; chip: string; icon: s
   },
   failed: {
     label: "Failed",
-    chip: "bg-primary/10 text-primary",
+    chip: "bg-rose-500/10 text-rose-700 dark:text-rose-300",
     icon: "solar:shield-warning-bold-duotone",
   },
   cancelled: {
@@ -125,7 +125,7 @@ export function PurchasesList(props: Props) {
         return (
           <li
             key={row._id}
-            className="group flex items-center gap-4 rounded-2xl bg-card px-4 py-3.5 ring-1 ring-zinc-200/60 transition-colors hover:bg-silk-with-hover dark:ring-white/[0.04]"
+            className="group flex items-center gap-4 rounded-2xl bg-card px-4 py-4 shadow-sm shadow-zinc-900/[0.035] transition-colors hover:bg-zinc-50 dark:bg-zinc-900/80 dark:shadow-black/15 dark:hover:bg-zinc-900"
           >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-silk-with-hover text-primary">
               <Icon icon={styles.icon} className="h-5 w-5" />
@@ -136,11 +136,11 @@ export function PurchasesList(props: Props) {
                 <p className="line-clamp-1 text-sm font-semibold text-foreground">
                   {orderName}
                 </p>
-                <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${styles.chip}`}>
+                <span className={`inline-flex min-h-6 items-center rounded-full px-2.5 py-1 text-xs font-medium ${styles.chip}`}>
                   {styles.label}
                 </span>
               </div>
-              <p className="mt-0.5 line-clamp-1 text-[11px] text-muted-foreground">
+              <p className="mt-1 line-clamp-1 text-xs leading-5 text-muted-foreground">
                 <span className="font-mono">{row?.transactionId ?? "—"}</span>
                 <span className="mx-1.5 opacity-50">·</span>
                 <span>{formatDate(row?.createdAt)}</span>
@@ -151,7 +151,7 @@ export function PurchasesList(props: Props) {
               <p className="text-sm font-semibold tabular-nums text-foreground">
                 ৳{amount.toFixed(2)}
               </p>
-              <p className="text-[11px] text-muted-foreground">{row?.currency ?? "BDT"}</p>
+              <p className="text-xs text-muted-foreground">{row?.currency ?? "BDT"}</p>
             </div>
 
             <ShowIf condition={row?.status === "pending" && !!orderId && !verificationPending}>
@@ -207,7 +207,7 @@ function EmptyState({ filter }: { filter: string }) {
   const c = copy[filter] ?? copy.completed;
 
   return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl bg-card py-14 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+    <div className="dash-card flex flex-col items-center gap-4 rounded-2xl py-14 text-center">
       <Icon icon="solar:wallet-money-bold-duotone" className="h-12 w-12 text-muted-foreground/70" />
       <div className="space-y-1">
         <h3 className="text-base font-semibold text-foreground">{c.title}</h3>

@@ -24,7 +24,7 @@ const STATUS_STYLES: Record<
   },
   pending: {
     label: "Pending",
-    className: "bg-primary/10 text-primary",
+    className: "bg-zinc-100 text-muted-foreground dark:bg-white/[0.06]",
     icon: "solar:clock-circle-bold",
   },
   "test-approved": {
@@ -60,21 +60,21 @@ export function MyBlogCard({ blog }: Props) {
 
   return (
     <>
-      <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.03] ring-1 ring-zinc-200/60 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md hover:shadow-zinc-900/10 dark:ring-white/[0.04] dark:shadow-black/20">
+      <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.035] transition-shadow hover:shadow-md hover:shadow-zinc-900/[0.08] dark:shadow-black/20 dark:hover:shadow-black/30">
         <Link href={`/blogs/${blog._id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60">
-          <div className="relative h-36 w-full overflow-hidden bg-muted ring-1 ring-inset ring-zinc-950/10 dark:ring-white/10">
+          <div className="relative h-36 w-full overflow-hidden bg-muted">
             <BaseImage
               src={blog?.image ?? ""}
               alt={blog?.title ?? "My blog"}
               className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]"
             />
-            <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary backdrop-blur">
+            <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-zinc-800 shadow-sm backdrop-blur dark:bg-zinc-900/90 dark:text-zinc-100">
               <Icon icon="solar:document-text-bold" className="h-3 w-3" />
               {blog?.category ?? "Blog"}
             </span>
             <span
               className={cn(
-                "absolute right-3 top-3 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold backdrop-blur",
+                "absolute right-3 top-3 inline-flex min-h-7 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium shadow-sm backdrop-blur",
                 status.className,
               )}
             >
@@ -107,7 +107,7 @@ export function MyBlogCard({ blog }: Props) {
             <div className="flex items-center gap-1.5">
               <Link
                 href={`/blogs/${blog._id}/edit`}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-muted-foreground transition-colors hover:bg-zinc-200 hover:text-foreground dark:bg-white/[0.07] dark:hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                 aria-label="Edit blog"
                 title="Edit"
               >
@@ -117,7 +117,7 @@ export function MyBlogCard({ blog }: Props) {
                 type="button"
                 onClick={() => setConfirmOpen(true)}
                 disabled={deleting}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-muted-foreground transition-colors hover:bg-rose-500/10 hover:text-rose-600 dark:bg-white/[0.07] dark:hover:bg-rose-400/10 dark:hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60"
                 aria-label="Delete blog"
                 title="Delete"
               >

@@ -19,7 +19,7 @@ export function AnalyticsRangePicker({ value, onChange, isFetching }: Props) {
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1 rounded-full bg-silk-with-hover p-1 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]",
+        "inline-flex items-center gap-1 rounded-full bg-zinc-100 p-1 dark:bg-zinc-800",
         isFetching && "opacity-90",
       )}
       role="tablist"
@@ -35,7 +35,7 @@ export function AnalyticsRangePicker({ value, onChange, isFetching }: Props) {
             aria-selected={active}
             onClick={() => onChange(opt.value)}
             className={cn(
-              "rounded-full px-3 py-1 text-xs font-medium transition-colors",
+              "inline-flex min-h-9 items-center justify-center rounded-full px-3.5 text-xs font-medium transition-colors sm:text-sm",
               active
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground",

@@ -30,7 +30,7 @@ export function ChatHomeLayout() {
   }
 
   return (
-    <div className="relative h-[calc(100dvh-7rem)] min-h-[34rem] w-full overflow-hidden rounded-2xl bg-background ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+    <div className="relative h-[calc(100dvh-7rem)] min-h-[34rem] w-full overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.05] dark:shadow-black/20">
       {mobileInboxOpen ? (
         <button
           type="button"

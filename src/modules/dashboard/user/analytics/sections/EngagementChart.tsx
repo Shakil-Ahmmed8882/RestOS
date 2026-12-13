@@ -38,8 +38,8 @@ export function EngagementChart({ blogs, comments }: Props) {
     <div className="dash-card p-4 sm:p-5">
       <div className="flex items-center justify-between">
         <div className="space-y-1.5">
-          <h3 className="text-sm font-semibold text-foreground">Engagement</h3>
-          <p className="text-xs text-muted-foreground">Blogs & comments per day</p>
+          <h3 className="text-base font-semibold leading-5 text-foreground">Engagement</h3>
+          <p className="text-sm leading-5 text-muted-foreground">Blogs & comments per day</p>
         </div>
       </div>
 
@@ -49,7 +49,7 @@ export function EngagementChart({ blogs, comments }: Props) {
             <span className="mb-1 grid h-12 w-12 place-items-center rounded-2xl bg-primary/10 text-primary">
               <Icon icon="solar:chart-2-bold-duotone" className="h-6 w-6" />
             </span>
-            <p className="text-xs">No engagement in this range yet.</p>
+            <p className="text-sm leading-5">No engagement in this range yet.</p>
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
@@ -58,13 +58,13 @@ export function EngagementChart({ blogs, comments }: Props) {
               <XAxis
                 dataKey="date"
                 tickFormatter={fmtShortDate}
-                fontSize={11}
+                fontSize={12}
                 tickLine={false}
                 axisLine={false}
                 tick={{ fill: "var(--muted-foreground)" }}
               />
               <YAxis
-                fontSize={11}
+                fontSize={12}
                 tickLine={false}
                 axisLine={false}
                 allowDecimals={false}
@@ -81,7 +81,7 @@ export function EngagementChart({ blogs, comments }: Props) {
                 labelStyle={{ color: "var(--foreground)" }}
                 itemStyle={{ color: "var(--foreground)" }}
               />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
+              <Legend wrapperStyle={{ color: "var(--muted-foreground)", fontSize: 12 }} />
               <Line
                 type="monotone"
                 dataKey="comments"

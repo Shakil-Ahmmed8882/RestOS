@@ -121,7 +121,7 @@ export function ProfileHighlightsRow(props: Props) {
   ];
 
   return (
-    <section className="rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+    <section className="rounded-2xl bg-card p-4 shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-1.5">
           <h2 className="text-sm font-semibold tracking-tight text-foreground">Tastes</h2>
