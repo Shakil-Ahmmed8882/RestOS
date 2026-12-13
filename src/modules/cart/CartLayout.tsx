@@ -40,9 +40,11 @@ export function CartLayout() {
             </div>
           }
         >
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8">
-            <CartItemsList />
-            <CartSummary />
+          <div className="rounded-3xl bg-zinc-100/70 p-3 dark:bg-zinc-900/50 sm:p-4">
+            <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-6">
+              <CartItemsList />
+              <CartSummary />
+            </div>
           </div>
         </ShowIf>
       </Container>
