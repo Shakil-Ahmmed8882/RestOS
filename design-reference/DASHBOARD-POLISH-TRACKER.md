@@ -12,12 +12,12 @@
 | Route | Reference | Status | Verification |
 | --- | --- | --- | --- |
 | `/user/dashboard` | `user-dashboard/overview`, `user-overview-stats`, `user-overview-activity`, `user-overview-trends` | Implemented; visual review pending | Playwriter reconnect required |
-| `/user/dashboard/saved` | `user-dashboard/user-saved-*` | Pending | Pending |
-| `/user/dashboard/purchasedList` | `user-dashboard/purchases`, `user-purchases-*` | Pending | Pending |
-| `/user/dashboard/orderlist` | `user-dashboard/orders`, `user-orders-*` | Pending | Pending |
-| `/user/dashboard/profile` | `user-dashboard/user-profile-*` | Pending | Pending |
-| `/user/dashboard/my-blogs` | `user-dashboard/my-blogs`, `user-my-blogs-*` | Pending | Pending |
-| `/user/dashboard/chat` | `user-dashboard/chat` | Pending | Pending |
+| `/user/dashboard/saved` | `user-dashboard/user-saved-*` | Implemented; visual review pending | Playwriter reconnect required |
+| `/user/dashboard/purchasedList` | `user-dashboard/purchases`, `user-purchases-*` | Implemented; visual review pending | Playwriter reconnect required |
+| `/user/dashboard/orderlist` | `user-dashboard/orders`, `user-orders-*` | Implemented; visual review pending | Playwriter reconnect required |
+| `/user/dashboard/profile` | `user-dashboard/user-profile-*` | Implemented; visual review pending | Playwriter reconnect required |
+| `/user/dashboard/my-blogs` | `user-dashboard/my-blogs`, `user-my-blogs-*` | Implemented; visual review pending | Playwriter reconnect required |
+| `/user/dashboard/chat` | `user-dashboard/chat` | Implemented; visual review pending | Playwriter reconnect required |
 
 ### Current page design plan: `/user/dashboard`
 
