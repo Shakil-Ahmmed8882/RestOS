@@ -40,7 +40,7 @@ export function RevenueGrowthSection(props: Props) {
   }, [foods]);
 
   return (
-    <div className="rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
+    <div className="dash-card rounded-2xl p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3 flex-wrap mb-4">
         <div>
           <h3 className="text-sm font-semibold text-foreground">

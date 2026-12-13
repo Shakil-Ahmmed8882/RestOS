@@ -24,7 +24,7 @@ export function AllRecipesSection() {
         accessorKey: "title",
         cell: ({ row }) => (
           <div className="flex items-center gap-3">
-            <BaseImage src={row.original.image ?? null} alt={row.original.title} fill sizes="56px" containerClassName="h-14 w-14 shrink-0 rounded-xl bg-muted ring-1 ring-zinc-200/60 dark:ring-white/[0.04]" />
+            <BaseImage src={row.original.image ?? null} alt={row.original.title} fill sizes="56px" containerClassName="h-14 w-14 shrink-0 rounded-xl bg-muted" />
             <div>
               <p className="line-clamp-1 font-medium">{row.original.title}</p>
               <p className="text-xs text-muted-foreground">{row.original.author?.name ?? "Anonymous"}</p>

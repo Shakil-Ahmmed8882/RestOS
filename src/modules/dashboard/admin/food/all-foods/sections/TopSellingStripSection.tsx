@@ -24,11 +24,11 @@ function StripShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
+    <div className="dash-card rounded-2xl p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3 flex-wrap mb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-7 w-7 rounded-full bg-primary/10 items-center justify-center">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-silk-with-hover">
               <Icon
                 icon="solar:cup-star-bold"
                 className="h-3.5 w-3.5 text-primary"

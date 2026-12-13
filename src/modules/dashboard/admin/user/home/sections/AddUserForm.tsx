@@ -40,7 +40,7 @@ export function AddUserForm({ successPageId = "add-user-success", callbacks }: P
   });
 
   return (
-    <div className="w-full overflow-hidden rounded-3xl bg-card ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+    <div className="dash-card w-full overflow-hidden rounded-3xl">
       {/* Header */}
       <div className="relative flex flex-col items-center bg-muted/35 px-5 pt-8 pb-6 shadow-[0_1px_0_0_rgba(24,24,27,0.06)] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.04)]">
         <div className="relative mb-5">
@@ -138,7 +138,7 @@ export function AddUserForm({ successPageId = "add-user-success", callbacks }: P
           />
 
           {photoPreview ? (
-            <div className="relative group w-full rounded-xl overflow-hidden border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.03]">
+            <div className="relative group w-full overflow-hidden rounded-xl bg-zinc-50 shadow-sm shadow-zinc-900/[0.035] dark:bg-white/[0.035] dark:shadow-black/15">
               <BaseImage
                 src={photoPreview}
                 alt="Profile preview"

@@ -21,7 +21,6 @@ export const ADMIN_NAV: DashboardNavGroup[] = [
       { label: "All foods", href: "/admin/dashboard/all-foods", icon: "solar:dish-linear" },
       { label: "Add food", href: "/admin/dashboard/add-food", icon: "solar:add-square-linear" },
       { label: "Categories", href: "/admin/dashboard/categories", icon: "solar:folder-linear" },
-      { label: "Discounts", href: "/admin/dashboard/discounts", icon: "solar:tag-price-linear" },
     ],
   },
   {
@@ -38,7 +37,6 @@ export const ADMIN_NAV: DashboardNavGroup[] = [
     items: [
       { label: "All blogs", href: "/admin/dashboard/all-blogs", icon: "solar:document-text-linear" },
       { label: "All posts", href: "/admin/dashboard/all-blog-posts", icon: "solar:notes-linear" },
-      { label: "Categories", href: "/admin/dashboard/blog-categories", icon: "solar:folder-2-linear" },
     ],
   },
   {

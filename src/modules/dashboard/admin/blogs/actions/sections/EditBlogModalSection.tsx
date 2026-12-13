@@ -139,7 +139,7 @@ export function EditBlogModalSection(props: Props) {
               <select
                 value={field.value}
                 onChange={(e) => field.onChange(e.target.value)}
-                className="w-full h-10 rounded-md bg-background border border-zinc-200 dark:border-zinc-800 px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                className="h-10 w-full rounded-md border-0 bg-zinc-100 px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/35 dark:bg-white/[0.055]"
               >
                 <option value="pending">Pending</option>
                 <option value="approved">Approved</option>

@@ -68,8 +68,8 @@ function FoodsGridSectionInner(props: Props) {
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <h3 className="text-sm font-semibold text-foreground">Menu items</h3>
-          <p className="text-xs text-muted-foreground mt-0.5">
+          <h3 className="text-base font-semibold text-foreground">Menu items</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
             Manage every dish on the menu
           </p>
         </div>
@@ -88,7 +88,7 @@ function FoodsGridSectionInner(props: Props) {
       {showInitialSkeleton && <FoodGridSkeleton count={8} />}
 
       {isEmpty && (
-        <div className="rounded-2xl bg-card p-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-12">
+        <div className="dash-card rounded-2xl p-8 text-center sm:p-12">
           <Icon
             icon="solar:dish-linear"
             className="h-10 w-10 mx-auto mb-3 text-muted-foreground/40"
@@ -129,15 +129,15 @@ function FoodsGridSectionInner(props: Props) {
       )}
 
       {status === "error" && (
-        <div className="rounded-xl bg-primary/5 px-4 py-3 flex items-center justify-between">
-          <span className="text-xs text-primary">
+        <div className="dash-card flex items-center justify-between gap-3 rounded-xl px-4 py-3">
+          <span className="text-sm text-destructive">
             {(error as any)?.data?.message ?? "Failed to load dishes."}
           </span>
           <Button
             variant="ghost"
             size="sm"
             onClick={retry}
-            className="h-7 text-xs text-primary hover:bg-primary/10"
+            className="h-9 rounded-lg bg-silk-with-hover px-3 text-sm text-foreground hover:text-foreground"
           >
             Retry
           </Button>

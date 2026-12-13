@@ -4,7 +4,7 @@ export function FoodGridSkeleton() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {Array.from({ length: 6 }).map((_, i) => (
-        <div key={i} className="bg-white dark:bg-zinc-900/50 rounded-xl overflow-hidden border border-gray-200 dark:border-zinc-800 h-full flex flex-col">
+        <div key={i} className="flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-sm shadow-zinc-900/[0.035] dark:bg-zinc-900/50 dark:shadow-black/15">
           {/* Image Skeleton - Fixed height 192px (h-48) */}
           <Skeleton className="h-48 w-full flex-shrink-0" />
 
@@ -23,7 +23,7 @@ export function FoodGridSkeleton() {
             </div>
 
             {/* Price and Action */}
-            <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-zinc-800">
+            <div className="flex items-center justify-between border-t border-zinc-950/[0.045] pt-2 dark:border-white/[0.035]">
               <Skeleton className="h-5 w-20" />
               <Skeleton className="h-8 w-8 rounded-md" />
             </div>

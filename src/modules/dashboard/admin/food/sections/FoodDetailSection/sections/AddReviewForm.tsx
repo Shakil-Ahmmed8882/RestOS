@@ -36,7 +36,7 @@ export function AddReviewForm(props: Props) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white dark:bg-zinc-900/50 rounded-xl p-6 border border-gray-200 dark:border-zinc-800 space-y-4">
+    <form onSubmit={handleSubmit} className="dash-card space-y-5 rounded-xl p-6">
       <div className="space-y-2">
         <label className="text-sm font-medium">Your Rating</label>
         <div className="flex gap-2">

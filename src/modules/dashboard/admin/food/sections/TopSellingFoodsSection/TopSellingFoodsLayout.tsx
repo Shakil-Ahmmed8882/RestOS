@@ -41,7 +41,7 @@ export function TopSellingFoodsLayout() {
       </div>
 
       {topFoods.length === 0 ? (
-        <div className="rounded-2xl bg-card p-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+        <div className="dash-card rounded-2xl p-8 text-center">
           <Icon icon="solar:bag-linear" className="h-12 w-12 mx-auto mb-3 opacity-40" />
           <p className="text-muted-foreground">No foods available yet</p>
         </div>

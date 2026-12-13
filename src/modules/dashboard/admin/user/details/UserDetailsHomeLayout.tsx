@@ -27,7 +27,7 @@ export function UserDetailsHomeLayout(props: Props) {
       skeleton={<UserDetailsHomeSkeleton />}
     >
       {!user ? (
-        <div className="space-y-4 rounded-3xl bg-card p-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-10">
+        <div className="dash-card space-y-4 rounded-3xl p-8 text-center sm:p-10">
           <Icon
             icon="solar:user-cross-linear"
             className="h-12 w-12 mx-auto text-muted-foreground/60"
@@ -53,7 +53,7 @@ export function UserDetailsHomeLayout(props: Props) {
         <div className="space-y-4 sm:space-y-6">
           <UserDetailsHeaderSection user={user} />
           <UserSocialMediaSection socialMedia={user?.socialMedia} />
-          <UserProductionsSection user={user} />
+          <UserProductionsSection />
         </div>
       )}
     </DataBoundary>

@@ -23,7 +23,7 @@ export function FoodGrid(props: Props) {
         const rating = food.averageRating || food.rating || 0;
 
         return (
-          <div key={food._id} className="flex h-full flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-zinc-200/60 transition-shadow hover:shadow-md dark:ring-white/[0.04]">
+          <div key={food._id} className="flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.04] transition-shadow hover:shadow-md hover:shadow-zinc-900/[0.08] dark:shadow-black/20">
             {/* Image - Fixed height */}
             <div className="relative h-48 shrink-0 bg-muted">
               {foodImage ? <BaseImage src={foodImage} alt={foodName} sizes="(min-width: 1024px) 30vw, 100vw" imgClass="transition-transform duration-300 hover:scale-105" /> : (

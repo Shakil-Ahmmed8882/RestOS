@@ -21,7 +21,7 @@ type Props = {
 
 function FoodDetailSkeleton() {
   return (
-    <div className="space-y-8">
+    <div className="dash-card space-y-8 rounded-3xl p-5 sm:p-7">
       <BaseSkeleton className="h-9 w-20 rounded-md" />
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
@@ -128,7 +128,7 @@ function FoodDetailContent({
         {/* Image and Info */}
         <div className="lg:col-span-2 space-y-6">
           {/* Image */}
-          <div className="relative h-80 overflow-hidden rounded-3xl bg-muted ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+          <div className="relative h-80 overflow-hidden rounded-3xl bg-muted">
             <BaseImage src={foodImage ?? null} alt={foodName} sizes="(min-width: 1024px) 60vw, 100vw" />
           </div>
 
@@ -242,7 +242,7 @@ function FoodDetailContent({
         {reviews.length > 0 ? (
           <ReviewsList reviews={reviews} />
         ) : (
-          <div className="rounded-2xl bg-card py-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+          <div className="rounded-2xl bg-zinc-50 py-8 text-center dark:bg-white/[0.035]">
             <p className="text-muted-foreground">No reviews yet</p>
           </div>
         )}

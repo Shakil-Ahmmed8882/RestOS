@@ -39,7 +39,7 @@ export function OrdersTableSkeleton() {
       {Array.from({ length: 8 }).map((_, i) => (
         <div
           key={i}
-          className="flex items-center gap-4 rounded-xl bg-card px-4 py-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
+          className="flex items-center gap-4 rounded-xl bg-card px-4 py-4 shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15"
         >
           <BaseSkeleton className="h-3 w-16" />
           <div className="flex-1 space-y-1.5">
@@ -111,7 +111,7 @@ export function OrdersSection({ filterStatus }: { filterStatus?: OrderStatus }) 
                   toast.error(err?.data?.message ?? "Failed");
                 }
               }}
-              className="h-8 rounded-lg bg-muted px-2 text-xs text-foreground ring-1 ring-zinc-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.06]"
+              className="h-9 rounded-lg border-0 bg-zinc-100 px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:bg-white/[0.06]"
             >
               <option value="pending">pending</option>
               <option value="preparing">preparing</option>

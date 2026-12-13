@@ -47,7 +47,7 @@ export function AllBlogsSection() {
         accessorKey: "title",
         cell: ({ row }) => (
           <div className="flex items-center gap-3">
-            <BaseImage src={row.original.image ?? null} alt={row.original.title} fill sizes="56px" containerClassName="h-14 w-14 shrink-0 rounded-xl bg-muted ring-1 ring-zinc-200/60 dark:ring-white/[0.04]" />
+            <BaseImage src={row.original.image ?? null} alt={row.original.title} fill sizes="56px" containerClassName="h-14 w-14 shrink-0 rounded-xl bg-muted" />
             <div>
               <p className="line-clamp-1 font-medium">{row.original.title}</p>
               <p className="text-xs text-muted-foreground">{row.original.author?.name ?? "Anonymous"}</p>
@@ -67,7 +67,7 @@ export function AllBlogsSection() {
         id: "actions",
         cell: ({ row }) => (
           <div className="flex justify-end gap-1">
-            <Button asChild variant="ghost" size="icon" className="focus-visible:ring-2 focus-visible:ring-primary/50">
+            <Button asChild variant="ghost" size="icon" className="bg-silk-with-hover text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/50">
               <Link href={`/blog/${row.original._id}`}>
                 <Icon icon="solar:eye-linear" className="h-4 w-4" />
               </Link>
@@ -75,7 +75,7 @@ export function AllBlogsSection() {
             <Button
               variant="ghost"
               size="icon"
-              className="focus-visible:ring-2 focus-visible:ring-primary/50"
+              className="bg-silk-with-hover text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/50"
               onClick={async () => {
                 if (!window.confirm("Delete this post?")) return;
                 try {
@@ -100,7 +100,7 @@ export function AllBlogsSection() {
     <div className="space-y-3">
       <DataTable columns={columns} data={rows} isLoading={list.status === "loading" && rows.length === 0} emptyMessage="No posts yet." />
       {list.status === "error" && (
-        <button type="button" onClick={list.retry} className="w-full py-3 text-sm font-medium text-primary">
+        <button type="button" onClick={list.retry} className="min-h-11 w-full rounded-xl bg-silk-with-hover px-4 py-3 text-sm font-medium text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
           Couldn’t load posts. Retry
         </button>
       )}
@@ -112,7 +112,7 @@ export function AllBlogsSection() {
         {list.status === "loading" && rows.length > 0 && "Loading more posts…"}
       </InfiniteScrollSentinel>
       {list.status === "done" && rows.length > 0 && (
-        <p className="py-2 text-center text-xs text-muted-foreground">You’re all caught up.</p>
+        <p className="dash-card rounded-xl px-4 py-3 text-center text-sm text-muted-foreground">You’re all caught up.</p>
       )}
     </div>
   );

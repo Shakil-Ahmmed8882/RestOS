@@ -8,7 +8,7 @@ import { BaseSkeleton } from "@/components/rest-os-ui/placeholder/skeletons/Base
 
 function ActivityLogSkeleton() {
   return (
-    <Card className="p-6 space-y-3">
+    <Card className="dash-card space-y-3 p-5 sm:p-6">
       <BaseSkeleton className="h-4 w-32 mb-2" />
       {Array.from({ length: 6 }).map((_, i) => (
         <div key={i} className="flex items-start gap-3 pb-3">
@@ -45,8 +45,8 @@ function ActivityLogContent({ data }: { data: unknown }) {
   }[];
 
   return (
-    <Card className="rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
-      <h3 className="mb-4 text-sm font-semibold">Recent activity</h3>
+    <Card className="dash-card rounded-2xl p-5 sm:p-6">
+      <h3 className="mb-5 text-base font-semibold">Recent activity</h3>
       {events.length === 0 ? (
         <p className="text-sm text-muted-foreground">No activity recorded yet.</p>
       ) : (
@@ -54,12 +54,12 @@ function ActivityLogContent({ data }: { data: unknown }) {
           {events.map((e, i) => (
             <li
               key={i}
-              className="flex items-start gap-3 rounded-xl bg-muted/30 px-3 py-3"
+              className="flex items-start gap-3 rounded-xl bg-silk px-4 py-4"
             >
               <Icon icon="solar:bolt-linear" className="mt-1 h-4 w-4 text-primary" />
               <div className="flex-1">
                 <p className="text-sm font-medium">{e?.message ?? ""}</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="mt-1 text-sm text-muted-foreground">
                   {e?.type ?? ""} ·{" "}
                   {e?.createdAt ? new Date(e.createdAt).toLocaleString() : ""}
                 </p>

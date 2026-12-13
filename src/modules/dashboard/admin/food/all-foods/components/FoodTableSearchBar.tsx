@@ -20,7 +20,7 @@ export function FoodTableSearchBar(props: Props) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Search dishes..."
-        className="h-10 rounded-full bg-card pl-10 pr-3 text-foreground ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
+        className="h-10 rounded-full border-0 bg-card pl-10 pr-3 text-foreground shadow-sm shadow-zinc-900/[0.025] focus-visible:ring-2 focus-visible:ring-primary/35 dark:bg-white/[0.05] dark:shadow-black/10"
       />
     </div>
   );

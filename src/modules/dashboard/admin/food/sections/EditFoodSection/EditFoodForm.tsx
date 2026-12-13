@@ -70,12 +70,12 @@ export function EditFoodForm(props: Props) {
   const foodImage = food?.foodImage || food?.image;
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 rounded-3xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="dash-card space-y-6 rounded-3xl p-5 sm:p-6">
       {/* Image Upload */}
       <div className="space-y-3">
         <label className="text-sm font-medium">Food Image</label>
         <div
-          className="cursor-pointer rounded-2xl bg-muted/40 p-6 text-center ring-1 ring-dashed ring-zinc-300/70 transition-colors hover:bg-primary/5 hover:ring-primary/40 dark:ring-white/[0.08]"
+          className="cursor-pointer rounded-2xl bg-zinc-50 p-6 text-center ring-1 ring-dashed ring-zinc-950/[0.08] transition-colors hover:bg-zinc-100 dark:bg-white/[0.025] dark:ring-white/[0.08] dark:hover:bg-white/[0.045]"
           onClick={() => fileInputRef.current?.click()}
         >
           {imagePreview || foodImage ? (

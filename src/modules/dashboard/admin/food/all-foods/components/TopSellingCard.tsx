@@ -25,7 +25,7 @@ export function TopSellingCard(props: Props) {
     <button
       type="button"
       onClick={() => onClick?.(food)}
-      className="group relative w-[220px] shrink-0 overflow-hidden rounded-2xl bg-card text-left ring-1 ring-zinc-200/60 transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.04] sm:w-[240px]"
+      className="group relative w-[220px] shrink-0 overflow-hidden rounded-2xl bg-card text-left shadow-sm shadow-zinc-900/[0.04] transition-shadow hover:shadow-md hover:shadow-zinc-900/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:shadow-black/20 sm:w-[240px]"
     >
       <div className="relative h-[140px] overflow-hidden">
         <BaseImage

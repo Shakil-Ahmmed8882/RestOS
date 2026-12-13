@@ -2,7 +2,7 @@ import { BaseSkeleton } from "@/components/rest-os-ui/placeholder/skeletons/Base
 
 export function FoodGridCardSkeleton() {
   return (
-    <div className="rounded-2xl overflow-hidden bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+    <div className="rounded-2xl overflow-hidden bg-white dark:bg-zinc-900/60 shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
       <BaseSkeleton className="h-44 w-full rounded-none" />
       <div className="p-4 space-y-2.5">
         <div className="flex items-center justify-between">

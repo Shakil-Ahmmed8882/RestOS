@@ -83,11 +83,11 @@ export function AllBlogsSection() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <div className="inline-flex rounded-full bg-silk-with-hover p-1 text-xs">
+        <div className="inline-flex flex-wrap rounded-2xl bg-card p-1 shadow-sm shadow-zinc-900/[0.025] text-sm dark:shadow-black/10">
           {TABS.map((t) => {
             const isActive = tab === t.id;
-            return <button key={t.id} type="button" onClick={() => setTab(t.id)} className={`inline-flex items-center gap-1.5 h-9 px-4 rounded-full transition-colors ${isActive ? "bg-background text-primary shadow-sm ring-1 ring-zinc-200/60 dark:ring-white/[0.04]" : "text-muted-foreground hover:text-foreground"}`}>
-              <Icon icon={t.icon} className="h-3.5 w-3.5" />{t.label}
+            return <button key={t.id} type="button" onClick={() => setTab(t.id)} aria-pressed={isActive} className={`inline-flex min-h-10 items-center gap-2 px-4 rounded-xl font-medium transition-colors ${isActive ? "bg-zinc-100 text-foreground dark:bg-white/[0.07]" : "text-muted-foreground hover:bg-zinc-50 hover:text-foreground dark:hover:bg-white/[0.04]"}`}>
+              <Icon icon={t.icon} className="h-4 w-4" />{t.label}
             </button>;
           })}
         </div>
@@ -101,22 +101,22 @@ export function AllBlogsSection() {
         skeleton={<AllBlogsSkeleton />}
       >
         {blogs.length === 0 ? (
-          <div className="rounded-2xl bg-card p-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-12">
+          <div className="dash-card rounded-2xl p-8 text-center sm:p-12">
             <Icon icon={tab === "pending" ? "solar:hourglass-linear" : "solar:document-text-linear"} className="h-12 w-12 mx-auto mb-3 text-muted-foreground/40" />
             <p className="text-sm font-semibold text-foreground">{tab === "pending" ? "Nothing waiting for review" : "No blogs found"}</p>
             <p className="text-xs text-muted-foreground mt-1">{debounced ? "Try a different keyword" : tab === "pending" ? "Pending submissions show up here." : "No blogs have been published yet"}</p>
           </div>
         ) : (
-          <div className="space-y-2 rounded-2xl bg-card p-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-4">
+          <div className="space-y-3 rounded-2xl bg-card p-3 shadow-sm shadow-zinc-900/[0.035] sm:p-4 dark:shadow-black/15">
             {blogs.map((blog) => <BlogRow key={blog._id} blog={blog} isApproving={approving && approvingId === blog._id} onApprove={handleApprove} onView={(id) => router.push(`/blog/${id}`)} onEdit={(b) => b?._id && openEdit({ blogId: b._id, blogTitle: b?.title ?? "Untitled" })} onDelete={(b) => b?._id && openDelete({ blogId: b._id, blogTitle: b?.title ?? "Untitled" })} />)}
           </div>
         )}
 
-        {list.status === "error" && blogs.length > 0 && <button type="button" onClick={list.retry} className="w-full py-3 text-xs font-semibold text-primary">Couldn’t load more blogs. Retry</button>}
+        {list.status === "error" && blogs.length > 0 && <button type="button" onClick={list.retry} className="min-h-11 w-full rounded-xl bg-silk-with-hover px-4 py-3 text-sm font-medium text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50">Couldn’t load more blogs. Retry</button>}
         <InfiniteScrollSentinel onIntersect={list.loadMore} enabled={list.hasMore && list.status === "idle"} className="flex min-h-12 items-center justify-center py-4 text-xs text-muted-foreground">
           {list.status === "loading" && blogs.length > 0 && <><Icon icon="solar:refresh-linear" className="mr-1.5 h-3.5 w-3.5 animate-spin" />Loading more blogs…</>}
         </InfiniteScrollSentinel>
-        {!list.hasMore && blogs.length > 0 && <p className="py-3 text-center text-xs text-muted-foreground">You’re all caught up.</p>}
+        {!list.hasMore && blogs.length > 0 && <p className="dash-card rounded-xl px-4 py-3 text-center text-sm text-muted-foreground">You’re all caught up.</p>}
       </DataBoundary>
     </div>
   );

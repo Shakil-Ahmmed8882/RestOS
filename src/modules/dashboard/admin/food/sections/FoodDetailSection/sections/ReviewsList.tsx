@@ -14,7 +14,7 @@ export function ReviewsList(props: Props) {
       {reviews.map((review) => (
         <div
           key={review._id}
-          className="bg-white dark:bg-zinc-900/50 rounded-lg p-4 border border-gray-200 dark:border-zinc-800"
+          className="rounded-xl bg-card p-4 shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15"
         >
           <div className="flex items-start justify-between gap-4 mb-3">
             <div>

@@ -34,7 +34,7 @@ export function BlogRow(props: Props) {
   const isPending = blog?.status === "pending";
 
   return (
-    <div className="group flex items-center gap-4 rounded-xl bg-muted/35 p-3 transition-colors hover:bg-muted/65">
+    <div className="group flex items-center gap-4 rounded-xl bg-zinc-50 p-4 transition-colors hover:bg-zinc-100 dark:bg-white/[0.035] dark:hover:bg-white/[0.055]">
       {blog?.image ? (
         <BaseImage
           src={blog.image}
@@ -87,27 +87,30 @@ export function BlogRow(props: Props) {
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 rounded-full hover:bg-background/80 focus-visible:ring-2 focus-visible:ring-primary/50"
+          className="h-9 w-9 rounded-full bg-silk-with-hover text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/50"
           onClick={() => blog?._id && onView(blog._id)}
           title="View blog"
+          aria-label={`View ${blog.title ?? "blog"}`}
         >
           <Icon icon="solar:eye-linear" className="h-4 w-4" />
         </Button>
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 rounded-full hover:bg-background/80 focus-visible:ring-2 focus-visible:ring-primary/50"
+          className="h-9 w-9 rounded-full bg-silk-with-hover text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/50"
           onClick={() => onEdit(blog)}
           title="Edit blog"
+          aria-label={`Edit ${blog.title ?? "blog"}`}
         >
           <Icon icon="solar:pen-2-linear" className="h-4 w-4" />
         </Button>
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 rounded-full text-primary hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary/50"
+          className="h-9 w-9 rounded-full bg-silk-with-hover text-muted-foreground hover:text-destructive focus-visible:ring-2 focus-visible:ring-primary/50"
           onClick={() => onDelete(blog)}
           title="Delete blog"
+          aria-label={`Delete ${blog.title ?? "blog"}`}
         >
           <Icon icon="solar:trash-bin-trash-linear" className="h-4 w-4" />
         </Button>

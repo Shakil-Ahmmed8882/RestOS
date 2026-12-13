@@ -56,6 +56,11 @@ export interface RecentOrder {
 
 export interface AnalyticsMatrix {
   engagementByType: EngagementItem[];
+  engagementByDay: Array<{ date: string; count: number }>;
+  totalBlogs: number;
+  totalComments: number;
+  totalVotes: number;
+  totalBlogSaves: number;
   todayActivity: number;
   thisMonthActivity: number;
   lastMonthActivity: number;

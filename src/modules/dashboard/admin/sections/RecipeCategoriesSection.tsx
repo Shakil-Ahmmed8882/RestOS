@@ -33,8 +33,8 @@ export function RecipeCategoriesSection() {
 
   return (
     <div className="space-y-6">
-      <Card className="flex flex-col gap-3 rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:flex-row">
-        <BaseInput value={name} onChange={(e) => setName(e.target.value)} placeholder="New recipe category…" />
+      <Card className="dash-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row">
+        <BaseInput value={name} onChange={(e) => setName(e.target.value)} placeholder="New recipe category…" className="border-0 bg-zinc-100/80 shadow-none dark:bg-white/[0.055]" />
         <Button onClick={handleCreate} loading={creating} className="focus-visible:ring-2 focus-visible:ring-primary/50">
           <Icon icon="solar:add-circle-linear" className="h-4 w-4" /> Add
         </Button>
@@ -47,7 +47,7 @@ export function RecipeCategoriesSection() {
       ) : (
         <div className="grid gap-3 md:grid-cols-3">
           {items.map((c) => (
-            <Card key={c._id} className="flex items-center justify-between gap-2 rounded-2xl bg-card p-4 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+            <Card key={c._id} className="dash-card flex items-center justify-between gap-2 rounded-2xl p-4">
               <span className="font-medium">{c.name}</span>
               <Button
                 variant="ghost"

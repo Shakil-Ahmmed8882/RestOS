@@ -26,7 +26,7 @@ export function CategoryCard(props: Props) {
   if (!category) return null;
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl bg-card ring-1 ring-zinc-200/60 transition-shadow hover:shadow-md dark:ring-white/[0.04]">
+    <div className="group relative overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.04] transition-shadow hover:shadow-md hover:shadow-zinc-900/[0.08] dark:shadow-black/20">
       <div className="relative w-full h-[200px] overflow-hidden">
         <BaseImage
           src={category?.image}
@@ -41,7 +41,7 @@ export function CategoryCard(props: Props) {
             variant="ghost"
             size="icon"
             onClick={() => onEdit(category)}
-            className="h-8 w-8 rounded-full bg-background/90 text-primary shadow-sm backdrop-blur hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary/50"
+            className="h-9 w-9 rounded-full bg-background/95 text-muted-foreground shadow-sm backdrop-blur hover:bg-zinc-100 hover:text-foreground dark:hover:bg-white/[0.12] focus-visible:ring-2 focus-visible:ring-primary/50"
             title="Edit category"
           >
             <Icon icon="solar:pen-2-bold" className="h-4 w-4" />
@@ -50,7 +50,7 @@ export function CategoryCard(props: Props) {
             variant="ghost"
             size="icon"
             onClick={() => onDelete(category)}
-            className="h-8 w-8 rounded-full bg-background/90 text-primary shadow-sm backdrop-blur hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary/50"
+            className="h-9 w-9 rounded-full bg-background/95 text-muted-foreground shadow-sm backdrop-blur hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-400/10 dark:hover:text-rose-300 focus-visible:ring-2 focus-visible:ring-primary/50"
             title="Delete category"
           >
             <Icon icon="solar:trash-bin-trash-bold" className="h-4 w-4" />
@@ -67,7 +67,7 @@ export function CategoryCard(props: Props) {
             {category?.description}
           </p>
         )}
-        <div className="flex items-center justify-between text-[11px] text-muted-foreground/80">
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1">
             <Icon icon="solar:calendar-linear" className="h-3.5 w-3.5" />
             {formatDate(category?.createdAt)}

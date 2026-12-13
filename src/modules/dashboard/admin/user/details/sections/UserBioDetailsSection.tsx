@@ -1,6 +1,5 @@
 "use client";
 
-import { Icon } from "@iconify/react";
 import type { TUserDetail } from "../types";
 
 type Props = {
@@ -47,7 +46,7 @@ export function UserBioDetailsSection(props: Props) {
   ];
 
   return (
-    <div className="relative flex flex-col gap-6 rounded-3xl bg-card p-6 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-8">
+    <div className="dash-card relative flex flex-col gap-6 rounded-3xl p-6 sm:p-8">
       <div className="flex items-start justify-between gap-4">
         <h3 className="text-base sm:text-lg font-semibold text-foreground">
           Bio & other details
@@ -69,36 +68,9 @@ export function UserBioDetailsSection(props: Props) {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 pt-2">
-        <div className="space-y-2">
-          <p className="text-[11px] sm:text-xs font-medium text-muted-foreground/80">
-            Availability
-          </p>
-          {isActive ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-500">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Available for Collaboration
-            </span>
-          ) : (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
-              Currently Unavailable
-            </span>
-          )}
-        </div>
-        <div className="space-y-2">
-          <p className="text-[11px] sm:text-xs font-medium text-muted-foreground/80">
-            Badges
-          </p>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-            <Icon icon="solar:medal-ribbons-star-bold" className="h-3.5 w-3.5" />
-            {isActive ? "Top Collaborator" : "New Member"}
-          </span>
-        </div>
-      </div>
-
       {tags.length > 0 && (
         <div className="space-y-2">
-          <p className="text-[11px] sm:text-xs font-medium text-muted-foreground/80">
+          <p className="text-xs font-medium text-muted-foreground">
             Tags
           </p>
           <div className="flex flex-wrap gap-2">

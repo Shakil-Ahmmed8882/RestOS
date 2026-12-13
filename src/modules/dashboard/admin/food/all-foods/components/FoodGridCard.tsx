@@ -37,18 +37,18 @@ export function FoodGridCard(props: Props) {
   const orders = food?.orders ?? 0;
 
   return (
-    <div className="group relative rounded-2xl overflow-hidden bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] shadow-[0_1px_3px_rgba(0,0,0,0.05)] transition-all hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]">
+    <div className="group relative overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.035] transition-shadow hover:shadow-md hover:shadow-zinc-900/[0.06] dark:shadow-black/12 dark:hover:shadow-black/18">
       {/* Image block */}
       <button
         type="button"
         onClick={() => router.push(`/food-details/${food?._id}`)}
-        className="relative block w-full h-44 overflow-hidden text-left"
+          className="relative block h-44 w-full overflow-hidden bg-silk text-left"
       >
         <BaseImage
           src={image}
           alt={name}
           className="h-full w-full"
-          imgClass="transition-transform duration-300 group-hover:scale-105"
+          objectFit="contain"
           sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         />
 
@@ -69,7 +69,7 @@ export function FoodGridCard(props: Props) {
             onEdit(food);
           }}
           title="Edit"
-          className="h-8 w-8 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur hover:bg-primary/10 text-primary"
+          className="h-10 w-10 rounded-full bg-white/95 text-muted-foreground shadow-sm backdrop-blur hover:bg-zinc-100 hover:text-foreground dark:bg-zinc-900/95 dark:hover:bg-white/[0.12]"
         >
           <Icon icon="solar:pen-2-bold" className="h-4 w-4" />
         </Button>
@@ -81,7 +81,7 @@ export function FoodGridCard(props: Props) {
             onDelete(food);
           }}
           title="Delete"
-          className="h-8 w-8 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur hover:bg-primary/10 text-primary"
+          className="h-10 w-10 rounded-full bg-white/95 text-muted-foreground shadow-sm backdrop-blur hover:bg-rose-50 hover:text-rose-600 dark:bg-zinc-900/95 dark:hover:bg-rose-400/10 dark:hover:text-rose-300"
         >
           <Icon icon="solar:trash-bin-trash-bold" className="h-4 w-4" />
         </Button>
@@ -106,7 +106,7 @@ export function FoodGridCard(props: Props) {
             {description}
           </p>
         )}
-        <div className="flex items-center justify-between text-[11px] text-muted-foreground/80 pt-1">
+        <div className="flex items-center justify-between pt-1 text-xs text-muted-foreground">
           <span className="line-clamp-1">{category ?? "—"}</span>
           <span className="inline-flex items-center gap-1">
             <Icon icon="solar:bag-3-linear" className="h-3 w-3" />

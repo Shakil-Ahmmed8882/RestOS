@@ -40,13 +40,6 @@ const STATUS_HEX: Record<string, string> = {
   delivered: PRIMARY,
   cancelled: "var(--muted-foreground)",
 };
-const STATUS_ICON: Record<string, string> = {
-  pending: "solar:clock-circle-bold-duotone",
-  confirmed: "solar:check-circle-bold-duotone",
-  preparing: "solar:chef-hat-bold-duotone",
-  delivered: "solar:delivery-bold-duotone",
-  cancelled: "solar:close-circle-bold-duotone",
-};
 const ROLE_HEX: Record<string, string> = { USER: PRIMARY, ADMIN: PRIMARY_80 };
 
 // Engagement uses a primary-adjacent palette
@@ -95,7 +88,7 @@ function DCard({
   className?: string;
 }) {
   return (
-    <div className={cn("overflow-hidden rounded-2xl bg-card ring-1 ring-zinc-200/60 dark:ring-white/[0.04]", className)}>{children}</div>
+    <div className={cn("overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.04] dark:shadow-black/12", className)}>{children}</div>
   );
 }
 
@@ -133,7 +126,7 @@ function ChartShell({
   return (
     <div
       className={cn(
-        "mx-3 mb-2 rounded-xl px-3 py-4",
+        "mx-3 mb-3 rounded-xl bg-zinc-50/80 px-3 py-4 dark:bg-white/[0.025]",
         className,
       )}
     >
@@ -170,7 +163,7 @@ function StatCard({
         <Icon icon={icon} className="h-5 w-5" style={{ color }} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground truncate">
+        <p className="text-xs font-medium text-muted-foreground truncate">
           {label}
         </p>
         {loading ? (
@@ -181,7 +174,7 @@ function StatCard({
           </p>
         )}
         {sub && (
-          <p className="mt-0.5 text-[10px] text-muted-foreground">{sub}</p>
+          <p className="mt-1 text-xs leading-5 text-muted-foreground">{sub}</p>
         )}
       </div>
     </DCard>
@@ -228,15 +221,17 @@ function EngagementLine({
 }
 
 function RoleDonut({ m, loading }: { m?: AnalyticsMatrix; loading: boolean }) {
-  const data: DonutSlice[] = (m?.usersByRole ?? []).map((r) => ({
-    id: r.role,
-    label: r.role === "ADMIN" ? "Admins" : "Users",
-    value: r.count,
+  const roles = new Map((m?.usersByRole ?? []).map((item) => [item.role, item.count]));
+  const roleIds = [...new Set(["USER", "ADMIN", ...roles.keys()])];
+  const data: DonutSlice[] = roleIds.map((role) => ({
+    id: role,
+    label: role === "ADMIN" ? "Admins" : role === "USER" ? "Users" : role,
+    value: roles.get(role) ?? 0,
   }));
   const styles: SliceStyleMap = Object.fromEntries(
-    (m?.usersByRole ?? []).map((r, i) => [
-      r.role,
-      { color: fallback(ROLE_HEX, r.role, i) },
+    roleIds.map((role, index) => [
+      role,
+      { color: fallback(ROLE_HEX, role, index) },
     ]),
   );
   return (
@@ -253,15 +248,17 @@ function RoleDonut({ m, loading }: { m?: AnalyticsMatrix; loading: boolean }) {
 }
 
 function EngDonut({ m, loading }: { m?: AnalyticsMatrix; loading: boolean }) {
-  const data: DonutSlice[] = (m?.engagementByType ?? []).map((e) => ({
-    id: e.type,
-    label: e.type.replace(/-/g, " "),
-    value: e.count,
+  const engagement = new Map((m?.engagementByType ?? []).map((item) => [item.type, item.count]));
+  const types = [...new Set(["view", "upvote", "downvote", "comment", "blog", "save-blog", "unsave-blog", ...engagement.keys()])];
+  const data: DonutSlice[] = types.map((type) => ({
+    id: type,
+    label: type.replace(/-/g, " "),
+    value: engagement.get(type) ?? 0,
   }));
   const styles: SliceStyleMap = Object.fromEntries(
-    (m?.engagementByType ?? []).map((e, i) => [
-      e.type,
-      { color: fallback(ENG_HEX, e.type, i) },
+    types.map((type, index) => [
+      type,
+      { color: fallback(ENG_HEX, type, index) },
     ]),
   );
   return (
@@ -293,32 +290,19 @@ function StatusBars({ m, loading }: { m?: AnalyticsMatrix; loading: boolean }) {
         ))}
       </div>
     );
-  const total = (m?.ordersByStatus ?? []).reduce((s, x) => s + (x?.revenue ?? 0), 0);
-  if (!total && !m?.ordersByStatus?.length)
-    return (
-      <p className="py-6 text-center text-sm text-muted-foreground">
-        No order data yet
-      </p>
-    );
+  const orderStatuses = new Map((m?.ordersByStatus ?? []).map((item) => [item.status, item]));
+  const statusIds = [...new Set(["pending", "confirmed", "preparing", "delivered", "cancelled", ...orderStatuses.keys()])];
+  const statusRows = statusIds.map((status) => orderStatuses.get(status) ?? { status, count: 0, revenue: 0 });
+  const total = statusRows.reduce((sum, item) => sum + (item?.revenue ?? 0), 0);
   return (
     <div className="space-y-4">
-      {(m?.ordersByStatus ?? []).map((s) => {
+      {statusRows.map((s) => {
         const pct = total > 0 ? (s.revenue / total) * 100 : 0;
         const col = STATUS_HEX[s.status] ?? PRIMARY;
         return (
           <div key={s.status} className="space-y-1.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm font-medium">
-                <div
-                  className="grid h-7 w-7 place-items-center rounded-lg"
-                  style={{ backgroundColor: `${col}18` }}
-                >
-                  <Icon
-                    icon={STATUS_ICON[s.status] ?? "solar:chart-bold-duotone"}
-                    className="h-3.5 w-3.5"
-                    style={{ color: col }}
-                  />
-                </div>
                 <span className="capitalize">{s.status}</span>
                 <span className="text-xs text-muted-foreground">
                   ({s.count} orders)
@@ -328,7 +312,7 @@ function StatusBars({ m, loading }: { m?: AnalyticsMatrix; loading: boolean }) {
                 ${s.revenue.toFixed(0)}
               </span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-silk">
               <div
                 className="h-full rounded-full"
                 style={{
@@ -570,7 +554,7 @@ export function AdminOverviewSection() {
 
 function OverviewErrorFallback({ onRetry }: { onRetry: () => void }) {
   return (
-    <div className="flex min-h-[180px] flex-col items-center justify-center gap-3 rounded-2xl bg-card px-6 py-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+    <div className="dash-card flex min-h-[180px] flex-col items-center justify-center gap-4 rounded-2xl px-6 py-8 text-center">
       <div className="grid h-11 w-11 place-items-center rounded-full bg-muted">
         <Icon icon="solar:shield-warning-bold-duotone" className="h-6 w-6 text-muted-foreground" />
       </div>

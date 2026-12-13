@@ -21,7 +21,7 @@ export function RelatedFoodsGrid(props: Props) {
         return (
           <div
             key={food._id}
-            className="bg-white dark:bg-zinc-900/50 rounded-xl overflow-hidden border border-gray-200 dark:border-zinc-800 hover:shadow-lg transition-shadow h-full flex flex-col"
+            className="flex h-full flex-col overflow-hidden rounded-xl bg-card shadow-sm shadow-zinc-900/[0.04] transition-shadow hover:shadow-md hover:shadow-zinc-900/[0.08] dark:shadow-black/20"
           >
             {/* Image - Fixed height */}
             <div className="relative h-40 bg-gray-100 dark:bg-zinc-800 flex-shrink-0">
@@ -45,7 +45,7 @@ export function RelatedFoodsGrid(props: Props) {
                 <p className="text-xs text-muted-foreground">{food.foodCategory || food.category}</p>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-zinc-800">
+              <div className="flex items-center justify-between pt-3">
                 <div>
                   <span className="font-semibold text-sm">${food.price?.toFixed(2)}</span>
                   {rating > 0 && (

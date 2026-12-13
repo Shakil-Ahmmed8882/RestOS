@@ -6,7 +6,7 @@ import { PageHeader } from "@/modules/dashboard/shared/sections/PageHeader";
 
 export function BlogCategoriesSection() {
   return (
-    <Card className="mx-auto flex max-w-2xl flex-col items-center gap-3 rounded-3xl bg-card p-8 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-12">
+    <Card className="dash-card mx-auto flex max-w-2xl flex-col items-center gap-4 rounded-3xl p-8 text-center sm:p-12">
       <span className="grid h-14 w-14 place-items-center rounded-2xl bg-primary/10">
         <Icon icon="solar:folder-2-bold-duotone" className="h-7 w-7 text-primary" />
       </span>

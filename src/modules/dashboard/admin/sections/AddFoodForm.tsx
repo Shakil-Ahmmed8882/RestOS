@@ -51,8 +51,8 @@ export function AddFoodForm({ initial, foodId }: { initial?: Partial<Form>; food
   };
 
   return (
-    <Card className="max-w-2xl rounded-3xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-7">
-      <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4">
+    <Card className="dash-card max-w-2xl rounded-3xl p-5 sm:p-7">
+      <form onSubmit={handleSubmit(onSubmit)} className="grid gap-5">
         <div className="space-y-1.5">
           <Label htmlFor="name">Name</Label>
           <BaseInput id="name" {...register("name")} />
@@ -74,7 +74,7 @@ export function AddFoodForm({ initial, foodId }: { initial?: Partial<Form>; food
             <select
               id="category"
               {...register("category")}
-              className="h-11 w-full rounded-xl bg-silk-with-hover px-3.5 text-sm text-foreground ring-1 ring-zinc-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.06]"
+              className="h-11 w-full rounded-xl border-0 bg-zinc-50 px-3.5 text-sm text-foreground shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:bg-white/[0.045]"
             >
               <option value="">Select a category</option>
               {categories.map((c) => (

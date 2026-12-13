@@ -15,13 +15,7 @@ export function StatCard(props: Props) {
   const positive = (delta ?? 0) >= 0;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
-      {/* soft primary corner glow — lifts the card off a white background
-         without resorting to a hard border or heavy shadow. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full bg-primary/10 blur-2xl"
-      />
+    <div className="dash-card relative overflow-hidden rounded-2xl p-5">
 
       <div className="relative flex items-start justify-between">
         <div className="h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -47,7 +41,7 @@ export function StatCard(props: Props) {
           </span>
         )}
       </div>
-      <p className="relative text-xs text-muted-foreground mt-5">{label}</p>
+      <p className="relative mt-5 text-sm text-muted-foreground">{label}</p>
       <p className="relative text-2xl font-bold tracking-tight text-foreground mt-1">
         {value}
       </p>

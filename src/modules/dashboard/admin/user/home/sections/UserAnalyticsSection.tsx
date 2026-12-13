@@ -19,7 +19,7 @@ function UserAnalyticsSkeleton() {
       {Array.from({ length: 4 }).map((_, i) => (
         <div
           key={i}
-          className="flex items-center gap-3 rounded-2xl bg-card px-4 py-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]"
+          className="dash-card flex items-center gap-3 rounded-2xl px-4 py-3"
         >
           <BaseSkeleton className="h-10 w-10 shrink-0 rounded-lg" />
           <div className="min-w-0 flex-1 space-y-1.5">
@@ -87,7 +87,7 @@ function UserAnalyticsContent({ response }: { response: unknown }) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 mb-6">
       {stats.map((stat) => (
-        <div key={stat.label} className="flex items-center gap-3 rounded-2xl bg-card px-4 py-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+        <div key={stat.label} className="dash-card flex items-center gap-3 rounded-2xl px-4 py-3">
           <div
             className="grid h-10 w-10 shrink-0 place-items-center rounded-lg"
             style={{
@@ -97,7 +97,7 @@ function UserAnalyticsContent({ response }: { response: unknown }) {
             <Icon icon={stat.icon} className="h-5 w-5" style={{ color: stat.color }} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground truncate">
+            <p className="text-sm font-medium text-muted-foreground truncate">
               {stat.label}
             </p>
             {isLoading ? (

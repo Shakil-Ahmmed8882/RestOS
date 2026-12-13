@@ -209,11 +209,11 @@ function AllUsersSectionInner() {
               }}
               disabled={deleting}
               title="Delete user"
-              className="h-8 w-8 hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary/50"
+              className="h-9 w-9 text-muted-foreground hover:bg-rose-500/10 hover:text-rose-600 dark:hover:bg-rose-400/10 dark:hover:text-rose-300 focus-visible:ring-2 focus-visible:ring-primary/50"
             >
               <Icon
                 icon="solar:trash-bin-trash-linear"
-                className="h-4 w-4 text-primary"
+                className="h-4 w-4"
               />
             </Button>
           </div>
@@ -252,7 +252,7 @@ function AllUsersSectionInner() {
       />
 
       {isLoadingMore && (
-        <div className="mt-3 flex items-center justify-center gap-3 rounded-xl bg-card px-4 py-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+        <div className="dash-card mt-3 flex items-center justify-center gap-3 rounded-xl px-4 py-3">
           <BaseSkeleton className="h-4 w-4 rounded-full" />
           <span className="text-xs text-muted-foreground">Loading more users...</span>
         </div>
