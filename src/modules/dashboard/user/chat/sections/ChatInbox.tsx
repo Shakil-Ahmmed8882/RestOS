@@ -76,7 +76,7 @@ export function ChatInbox({
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search conversations"
             aria-label="Search conversations"
-          className="h-10 rounded-xl bg-zinc-100/80 pl-9 pr-3 text-sm dark:bg-white/[0.055]"
+            className="h-10 rounded-xl bg-silk-with-hover pl-9 pr-3 text-sm"
           />
         </div>
       </div>
@@ -95,7 +95,7 @@ export function ChatInbox({
                 aria-label={`Open ${conversation?.title ?? "conversation"}`}
                 className={cn(
                   "flex w-full items-start gap-3 rounded-xl p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
-                      active ? "bg-zinc-100 dark:bg-white/[0.07]" : "hover:bg-zinc-50 dark:hover:bg-white/[0.04]",
+                  active ? "bg-silk-with-hover" : "hover:bg-silk-with-hover/70",
                 )}
               >
                 <FixyIcon size={40} withShadow={false} />

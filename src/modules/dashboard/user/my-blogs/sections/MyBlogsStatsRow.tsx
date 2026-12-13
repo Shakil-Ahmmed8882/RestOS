@@ -28,19 +28,19 @@ export function MyBlogsStatsRow({ blogs }: Props) {
   ];
 
   return (
-    <div className="grid grid-cols-3 gap-3">
+    <div className="grid grid-cols-3 gap-2 sm:gap-3">
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="dash-card min-h-[142px] rounded-2xl p-4 sm:p-5"
+          className="dash-card min-h-[112px] rounded-2xl p-3 sm:min-h-[142px] sm:p-5"
         >
-          <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-muted-foreground">
+          <div className="flex items-start justify-between gap-1">
+            <p className="min-w-0 text-xs font-medium leading-4 text-muted-foreground sm:text-sm">
               {stat.label}
             </p>
-            <Icon icon={stat.icon} className="h-4 w-4 text-primary" />
+            <Icon icon={stat.icon} className="h-3.5 w-3.5 shrink-0 text-primary sm:h-4 sm:w-4" />
           </div>
-          <p className="mt-5 text-2xl font-bold tabular-nums tracking-tight text-foreground">
+          <p className="mt-3 text-xl font-bold tabular-nums tracking-tight text-foreground sm:mt-5 sm:text-2xl">
             {stat.value}
           </p>
         </div>

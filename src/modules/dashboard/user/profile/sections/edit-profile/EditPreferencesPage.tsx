@@ -31,7 +31,7 @@ export function EditPreferencesPage(props: Props) {
         suggestions={CUISINE_SUGGESTIONS}
       />
 
-      <div className="h-px bg-zinc-200/60 dark:bg-white/[0.06]" />
+      <div className="h-px bg-zinc-200/30 dark:bg-white/[0.035]" />
 
       <PreferenceChipsEditor
         label="Dietary restrictions"
@@ -40,7 +40,7 @@ export function EditPreferencesPage(props: Props) {
         suggestions={DIET_SUGGESTIONS}
       />
 
-      <div className="h-px bg-zinc-200/60 dark:bg-white/[0.06]" />
+      <div className="h-px bg-zinc-200/30 dark:bg-white/[0.035]" />
 
       <PreferenceChipsEditor
         label="Preferred meal times"
@@ -50,7 +50,7 @@ export function EditPreferencesPage(props: Props) {
         freeText={false}
       />
 
-      <div className="h-px bg-zinc-200/60 dark:bg-white/[0.06]" />
+      <div className="h-px bg-zinc-200/30 dark:bg-white/[0.035]" />
 
       <PreferenceChipsEditor
         label="Favorite restaurants"
@@ -58,7 +58,7 @@ export function EditPreferencesPage(props: Props) {
         values={user?.favoriteRestaurants ?? []}
       />
 
-      <div className="h-px bg-zinc-200/60 dark:bg-white/[0.06]" />
+      <div className="h-px bg-zinc-200/30 dark:bg-white/[0.035]" />
 
       <PreferenceChipsEditor
         label="Payment methods"

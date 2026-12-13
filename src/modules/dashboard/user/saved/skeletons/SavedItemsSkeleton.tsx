@@ -2,7 +2,7 @@ import { BaseSkeleton } from "@/components/rest-os-ui/placeholder/skeletons/Base
 
 export function SavedCardSkeleton() {
   return (
-    <article className="overflow-hidden rounded-2xl bg-white ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+    <article className="overflow-hidden rounded-2xl bg-white shadow-sm shadow-zinc-900/[0.035] dark:bg-zinc-900/60 dark:shadow-black/15">
       <BaseSkeleton className="aspect-[16/10] w-full rounded-none" />
       <div className="space-y-3 p-4">
         <BaseSkeleton className="h-4 w-11/12" />
@@ -28,12 +28,12 @@ export function SavedGridSkeleton({ count = 8 }: { count?: number }) {
 
 function SavedStatCardSkeleton() {
   return (
-    <div className="rounded-2xl bg-white p-4 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+    <div className="min-h-[104px] rounded-2xl bg-white p-3 shadow-sm shadow-zinc-900/[0.035] sm:min-h-[126px] sm:p-4 dark:bg-zinc-900/60 dark:shadow-black/15">
       <div className="flex items-center justify-between">
         <BaseSkeleton className="h-3 w-16" />
         <BaseSkeleton className="h-4 w-4 rounded-full" />
       </div>
-      <BaseSkeleton className="mt-3 h-7 w-12" />
+      <BaseSkeleton className="mt-3 h-6 w-12 sm:h-7" />
     </div>
   );
 }
@@ -42,7 +42,7 @@ export function SavedItemsSkeleton() {
   return (
     <div className="space-y-5">
       {/* Stats row */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {Array.from({ length: 3 }).map((_, i) => (
           <SavedStatCardSkeleton key={i} />
         ))}

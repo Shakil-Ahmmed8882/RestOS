@@ -10,15 +10,16 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts";
-import { Icon } from "@iconify/react";
 import type { OrdersDailyPoint } from "@/modules/dashboard/user/analytics/types";
-import { fmtShortDate } from "@/modules/dashboard/user/analytics/utils/format";
+import { dailyDateRange, fmtShortDate } from "@/modules/dashboard/user/analytics/utils/format";
 
-type Props = { data: OrdersDailyPoint[] | null | undefined };
+type Props = { data: OrdersDailyPoint[] | null | undefined; days?: number };
 
-export function OrdersStackedChart({ data }: Props) {
-  const rows = data ?? [];
-  const hasData = rows.some(
+export function OrdersStackedChart({ data, days = 30 }: Props) {
+  const rows = data?.length
+    ? data
+    : dailyDateRange(days).map((date) => ({ date, pending: 0, confirmed: 0, canceled: 0, totalPrice: 0 }));
+  const hasActivity = (data ?? []).some(
     (r) => (r?.pending ?? 0) + (r?.confirmed ?? 0) + (r?.canceled ?? 0) > 0,
   );
 
@@ -32,12 +33,6 @@ export function OrdersStackedChart({ data }: Props) {
       </div>
 
       <div className="mt-4 h-64">
-        {!hasData ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground">
-            <Icon icon="solar:cart-cross-bold-duotone" className="h-8 w-8 text-primary/60" />
-            <p className="text-sm leading-5">No orders in this range yet.</p>
-          </div>
-        ) : (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={rows} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
@@ -55,6 +50,7 @@ export function OrdersStackedChart({ data }: Props) {
                 axisLine={false}
                 allowDecimals={false}
                 tick={{ fill: "var(--muted-foreground)" }}
+                domain={[0, (max: number) => Math.max(max, 1)]}
               />
               <Tooltip
                 cursor={{ fill: "color-mix(in srgb, var(--muted-foreground) 8%, transparent)" }}
@@ -74,8 +70,8 @@ export function OrdersStackedChart({ data }: Props) {
               <Bar dataKey="canceled" stackId="s" fill="hsl(var(--primary))" fillOpacity={0.2} radius={[0, 0, 2, 2]} />
             </BarChart>
           </ResponsiveContainer>
-        )}
       </div>
+      {!hasActivity && <p className="mt-2 text-center text-xs text-muted-foreground">No orders in this range yet.</p>}
     </div>
   );
 }

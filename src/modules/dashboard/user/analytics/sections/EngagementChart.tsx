@@ -10,29 +10,36 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts";
-import { Icon } from "@iconify/react";
 import type {
   BlogsDailyPoint,
   CommentsDailyPoint,
 } from "@/modules/dashboard/user/analytics/types";
-import { fmtShortDate } from "@/modules/dashboard/user/analytics/utils/format";
+import { dailyDateRange, fmtShortDate } from "@/modules/dashboard/user/analytics/utils/format";
 
 type Props = {
   blogs: BlogsDailyPoint[] | null | undefined;
   comments: CommentsDailyPoint[] | null | undefined;
+  days?: number;
 };
 
-export function EngagementChart({ blogs, comments }: Props) {
+export function EngagementChart({ blogs, comments, days = 30 }: Props) {
   const b = blogs ?? [];
   const c = comments ?? [];
-
-  const merged = b.map((row, i) => ({
-    date: row?.date ?? c[i]?.date ?? "",
-    blogs: row?.count ?? 0,
-    comments: c[i]?.count ?? 0,
-  }));
-
-  const hasData = merged.some((r) => (r.blogs ?? 0) + (r.comments ?? 0) > 0);
+  const pointsByDate = new Map<string, { date: string; blogs: number; comments: number }>();
+  b.forEach((row) => {
+    if (!row?.date) return;
+    pointsByDate.set(row.date, { date: row.date, blogs: row.count ?? 0, comments: 0 });
+  });
+  c.forEach((row) => {
+    if (!row?.date) return;
+    const point = pointsByDate.get(row.date) ?? { date: row.date, blogs: 0, comments: 0 };
+    point.comments = row.count ?? 0;
+    pointsByDate.set(row.date, point);
+  });
+  const merged = pointsByDate.size > 0
+    ? [...pointsByDate.values()].sort((left, right) => left.date.localeCompare(right.date))
+    : dailyDateRange(days).map((date) => ({ date, blogs: 0, comments: 0 }));
+  const hasActivity = merged.some((row) => row.blogs + row.comments > 0);
 
   return (
     <div className="dash-card p-4 sm:p-5">
@@ -44,14 +51,6 @@ export function EngagementChart({ blogs, comments }: Props) {
       </div>
 
       <div className="mt-4 h-64">
-        {!hasData ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground">
-            <span className="mb-1 grid h-12 w-12 place-items-center rounded-2xl bg-primary/10 text-primary">
-              <Icon icon="solar:chart-2-bold-duotone" className="h-6 w-6" />
-            </span>
-            <p className="text-sm leading-5">No engagement in this range yet.</p>
-          </div>
-        ) : (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={merged} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
@@ -69,6 +68,7 @@ export function EngagementChart({ blogs, comments }: Props) {
                 axisLine={false}
                 allowDecimals={false}
                 tick={{ fill: "var(--muted-foreground)" }}
+                domain={[0, (max: number) => Math.max(max, 1)]}
               />
               <Tooltip
                 contentStyle={{
@@ -98,8 +98,8 @@ export function EngagementChart({ blogs, comments }: Props) {
               />
             </LineChart>
           </ResponsiveContainer>
-        )}
       </div>
+      {!hasActivity && <p className="mt-2 text-center text-xs text-muted-foreground">No engagement in this range yet.</p>}
     </div>
   );
 }

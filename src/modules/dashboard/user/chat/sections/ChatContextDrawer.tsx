@@ -25,7 +25,7 @@ export function ChatContextDrawer({ conversationId, title, mobileOpen, onCloseMo
     <aside
       aria-label="Conversation context"
       className={cn(
-        "z-50 flex h-full shrink-0 flex-col bg-background/80 p-5 backdrop-blur-xl ring-1 ring-inset ring-zinc-200/60 dark:bg-[#151515]/90 dark:ring-white/[0.04] lg:w-[250px] xl:w-[290px] xl:backdrop-blur-0",
+        "z-50 flex h-full shrink-0 flex-col bg-card p-5 lg:w-[250px] xl:w-[290px]",
         mobileOpen
           ? "fixed inset-y-3 right-3 w-[min(290px,calc(100vw-24px))] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.28)] lg:static lg:z-auto lg:rounded-none lg:shadow-none"
           : "hidden lg:flex",

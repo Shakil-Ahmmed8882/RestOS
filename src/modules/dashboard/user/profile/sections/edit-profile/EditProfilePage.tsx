@@ -55,7 +55,7 @@ export function EditProfilePage(props: Props) {
             <img
               src={photoPreview}
               alt="Preview"
-              className="size-16 rounded-full object-cover ring-4 ring-white dark:ring-zinc-900"
+              className="size-16 rounded-full object-cover ring-1 ring-zinc-900/[0.035] dark:ring-white/[0.06]"
             />
           ) : (
             <BaseAvatar
@@ -143,7 +143,7 @@ export function EditProfilePage(props: Props) {
       <button
         type="button"
         onClick={() => goTo("preferences")}
-        className="w-full rounded-xl bg-silk-with-hover px-3.5 py-2.5 flex items-center justify-between hover:bg-primary/5 transition-colors cursor-pointer"
+        className="w-full rounded-xl bg-silk-with-hover px-3.5 py-2.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
       >
         <div className="flex items-center gap-2.5 text-left">
           <span className="size-8 rounded-lg bg-primary/10 inline-flex items-center justify-center text-primary">
@@ -165,9 +165,9 @@ export function EditProfilePage(props: Props) {
         </ShowIf>
         <div className="ml-auto flex items-center gap-2">
           <BaseButton
-            intent="ghost"
+            intent="secondary"
             size="sm"
-            className="rounded-full px-4"
+            className="rounded-full bg-silk-with-hover px-4 text-foreground hover:bg-zinc-100 dark:hover:bg-white/[0.08]"
             type="button"
             onClick={onClose}
           >

@@ -40,6 +40,7 @@ export function OrdersTabs(props: Props) {
           <button
             key={t.key}
             type="button"
+            aria-pressed={active}
             onClick={() => handleTabChange(t.key)}
             className={cn(
               "relative inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:rounded-full after:transition-colors",

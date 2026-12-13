@@ -107,4 +107,3 @@ export const CHAT_SUGGESTIONS = [
   { label: "Explore recipes", href: "/recipe" },
 ] as const;
 
-export const CHAT_ROUTE = "/user/dashboard/chat";

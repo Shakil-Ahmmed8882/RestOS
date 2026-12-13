@@ -54,7 +54,7 @@ function TableRowSkeleton() {
   return (
     <>
       {Array.from({ length: 5 }).map((_, i) => (
-      <tr key={i} className="border-b border-zinc-950/[0.045] dark:border-white/[0.035]">
+      <tr key={i} className="border-b border-zinc-950/[0.035] dark:border-white/[0.025]">
           <td className="px-5 py-4">
             <div className="flex items-center gap-3">
               <Skeleton className="h-10 w-10 shrink-0 rounded-xl" />
@@ -122,7 +122,7 @@ function OrderRow({ row, onPay, paying, payingId }: OrderRowProps) {
   const isThisRowPaying = paying && payingId === row._id;
 
   return (
-    <tr className="group border-b border-zinc-950/[0.045] transition-colors hover:bg-zinc-950/[0.02] dark:border-white/[0.035] dark:hover:bg-white/[0.025]">
+    <tr className="group border-b border-zinc-950/[0.035] transition-colors hover:bg-zinc-950/[0.02] dark:border-white/[0.025] dark:hover:bg-white/[0.025]">
       {/* Food */}
       <td className="px-5 py-4">
         <div className="flex items-center gap-3">
@@ -167,7 +167,7 @@ function OrderRow({ row, onPay, paying, payingId }: OrderRowProps) {
             variant="ghost"
             disabled={isThisRowPaying}
             onClick={() => onPay(row._id)}
-            className="h-7 gap-1.5 px-2.5 text-xs text-primary hover:bg-primary/10 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50"
+            className="h-8 gap-1.5 rounded-lg bg-silk-with-hover px-2.5 text-xs text-foreground hover:bg-zinc-100 hover:text-primary dark:hover:bg-white/[0.08] focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <ShowIf
               condition={isThisRowPaying}
@@ -187,7 +187,7 @@ function OrderRow({ row, onPay, paying, payingId }: OrderRowProps) {
             asChild
             size="sm"
             variant="ghost"
-            className="h-7 gap-1.5 px-2.5 text-xs text-muted-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50"
+            className="h-8 gap-1.5 rounded-lg bg-silk-with-hover px-2.5 text-xs text-foreground hover:bg-zinc-100 hover:text-primary dark:hover:bg-white/[0.08] focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <Link href={`/food-details/${foodId}`}>
               <Icon icon="solar:restart-bold-duotone" className="h-3.5 w-3.5" />
@@ -237,10 +237,10 @@ export function OrdersTable(props: Props) {
 
   return (
     <div className="overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.04] dark:shadow-black/20">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] text-sm">
+      <div className="overflow-x-auto" role="region" aria-label="Orders table" tabIndex={0}>
+        <table className="w-full min-w-[720px] text-sm" aria-label="Orders">
           <thead>
-            <tr className="border-b border-zinc-950/[0.045] bg-zinc-50/80 dark:border-white/[0.035] dark:bg-white/[0.025]">
+            <tr className="border-b border-zinc-950/[0.035] bg-zinc-50/80 dark:border-white/[0.025] dark:bg-white/[0.025]">
               {["Food", "Qty", "Unit price", "Total", "Status", "Payment", "Placed", ""].map((h) => (
                 <th
                   key={h}

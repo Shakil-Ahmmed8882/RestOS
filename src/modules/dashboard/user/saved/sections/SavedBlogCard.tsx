@@ -17,11 +17,12 @@ export function SavedBlogCard({ row }: Props) {
   return (
     <article className="group overflow-hidden rounded-2xl bg-card shadow-sm shadow-zinc-900/[0.035] transition-shadow hover:shadow-md hover:shadow-zinc-900/[0.08] dark:shadow-black/20 dark:hover:shadow-black/30">
       <Link href={`/blogs/${b._id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60">
-        <div className="relative h-36 w-full overflow-hidden bg-muted">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
           <BaseImage
             src={b?.image ?? ""}
             alt={b?.title ?? "Saved blog"}
-            className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-full w-full"
+            objectFit="contain"
           />
           <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-zinc-800 shadow-sm backdrop-blur dark:bg-zinc-900/90 dark:text-zinc-100">
             <Icon icon="solar:document-text-bold" className="h-3 w-3" />

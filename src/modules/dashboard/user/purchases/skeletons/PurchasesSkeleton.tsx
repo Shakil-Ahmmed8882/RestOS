@@ -7,14 +7,14 @@ export function PurchasesSkeleton() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="rounded-2xl bg-white p-4 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]"
+            className="rounded-2xl bg-white p-4 shadow-sm shadow-zinc-900/[0.035] dark:bg-zinc-900/60 dark:shadow-black/15"
           >
             <BaseSkeleton className="h-3 w-16" />
             <BaseSkeleton className="mt-3 h-6 w-20" />
           </div>
         ))}
       </div>
-      <div className="space-y-2 rounded-2xl bg-white p-3 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]">
+      <div className="space-y-2 rounded-2xl bg-white p-3 shadow-sm shadow-zinc-900/[0.035] dark:bg-zinc-900/60 dark:shadow-black/15">
         {Array.from({ length: 5 }).map((_, i) => (
           <div key={i} className="flex items-center gap-4 rounded-xl px-3 py-3">
             <BaseSkeleton className="h-10 w-10 rounded-full" />

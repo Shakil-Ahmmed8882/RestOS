@@ -110,6 +110,8 @@ export function PurchasesList(props: Props) {
   return (
     <>
     {rows.length === 0 && allRows.length === 0 && !hasMore ? <EmptyState filter={filter} /> : null}
+    {rows.length > 0 || allRows.length > 0 ? (
+    <div className="space-y-3 rounded-2xl bg-card p-3 shadow-sm shadow-zinc-900/[0.025] dark:shadow-black/10">
     <ul className="space-y-2">
       {rows.map((row) => {
         if (!row?._id) return null;
@@ -125,8 +127,9 @@ export function PurchasesList(props: Props) {
         return (
           <li
             key={row._id}
-            className="group flex items-center gap-4 rounded-2xl bg-card px-4 py-4 shadow-sm shadow-zinc-900/[0.035] transition-colors hover:bg-zinc-50 dark:bg-zinc-900/80 dark:shadow-black/15 dark:hover:bg-zinc-900"
+            className="group flex flex-col gap-3 rounded-xl bg-zinc-50/70 px-4 py-4 transition-colors hover:bg-zinc-100/80 dark:bg-white/[0.035] dark:hover:bg-white/[0.055] sm:flex-row sm:items-center sm:gap-4"
           >
+            <div className="flex min-w-0 items-start gap-3 sm:flex-1 sm:items-center">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-silk-with-hover text-primary">
               <Icon icon={styles.icon} className="h-5 w-5" />
             </div>
@@ -146,8 +149,10 @@ export function PurchasesList(props: Props) {
                 <span>{formatDate(row?.createdAt)}</span>
               </p>
             </div>
+            </div>
 
-            <div className="text-right">
+            <div className="flex items-center justify-between gap-3 pl-[52px] sm:justify-end sm:pl-0">
+            <div className="text-left sm:text-right">
               <p className="text-sm font-semibold tabular-nums text-foreground">
                 ৳{amount.toFixed(2)}
               </p>
@@ -160,7 +165,7 @@ export function PurchasesList(props: Props) {
                 variant="ghost"
                 disabled={paying}
                 onClick={() => resumePayment(orderId)}
-                className="ml-2 text-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50"
+                className="bg-silk-with-hover text-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50"
               >
                 <Icon icon="solar:play-circle-bold-duotone" className="mr-1 h-4 w-4" />
                 Resume
@@ -168,21 +173,24 @@ export function PurchasesList(props: Props) {
             </ShowIf>
 
             <ShowIf condition={row?.status === "completed" && !!orderId}>
-              <Button asChild size="sm" variant="ghost" className="ml-2 text-muted-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50">
+              <Button asChild size="sm" variant="ghost" className="bg-silk-with-hover text-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/50">
                 <Link href={`/food-details/${orderId}`}>
                   <Icon icon="solar:arrow-right-up-linear" className="mr-1 h-4 w-4" />
                   Reorder
                 </Link>
               </Button>
             </ShowIf>
+            </div>
           </li>
         );
       })}
     </ul>
-    {rows.length === 0 && allRows.length > 0 ? <p className="py-5 text-center text-sm text-muted-foreground">No payments match this filter yet.</p> : null}
+    {rows.length === 0 && allRows.length > 0 ? <p className="rounded-xl bg-zinc-50/70 px-4 py-5 text-center text-sm text-muted-foreground dark:bg-white/[0.035]">No payments match this filter yet.</p> : null}
     <div ref={loadMoreRef} className="py-4 text-center text-xs text-muted-foreground" aria-live="polite">
       {isFetching && allRows.length > 0 ? "Loading more payments…" : hasMore ? "Scroll to load more" : allRows.length > 0 ? `All ${meta?.total ?? allRows.length} payments loaded` : null}
     </div>
+    </div>
+    ) : null}
     </>
   );
 }
@@ -207,7 +215,7 @@ function EmptyState({ filter }: { filter: string }) {
   const c = copy[filter] ?? copy.completed;
 
   return (
-    <div className="dash-card flex flex-col items-center gap-4 rounded-2xl py-14 text-center">
+    <div className="dash-card flex flex-col items-center gap-4 rounded-2xl px-5 py-12 text-center sm:py-14">
       <Icon icon="solar:wallet-money-bold-duotone" className="h-12 w-12 text-muted-foreground/70" />
       <div className="space-y-1">
         <h3 className="text-base font-semibold text-foreground">{c.title}</h3>

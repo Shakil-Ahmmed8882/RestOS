@@ -12,7 +12,6 @@ export const USER_NAV: DashboardNavGroup[] = [
     items: [
       { label: "Orders", href: "/user/dashboard/orderlist", icon: "solar:bag-3-linear" },
       { label: "Purchases", href: "/user/dashboard/purchasedList", icon: "solar:bag-check-linear" },
-      { label: "Chat", href: "/user/dashboard/chat", icon: "solar:chat-round-dots-linear", unreadBadge: true },
     ],
   },
   {

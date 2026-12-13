@@ -57,14 +57,14 @@ export function PreferenceChipsEditor(props: Props) {
           {values.map((v) => (
             <span
               key={v}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 text-primary px-3 py-1 text-xs font-medium"
+              className="inline-flex items-center gap-1.5 rounded-full bg-silk-with-hover px-3 py-1 text-xs font-medium text-foreground"
             >
               {v}
               <button
                 type="button"
                 onClick={() => handleRemove(v)}
                 disabled={isPending}
-                className="hover:text-primary/70 transition-colors disabled:opacity-50"
+                className="text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
                 aria-label={`Remove ${v}`}
               >
                 <Icon icon="solar:close-circle-bold" className="size-3.5" />
@@ -82,7 +82,7 @@ export function PreferenceChipsEditor(props: Props) {
               type="button"
               onClick={() => handleAdd(s)}
               disabled={isPending}
-              className="inline-flex items-center gap-1 rounded-full bg-silk-with-hover px-3 py-1 text-xs font-medium text-foreground/80 hover:bg-primary/5 hover:text-primary transition-colors disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full bg-silk-with-hover px-3 py-1 text-xs font-medium text-foreground/80 transition-colors hover:bg-zinc-100 hover:text-foreground dark:hover:bg-white/[0.08] disabled:opacity-50 cursor-pointer"
             >
               <Icon icon="solar:add-circle-linear" className="size-3.5" />
               {s}
@@ -108,9 +108,9 @@ export function PreferenceChipsEditor(props: Props) {
           />
           <BaseButton
             type="button"
-            intent="primary-light"
+            intent="secondary"
             size="sm"
-            className="rounded-xl shrink-0"
+            className="shrink-0 rounded-xl bg-silk-with-hover text-foreground hover:bg-zinc-100 dark:hover:bg-white/[0.08]"
             isLoading={isPending}
             onClick={() => handleAdd(draft)}
           >

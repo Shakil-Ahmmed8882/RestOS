@@ -8,7 +8,7 @@ export function OrdersSkeleton() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="rounded-2xl bg-white p-4 ring-1 ring-zinc-200/60 dark:bg-zinc-900/60 dark:ring-white/[0.04]"
+            className="rounded-2xl bg-white p-4 shadow-sm shadow-zinc-900/[0.035] dark:bg-zinc-900/60 dark:shadow-black/15"
           >
             <div className="flex items-center justify-between">
               <BaseSkeleton className="h-2.5 w-16" />
@@ -34,7 +34,7 @@ export function OrdersSkeleton() {
       </div>
 
       {/* Table rows */}
-      <div className="overflow-hidden rounded-2xl ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+      <div className="overflow-hidden rounded-2xl shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15">
         <div className="border-b border-zinc-100 bg-zinc-50 px-5 py-3 dark:border-white/[0.04] dark:bg-zinc-900/40">
           <div className="flex gap-6">
             {[160, 40, 80, 80, 70, 70, 80].map((w, i) => (

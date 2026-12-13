@@ -11,29 +11,27 @@ import {
   Area,
   AreaChart,
 } from "recharts";
-import { Icon } from "@iconify/react";
 import type { SpendDailyPoint } from "@/modules/dashboard/user/analytics/types";
-import { fmtBDT, fmtShortDate } from "@/modules/dashboard/user/analytics/utils/format";
+import { dailyDateRange, fmtBDT, fmtShortDate } from "@/modules/dashboard/user/analytics/utils/format";
 
-type Props = { data: SpendDailyPoint[] | null | undefined };
+type Props = { data: SpendDailyPoint[] | null | undefined; days?: number };
 
-export function SpendLineChart({ data }: Props) {
-  const rows = data ?? [];
-  const hasData = rows.some((r) => (r?.amount ?? 0) > 0);
+export function SpendLineChart({ data, days = 30 }: Props) {
+  const rows = data?.length
+    ? data
+    : dailyDateRange(days).map((date) => ({ date, amount: 0, count: 0 }));
+  const hasActivity = (data ?? []).some((row) => (row?.amount ?? 0) > 0);
 
   return (
     <div className="dash-card p-4 sm:p-5">
       <div className="flex items-center justify-between">
         <div className="space-y-1.5">
           <h3 className="text-base font-semibold leading-5 text-foreground">Spending</h3>
-          <p className="text-sm leading-5 text-muted-foreground">Last {rows.length} days</p>
+          <p className="text-sm leading-5 text-muted-foreground">Last {days} days</p>
         </div>
       </div>
 
       <div className="mt-4 h-64 text-primary">
-        {!hasData ? (
-          <EmptyChart message="No spending in this range yet." icon="solar:wallet-money-bold-duotone" />
-        ) : (
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={rows} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <defs>
@@ -56,6 +54,7 @@ export function SpendLineChart({ data }: Props) {
                 tickLine={false}
                 axisLine={false}
                 tick={{ fill: "var(--muted-foreground)" }}
+                domain={[0, (max: number) => Math.max(max, 1)]}
                 tickFormatter={(v) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))}
               />
               <Tooltip
@@ -81,17 +80,8 @@ export function SpendLineChart({ data }: Props) {
               <Line type="monotone" dataKey="amount" stroke="currentColor" strokeWidth={2} dot={false} />
             </AreaChart>
           </ResponsiveContainer>
-        )}
       </div>
-    </div>
-  );
-}
-
-function EmptyChart({ message, icon }: { message: string; icon: string }) {
-  return (
-    <div className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground">
-      <Icon icon={icon} className="h-8 w-8 text-primary/60" />
-            <p className="text-sm leading-5">{message}</p>
+      {!hasActivity && <p className="mt-2 text-center text-xs text-muted-foreground">No spending in this range yet.</p>}
     </div>
   );
 }

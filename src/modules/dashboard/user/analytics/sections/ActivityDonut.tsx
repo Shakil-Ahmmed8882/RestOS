@@ -1,20 +1,22 @@
 "use client";
 
-import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from "recharts";
-import { Icon } from "@iconify/react";
+import { Cell, Legend, Label, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import type { UserAnalyticsTotals } from "@/modules/dashboard/user/analytics/types";
 
 type Props = { activity: UserAnalyticsTotals["activity"] | null | undefined };
 
 export function ActivityDonut({ activity }: Props) {
-  const a = activity;
   const slices = [
-    { name: "Comments", value: a?.commentsWritten ?? 0, fill: "hsl(var(--primary))" },
-    { name: "Replies", value: a?.repliesWritten ?? 0, fill: "hsl(var(--primary) / 0.7)" },
-    { name: "Upvotes", value: a?.votesCast?.upvote ?? 0, fill: "hsl(var(--primary) / 0.7)" },
-    { name: "Downvotes", value: a?.votesCast?.downvote ?? 0, fill: "hsl(var(--primary) / 0.35)" },
-    { name: "Saves", value: a?.savedBlogs ?? 0, fill: "hsl(var(--primary) / 0.5)" },
-  ].filter((s) => s.value > 0);
+    { name: "Comments", value: activity?.commentsWritten ?? 0, fill: "hsl(var(--primary))" },
+    { name: "Replies", value: activity?.repliesWritten ?? 0, fill: "hsl(var(--primary) / 0.7)" },
+    { name: "Upvotes", value: activity?.votesCast?.upvote ?? 0, fill: "hsl(var(--primary) / 0.7)" },
+    { name: "Downvotes", value: activity?.votesCast?.downvote ?? 0, fill: "hsl(var(--primary) / 0.35)" },
+    { name: "Saves", value: activity?.savedBlogs ?? 0, fill: "hsl(var(--primary) / 0.5)" },
+  ].filter((slice) => slice.value > 0);
+  const hasActivity = slices.length > 0;
+  const chartSlices = hasActivity
+    ? slices
+    : [{ name: "Activity", value: 1, fill: "color-mix(in srgb, var(--muted-foreground) 24%, var(--card))" }];
 
   return (
     <div className="dash-card min-h-[292px] p-4 sm:p-5">
@@ -22,44 +24,43 @@ export function ActivityDonut({ activity }: Props) {
         <h3 className="text-base font-semibold leading-5 text-foreground">Your activity</h3>
       </div>
 
-      <div className="mt-4 h-64">
-        {slices.length === 0 ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground">
-            <Icon icon="solar:chat-square-bold-duotone" className="h-8 w-8 text-primary/60" />
-            <p className="text-sm leading-5">No activity yet. Comment, vote, or save a blog.</p>
-          </div>
-        ) : (
-          <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
-              <Pie
-                data={slices}
-                dataKey="value"
-                nameKey="name"
-                innerRadius={50}
-                outerRadius={80}
-                paddingAngle={2}
-                stroke="none"
-              >
-                {slices.map((s) => (
-                  <Cell className="dark:!text-white" key={s.name} fill={s.fill} />
-                ))}
-              </Pie>
-              <Tooltip
-                contentStyle={{
-                  background: "var(--background)",
-                  border: "1px solid var(--border)",
-                  borderRadius: 8,
-                  fontSize: 12,
-                  color: "var(--foreground)",
-                }}
-                labelStyle={{ color: "var(--foreground)" }}
-                itemStyle={{ color: "var(--foreground)" }}
-              />
-              <Legend wrapperStyle={{ color: "var(--muted-foreground)", fontSize: 12 }} />
-            </PieChart>
-          </ResponsiveContainer>
-        )}
+      <div role="img" aria-label={hasActivity ? "Activity by type" : "Activity chart showing zero values"} className="mt-4 h-64">
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Pie
+              data={chartSlices}
+              dataKey="value"
+              nameKey="name"
+              innerRadius={50}
+              outerRadius={80}
+              paddingAngle={hasActivity ? 2 : 0}
+              stroke="none"
+            >
+              {chartSlices.map((slice) => (
+                <Cell key={slice.name} fill={slice.fill} />
+              ))}
+              {!hasActivity && <Label position="center" value="0" fill="var(--muted-foreground)" />}
+            </Pie>
+            {hasActivity ? (
+              <>
+                <Tooltip
+                  contentStyle={{
+                    background: "var(--card)",
+                    border: "1px solid color-mix(in srgb, var(--muted-foreground) 14%, var(--card))",
+                    borderRadius: 10,
+                    fontSize: 12,
+                    color: "var(--foreground)",
+                  }}
+                  labelStyle={{ color: "var(--foreground)" }}
+                  itemStyle={{ color: "var(--foreground)" }}
+                />
+                <Legend wrapperStyle={{ color: "var(--muted-foreground)", fontSize: 12 }} />
+              </>
+            ) : null}
+          </PieChart>
+        </ResponsiveContainer>
       </div>
+      {!hasActivity && <p className="text-center text-xs text-muted-foreground">No activity in this period.</p>}
     </div>
   );
 }

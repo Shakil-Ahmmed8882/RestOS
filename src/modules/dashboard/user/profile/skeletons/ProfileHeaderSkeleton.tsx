@@ -36,7 +36,7 @@ export function ProfileHeaderSkeleton() {
 
         {/* Tabs panel */}
         <div className="rounded-2xl bg-white dark:bg-zinc-900/60 shadow-sm shadow-zinc-900/[0.035] dark:shadow-black/15 p-4 sm:p-5">
-          <div className="flex gap-3 border-b border-zinc-200/60 pb-3">
+          <div className="flex gap-3 border-b border-zinc-950/[0.045] pb-3 dark:border-white/[0.035]">
             {Array.from({ length: 4 }).map((_, i) => (
               <BaseSkeleton key={i} className="h-7 w-24 rounded-md" />
             ))}

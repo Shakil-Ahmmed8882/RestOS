@@ -37,12 +37,12 @@ export function ProfileTabsStrip(props: Props) {
             <button
               key={tab.id}
               type="button"
+              aria-pressed={isActive}
               onClick={() => onChange(tab.id)}
               className={cn(
                 "relative inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-4",
                 isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
               )}
-              aria-current={isActive ? "page" : undefined}
             >
               <Icon
                 icon={tab.icon}
@@ -52,7 +52,7 @@ export function ProfileTabsStrip(props: Props) {
               <span
                 className={cn(
                   "inline-flex items-center justify-center rounded-full px-1.5 min-w-[20px] h-5 text-[11px] font-semibold tabular-nums",
-                  isActive ? "bg-primary/10 text-primary" : "bg-silk-with-hover text-muted-foreground",
+                  isActive ? "bg-silk-with-hover text-primary" : "bg-silk-with-hover text-muted-foreground",
                 )}
               >
                 {countFor(tab.id, stats)}

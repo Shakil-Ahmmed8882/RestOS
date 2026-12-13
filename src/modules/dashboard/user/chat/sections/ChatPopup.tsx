@@ -52,7 +52,7 @@ export function ChatPopup() {
         <section
           role="dialog"
           aria-label="RestOS help chat"
-          className="fixed inset-x-0 bottom-0 z-40 flex h-[min(88dvh,560px)] flex-col overflow-hidden rounded-t-3xl bg-white/90 text-foreground shadow-[0_12px_50px_hsl(var(--primary)/0.14),0_2px_16px_rgba(0,0,0,0.18)] ring-1 ring-zinc-200/60 backdrop-blur-2xl dark:bg-[#1a1a1a]/75 dark:ring-white/[0.04] sm:bottom-24 sm:left-auto sm:right-7 sm:h-[min(560px,calc(100dvh-120px))] sm:w-[380px] sm:rounded-[18px]"
+          className="fixed inset-x-0 bottom-0 z-40 flex h-[min(88dvh,560px)] flex-col overflow-hidden rounded-t-3xl bg-card text-foreground shadow-[0_12px_44px_rgba(0,0,0,0.16)] sm:bottom-24 sm:left-auto sm:right-7 sm:h-[min(560px,calc(100dvh-120px))] sm:w-[380px] sm:rounded-[18px]"
         >
           <header className="flex items-center gap-3 px-4 py-3.5">
             <FixyIcon size={42} withShadow={false} />
@@ -89,7 +89,7 @@ export function ChatPopup() {
           />
 
           <footer className="mt-auto space-y-2.5 px-3 pt-2 pb-[72px] sm:px-4 sm:pb-0">
-            <div className="flex h-9 items-center gap-2 rounded-full bg-silk px-3.5 text-xs text-foreground ring-1 ring-inset ring-zinc-200/40 dark:ring-white/[0.04]">
+            <div className="flex h-9 items-center gap-2 rounded-full bg-silk-with-hover px-3.5 text-sm text-foreground">
               <span className="font-mono text-[9px] tracking-[0.12em] text-muted-foreground">CONTEXT</span>
               <span className="min-w-0 flex-1 truncate font-medium">{activeConversation?.title ?? "Order list"}</span>
               <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">Help</span>

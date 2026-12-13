@@ -21,12 +21,12 @@ export function ProfileHeaderSection(props: Props) {
   return (
     <section className="flex flex-col sm:flex-row gap-5 sm:gap-6 items-start">
       {/* Avatar — left aligned, primary-ringed */}
-      <div className="relative shrink-0 mx-auto sm:mx-0">
+      <div className="relative mx-0 shrink-0">
         <BaseAvatar
           src={withCacheBust(user?.photo, user?.updatedAt)}
           name={user?.name}
           size="xl"
-          className="!size-24 shadow-sm ring-4 ring-card"
+          className="!size-24 shadow-sm ring-1 ring-zinc-900/[0.035] dark:ring-white/[0.06]"
         />
         <ShowIf condition={isAdmin}>
           <span className="absolute -bottom-0.5 -right-0.5 inline-flex size-6 items-center justify-center rounded-full bg-primary text-white shadow-sm ring-2 ring-white dark:ring-zinc-900">
@@ -142,7 +142,7 @@ function SocialPills({ socialMedia }: { socialMedia?: ProfileSocial }) {
           href={normalizeUrl(l.value!)}
           target="_blank"
           rel="noreferrer noopener"
-          className="inline-flex size-6 items-center justify-center rounded-full text-primary/80 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+          className="inline-flex size-6 items-center justify-center rounded-full text-primary/80 transition-colors hover:bg-silk-with-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           aria-label={l.key}
         >
           <Icon icon={l.icon} className="size-3.5" />

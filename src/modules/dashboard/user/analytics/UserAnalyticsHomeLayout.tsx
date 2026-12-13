@@ -45,13 +45,14 @@ export function UserAnalyticsHomeLayout() {
             <TopBlogsTable rows={data?.top?.blogs} />
           </section>
           <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <SpendLineChart data={data?.series?.spendDaily} />
-            <OrdersStackedChart data={data?.series?.ordersDaily} />
+            <SpendLineChart data={data?.series?.spendDaily} days={a.days} />
+            <OrdersStackedChart data={data?.series?.ordersDaily} days={a.days} />
           </section>
           <section className="grid grid-cols-1 gap-4">
             <EngagementChart
               blogs={data?.series?.blogsDaily}
               comments={data?.series?.commentsDaily}
+              days={a.days}
             />
           </section>
         </div>

@@ -40,7 +40,7 @@ export function ChatComposer({
         aria-label="Write a message to Fixy"
         autoComplete="off"
         disabled={isTyping}
-        className="h-12 min-w-0 rounded-full bg-zinc-100/80 px-4 text-sm dark:bg-white/[0.055]"
+        className="h-12 min-w-0 rounded-full bg-silk-with-hover px-4 text-sm"
       />
       <button
         type="submit"

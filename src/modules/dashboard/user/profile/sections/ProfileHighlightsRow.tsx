@@ -84,9 +84,9 @@ const BUCKET_LABEL: Record<Bucket, string> = {
 // CLAUDE.md rule: primary is the only accent. Buckets differentiate via
 // emoji + label, not hue.
 const BUCKET_STYLE: Record<Bucket, string> = {
-  cuisine: "bg-primary/10 ring-primary/15",
-  diet: "bg-primary/5 ring-primary/10",
-  meal: "bg-silk-with-hover ring-zinc-200/40 dark:ring-white/[0.04]",
+  cuisine: "bg-silk-with-hover",
+  diet: "bg-silk-with-hover",
+  meal: "bg-silk-with-hover",
 };
 
 function pickEmoji(value: string, bucket: Bucket): string {
@@ -160,7 +160,7 @@ function HighlightCircle({ item }: { item: HighlightItem }) {
       title={`${BUCKET_LABEL[item.bucket]} · ${item.label}`}
     >
       <div
-        className={`size-14 rounded-full ${BUCKET_STYLE[item.bucket]} ring-2 flex items-center justify-center text-2xl leading-none`}
+        className={`size-14 rounded-full ${BUCKET_STYLE[item.bucket]} flex items-center justify-center text-2xl leading-none`}
       >
         <span className="block translate-y-px">{item.emoji}</span>
       </div>
@@ -191,7 +191,7 @@ function EmptyHighlights({ onAdd }: { onAdd: () => void }) {
     <button
       type="button"
       onClick={onAdd}
-      className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-silk-with-hover px-3 py-4 text-center transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+      className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-silk-with-hover px-3 py-4 text-center transition-colors hover:bg-zinc-100 dark:hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
     >
       <Icon
         icon="solar:add-circle-linear"
