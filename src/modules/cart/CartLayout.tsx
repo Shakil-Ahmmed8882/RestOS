@@ -14,8 +14,10 @@ export function CartLayout() {
 
   return (
     <Container className="py-10">
-      <h1 className="mb-2 text-3xl font-bold tracking-tight">Your cart</h1>
-      <p className="mb-8 text-sm text-muted-foreground">{items.length} item{items.length === 1 ? "" : "s"}</p>
+      <header className="mb-8 rounded-3xl bg-card px-6 py-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+        <h1 className="text-3xl font-bold tracking-tight">Your cart</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{items.length} item{items.length === 1 ? "" : "s"}</p>
+      </header>
 
       <ShowIf
         condition={items.length > 0}

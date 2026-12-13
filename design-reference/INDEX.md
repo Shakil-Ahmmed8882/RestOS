@@ -21,7 +21,8 @@ All older images below are reference mock sheets created from mounted component/
 
 | Screen | Sheet | Variants |
 |---|---|---|
-| Home `/` | [home-composition](lab/home-composition/sheet-r1.png) | Editorial browse; Split discovery; Feature first; Quiet catalogue; Magazine rail; Bento menu; Search led; Compact market; Airy showcase; Two column flow |
+| Home `/` and `/food` | [home-discovery](home/home-discovery/contact-sheet.html) | Balanced discovery; Open market; Journal to table; Featured menu; Quiet catalogue; Food first gallery |
+| Home `/` | [home-composition archive](lab/home-composition/sheet-r1.png) | Earlier placeholder layouts, superseded by the six full-page home variations |
 | Home `/` | [home-blog-cta](lab/home-blog-cta/sheet-r1.png) | Editorial rail; Feature and list; Quiet shelf |
 | Food listing `/food` | [food-listing-composition](lab/food-listing-composition/sheet-r1.png) | Sidebar catalogue; Top filter deck; Search side panel; Editorial menu; Compact controls; Results focus; Blog rail browse; Roomy filter flow; Two column menu; Mobile drawer first |
 | Food listing `/food` | [food-listing-controls](lab/food-listing-controls/sheet-r2.png) | Search and sort; Quick chip row; Accordion rail; Full filter desk; Single line controls; Progressive panel; Mobile ready stack; Split filter groups; Filter summary bar; Grouped filter sheet |
@@ -36,7 +37,7 @@ All older images below are reference mock sheets created from mounted component/
 
 ### Sheet counts
 
-- Home: 2 sheets.
+- Home: 3 sheets, including the six page-level home alternatives.
 - Food listing: 3 page sections plus 1 shared food card sheet.
 - Blog listing: 3 page sections plus 1 shared blog card sheet.
 - Shared public chrome: 2 sheets.
@@ -154,11 +155,12 @@ The /admin/dashboard/foods summary source hard-codes Categories as 10+ beside us
 | FAQ `/faq` | [faq-composition](lab/faq-composition/sheet-r1.png) | Centered accordion; Help rail and grid; Two-column question list; Compact support rail; Open question rows; Two-column calm panels; Header above grid; Single-column list; Intro beside question grid; Soft accordion groups |
 | Payment callback `/payment-success`, `/payment-failed`, `/payment-cancelled` | [payment-callback-states](lab/payment-callback-states/sheet-r1.png) | Three state rows; Two-column state cards; Triptych cards; Status-led compact rows; Soft outcome panels; Inline status ledger; Icon-led result cards; Compact three columns; Elevated status cards; Single-column status list |
 | Payment result `/payments/success`, `/payments/error` | [payment-result-pages](lab/payment-result-pages/sheet-r1.png) | Success centered card; Failed retry card; Cancelled status card; Success with metadata rail; Failure with status tiles; Cancellation with clear actions; Success compact panel; Failed split result; Cancellation quiet layout; Result with side metadata |
-| Reset password `/reset-password` | [reset-password](lab/reset-password/sheet-r1.png) | Form with success state; Stacked responsive states; Two-column recovery card |
-| Auth modal sign in | [auth-sign-in-modal](lab/auth-sign-in-modal/sheet-r1.png) | Split visual panel; Centered compact dialog; Form with role rail |
-| Auth modal create account | [auth-sign-up-modal](lab/auth-sign-up-modal/sheet-r2.png) | Split photo and form; Compact centered form; Actions on lower rail; Visual panel and form; Narrow visual rail; Three-column quick layout; Balanced modal split; Single-column mobile form; Two-column account form; Mobile modal with stacked fields |
-| Auth modal forgot password | [auth-forgot-modal](lab/auth-forgot-modal/sheet-r1.png) | Centered reset dialog; Split guidance and form; Compact action panel |
-| Auth modal reset-link success | [auth-reset-success-modal](lab/auth-reset-success-modal/sheet-r1.png) | Centered confirmation; Guidance rail beside message; Compact success banner |
+| Reset password `/reset-password` | [reset-password](auth/reset-password/contact-sheet.html) | Quiet reset; Fresh start; Password desk |
+| Reset password complete `/reset-password` | [reset-password-success](auth/reset-password-success/contact-sheet.html) | Clear confirmation; Photo and message; Kitchen note |
+| Auth sign in | [auth-sign-in-modal](auth/auth-sign-in-modal/contact-sheet.html) | Table side; Center table; Market pause |
+| Auth sign up | [auth-sign-up-modal](auth/auth-sign-up-modal/contact-sheet.html) | Kitchen portrait; Gathered center; Open welcome |
+| Auth password recovery | [auth-forgot-modal](auth/auth-forgot-modal/contact-sheet.html) | Quiet recovery; Photo header; Open recovery |
+| Auth reset confirmation | [auth-reset-success-modal](auth/auth-reset-success-modal/contact-sheet.html) | Inbox pause; Food for thought; Mail note |
 
 ### Sheet counts
 

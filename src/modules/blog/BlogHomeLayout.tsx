@@ -5,7 +5,7 @@ import { AllBlogsSection } from "@/modules/blog/home/sections/AllBlogsSection";
 export function BlogHomeLayout() {
   return (
     <ErrorBoundary>
-      <div className="min-h-screen text-foreground">
+      <div className="blog-home min-h-screen text-foreground">
         <BlogHeroSection />
         <AllBlogsSection />
       </div>

@@ -1,0 +1,22 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { resolve, dirname, basename } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, "..");
+const source = process.argv[2];
+const slug = process.argv[3];
+const role = process.argv[4] ?? "user-dashboard";
+if (!source || !slug) throw new Error("Usage: node build-page-variations.mjs <source-file> <output-slug> [role-folder]");
+const { default: spec } = await import(`${pathToFileURL(resolve(here, source)).href}?${Date.now()}`);
+const target = resolve(root, role, slug);
+mkdirSync(target, { recursive: true });
+const esc = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const theme = `<script>document.addEventListener("click",e=>{if(e.target.closest("[data-theme-toggle]"))document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("theme-dark"))});</script>`;
+for (const [i, v] of spec.variants.entries()) writeFileSync(resolve(target, `v${i + 1}.html`), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${spec.title} ${i + 1}: ${v.name}</title><style>${spec.base}\n${v.css}</style></head><body>${v.html}${theme}</body></html>`);
+const scale = .4, width = Math.round(spec.frame.width * scale), height = Math.round(spec.frame.height * scale);
+const cards = spec.variants.map((v, i) => `<article><div class="label"><b>0${i + 1}</b><strong>${v.name}</strong></div><div class="preview"><iframe title="Variation ${i + 1}: ${v.name}" srcdoc="${esc(`<!doctype html><html><head><style>${spec.base}\n${v.css}</style></head><body>${v.html}${theme}</body></html>`)}" style="width:${spec.frame.width}px;height:${spec.frame.height}px;transform:scale(${scale})"></iframe></div></article>`).join("");
+const sheet = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${spec.title} design variations</title><style>*{box-sizing:border-box}body{margin:0;background:#ececef;color:#1d1b20;font-family:Inter,Arial,sans-serif}.sheet{width:${width * 3 + 80}px;margin:auto;padding:24px 28px}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.head h1{font-size:24px;margin:0;letter-spacing:-.04em}.head p{margin:5px 0 0;color:#77747b;font-size:11px}.head small{color:#99949b;text-transform:uppercase;letter-spacing:.12em;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(3,${width}px);gap:18px}.label{display:flex;align-items:center;gap:9px;margin:0 0 8px}.label b{display:grid;place-items:center;width:24px;height:24px;background:#ff4291;color:white;border-radius:50%;font-size:10px}.label strong{font-size:13px}.preview{width:${width}px;height:${height}px;position:relative;overflow:hidden;border-radius:12px;background:#f3f3f5;box-shadow:0 8px 24px #1e181c18}iframe{position:absolute;top:0;left:0;transform-origin:top left;border:0}</style></head><body><main class="sheet"><header class="head"><div><h1>${spec.title}</h1><p>Three complete page directions for review</p></div><small>RestOS design reference</small></header><section class="grid">${cards}</section></main></body></html>`;
+writeFileSync(resolve(target, "contact-sheet.html"), sheet);
+writeFileSync(resolve(target, "spec.md"), `# ${spec.title}\n\n${spec.note}\n\n- [Contact sheet](contact-sheet.html)\n${spec.variants.map((v, i) => `- [Variation ${i + 1}: ${v.name}](v${i + 1}.html)`).join("\n")}\n\nNo app code changed. PNG rendering and browser review require the user's existing Chrome tab attached to Playwriter.\n`);
+console.log(target);

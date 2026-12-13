@@ -6,4 +6,5 @@ export interface BaseImageProps extends Omit<ImageProps, "src" | "alt"> {
 	fallback?: string | StaticImageData;
 	className?: string;
 	imgClass?: string;
+	loadingClassName?: string;
 }

@@ -17,7 +17,6 @@ const PHASE_LABEL: Record<"idle" | "placing" | "opening" | "redirecting", string
   redirecting: "Redirecting to SSLCommerz…",
 };
 
-const bkashSandbox = (process.env.NEXT_PUBLIC_BKASH_BASE_URL || "").includes("sandbox");
 const successWallets = ["01770618575", "01929918378", "01770618576", "01877722345", "01619777282", "01619777283"];
 const failureWallets = [
   { number: "01823074818", reason: "Debit Block" },
@@ -68,7 +67,7 @@ function MethodChoicePage({
 }) {
   const { goTo } = useMultipageModalSelector();
   const continueToPayment = () => {
-    if (provider === "bkash" && bkashSandbox) {
+    if (provider === "bkash") {
       goTo("bkash-wallets");
       return;
     }
@@ -76,14 +75,14 @@ function MethodChoicePage({
   };
 
   return (
-    <section aria-label="Choose payment method" className="overflow-hidden rounded-[20px] bg-white text-zinc-950 dark:bg-[#17171a] dark:text-[#f5f5f6]">
-      <header className="px-6 pb-4 pt-6 sm:px-[34px] sm:pb-[18px] sm:pt-[30px]">
+    <section aria-label="Choose payment method" className="text-zinc-950 dark:text-[#f5f5f6]">
+      <header className="pb-4 pt-2 sm:pb-[18px] sm:pt-2">
         <p className="text-[11px] font-semibold uppercase tracking-[.13em] text-zinc-500 dark:text-[#a3a3aa]">Payment method</p>
         <h2 className="mb-[7px] mt-1.5 text-[27px] font-semibold leading-tight tracking-[-.035em]">Choose how to pay</h2>
         <p className="m-0 text-sm leading-relaxed text-zinc-500 dark:text-[#a3a3aa]">You’ll return to RestOS after the secure payment step.</p>
       </header>
 
-      <div className="grid gap-6 px-6 pb-6 sm:grid-cols-[1.1fr_.9fr] sm:gap-[42px] sm:px-[34px] sm:pb-[30px]">
+      <div className="grid gap-6 pb-6 sm:grid-cols-[1.1fr_.9fr] sm:gap-[42px] sm:pb-[30px]">
         <section aria-label="Payment providers" className="grid content-start gap-3">
           <button
             type="button"
@@ -133,7 +132,7 @@ function MethodChoicePage({
         </aside>
       </div>
 
-      <footer className="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-zinc-300 px-6 py-[18px] dark:border-[#303035] sm:flex-row sm:items-center sm:px-[34px] sm:pb-[22px]">
+      <footer className="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-zinc-300 py-[18px] dark:border-[#303035] sm:flex-row sm:items-center sm:pb-[22px]">
         <span className="text-xs text-zinc-500 dark:text-[#a3a3aa]">Secured by {provider === "bkash" ? "bKash" : "SSLCommerz"}</span>
         <Button onClick={continueToPayment} disabled={isLoading || items.length === 0} className="h-12 rounded-[11px] bg-[#d61e71] px-5 text-sm font-semibold text-white hover:bg-[#bd185f] focus-visible:ring-2 focus-visible:ring-primary/60">
           {isLoading ? <><Icon icon="solar:refresh-bold" className="mr-2 h-4 w-4 animate-spin" />{PHASE_LABEL[phase]}</> : <>Continue to {provider === "bkash" ? "bKash" : "SSLCommerz"}<Icon icon="solar:arrow-right-linear" className="ml-2 h-4 w-4" /></>}
@@ -157,7 +156,7 @@ function BkashWalletsPage({
   runWithProvider: ReturnType<typeof usePlaceOrderAndPay>["runWithProvider"];
 }) {
   return (
-    <section aria-label="bKash test wallets" className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[20px] bg-white px-5 pb-4 pt-5 font-sans text-zinc-950 dark:bg-[#17171a] dark:text-[#f5f5f6] sm:px-[34px] sm:pb-[22px] sm:pt-7">
+    <section aria-label="bKash test wallets" className="max-h-[calc(100dvh-2rem)] overflow-y-auto font-sans text-zinc-950 dark:text-[#f5f5f6]">
       <header className="flex items-center justify-between gap-5 border-b border-zinc-300 pb-[18px] dark:border-[#303035]">
         <div className="flex items-center gap-[15px]">
           <span className="flex h-12 w-[108px] items-center justify-center">
@@ -217,7 +216,6 @@ export function PaymentDemoModal({ open, setOpen }: Props) {
       open={open}
       onOpenChange={setOpen}
       initialPageId="payment-method"
-      className="!rounded-[20px] !bg-transparent !p-0 !shadow-none"
     >
       <MultipageModal.Page id="payment-method" maxWidth="max-w-[850px]">
         <MethodChoicePage

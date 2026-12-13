@@ -16,7 +16,7 @@ export function EditProfileModal(props: Props) {
   if (!user?._id) return null;
 
   return (
-    <MultipageModal open={isOpen} onOpenChange={onOpenChange} initialPageId="edit" className="!max-w-[640px]">
+    <MultipageModal open={isOpen} onOpenChange={onOpenChange} initialPageId="edit">
       <MultipageModal.Page id="edit" maxWidth="max-w-[640px]">
         <EditProfilePage user={user} onClose={() => onOpenChange(false)} />
       </MultipageModal.Page>

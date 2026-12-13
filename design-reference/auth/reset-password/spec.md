@@ -1,26 +1,35 @@
-# Reset password: form and success state
+# RestOS set new password
 
-## Screen and source data
+Three full-page compositions for the `/reset-password` form.
 
-ResetPasswordForm supports Set new password and Password reset! states. Both are shown as source states; no token, email, or API values are invented. Three light layouts.
+## Screen and source content
 
 - Source definition: `design-reference/source/reset-password-variants.mjs`
-- Existing composite preview: [sheet-r1.png](../../lab/reset-password/sheet-r1.png)
-- Reference frame: 1040 × 360px.
-- Status: open for owner selection.
+- The route uses its own page layout with no public header or footer.
+- Existing content: Set new password, password security copy, New password, Confirm password, and Reset password.
+- Food photography and brand assets use existing local files in `design-reference/assets`.
+- Reference frame: 1440 × 1000 pixels.
+- Status: open for selection.
 
 ## Variants
 
-- **v1 — Form with success state**. Preserve the exact layout, copy, and states in [v1.html](v1.html).
-- **v2 — Stacked responsive states**. Preserve the exact layout, copy, and states in [v2.html](v2.html).
-- **v3 — Two-column recovery card**. Preserve the exact layout, copy, and states in [v3.html](v3.html).
+- **v1: Quiet reset**. Focused centered form with the RestOS wordmark.
+- **v2: Fresh start**. Full-height food photo and single form column.
+- **v3: Password desk**. Editorial image rail beside the form.
 
-## Implementation instructions
+## Files
 
-Use the selected variant HTML as the layout and visual source of truth. Keep the existing route, data flow, interactions, validation, and loading/error/empty states. Replace only neutral preview placeholders with values supplied by the live application or its source data; do not invent names, prices, counts, or actions. Reuse the project's Geist font, pink primary token, official logos, and existing icon set. Preserve full image proportions. Keep light/dark theme behavior if the live route already supports it. Do not add decorative borders, gradients, glows, or content that is absent from the source screen.
+- [Contact sheet HTML](contact-sheet.html)
+- [v1](v1.html)
+- [v2](v2.html)
+- [v3](v3.html)
 
-Implementation targets are the route and components listed in [design-reference/INDEX.md](../../INDEX.md). The source module and composite sheet above document the exact data and variant markup.
+The route also has a successful reset state. Its three full-page alternatives are documented in [reset-password-success](../reset-password-success/spec.md).
+
+## Design rules
+
+Keep the pink RestOS accent, charcoal theme, local food photography, and existing labels and action. Use soft fills and spacing rather than persistent borders. The mockups do not change app behavior.
 
 ## Review status
 
-The individual HTML variants are available at full reference size. The existing PNG is a composite sheet showing the source variation set. Individual PNG renders and a live base capture were not produced in this pass because Playwriter is turned off at the owner's request.
+All three variants and referenced local assets are present. PNG rendering and visual review remain pending attachment of the RestOS tab to Playwriter in the user's existing Chrome.

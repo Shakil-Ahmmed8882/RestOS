@@ -36,18 +36,17 @@ export function AllBlogsSection() {
   const isEmpty = !showSkeleton && items.length === 0 && !error;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <section id="latest" className="mx-auto max-w-[1280px] scroll-mt-24 px-4 pb-16 pt-12 sm:px-6 sm:pt-14 lg:px-8 lg:pb-20">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            All Articles
+          <h2 className="text-2xl font-bold leading-[1.35] tracking-[-0.025em] text-foreground sm:text-[26px]">
+            Latest stories
           </h2>
-          <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
-            Find no-fail tools that will help designers build to last. Simplify
-            design with our comprehensive and carefully vetted library from the
-            start.
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+            Fresh ideas, useful kitchen know-how, and stories from the RestOS community.
           </p>
         </div>
+        <span className="border-b-2 border-primary pb-2 text-sm font-semibold text-foreground">Newest first</span>
       </div>
 
       <BlogFilterBar
@@ -60,13 +59,13 @@ export function AllBlogsSection() {
 
       <PendingBlogsStripSection search={search} />
 
-      <div className="mt-7">
+      <div className="mt-7 border-t border-border/70 pt-7">
         {showSkeleton && <BlogListSkeleton count={6} />}
 
         {Boolean(error) && (
-          <div className="rounded-2xl bg-primary/5 px-5 py-4 flex items-center justify-between">
-            <div className="text-sm text-primary">
-              {(error as any)?.data?.message ?? "Couldn't load articles."}
+          <div className="flex items-center justify-between rounded-xl border border-border bg-card px-5 py-4">
+            <div className="text-sm text-muted-foreground">
+              {(error as { data?: { message?: string } })?.data?.message ?? "Couldn't load articles."}
             </div>
             <button
               type="button"
@@ -79,7 +78,7 @@ export function AllBlogsSection() {
         )}
 
         {isEmpty && (
-          <div className="rounded-2xl bg-card p-12 text-center ring-1 ring-zinc-200/60 dark:ring-white/[0.04]">
+          <div className="rounded-xl border border-border bg-card p-12 text-center">
             <Icon
               icon="solar:document-text-linear"
               className="h-10 w-10 mx-auto mb-3 text-muted-foreground/40"
@@ -96,7 +95,7 @@ export function AllBlogsSection() {
         )}
 
         {!showSkeleton && items.length > 0 && (
-          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((b) =>
               b?._id ? (
                 <BlogListCard

@@ -20,7 +20,6 @@ type RootProps = {
 	onOpenChange?: (open: boolean) => void;
 	initialPageId?: string;
 	children: ReactNode;
-	className?: string;
 };
 
 // ── Page sub-component (marker — never renders on its own) ──────────────────
@@ -30,7 +29,7 @@ export function Page(_props: MultipageModalPageProps) {
 
 // ── Root component ──────────────────────────────────────────────────────────
 function Root(props: RootProps) {
-	const { open, onOpenChange, initialPageId, children, className } = props;
+	const { open, onOpenChange, initialPageId, children } = props;
 
 	const controller = useMultipageModalContextHelper({ open, onOpenChange, initialPageId });
 	const { isOpen, currentPageId, canGoBack, direction, goBack, close } = controller;
@@ -92,7 +91,7 @@ function Root(props: RootProps) {
 									exit="exit"
 									tabIndex={-1}
 									// className={`${className} relative w-full rounded-2xl px-9 pt-12 pb-6 bg-background dark:bg-slate-900 shadow-2xl dark:shadow-primary/20 pointer-events-auto my-auto outline-none border border-border dark:border-slate-800 ${activePage.props.maxWidth ?? "max-w-[750px]"}`}
-									className={`${className} bg-theme relative w-full rounded-2xl p-7 bg-background  pointer-events-auto my-auto outline-none   ${activePage.props.maxWidth ?? "max-w-[750px]"}`}
+									className={`relative w-full rounded-2xl bg-background p-7 pointer-events-auto my-auto outline-none ${activePage.props.maxWidth ?? "max-w-[750px]"}`}
 									
 									onClick={(e: React.MouseEvent) => e.stopPropagation()}
 								>
@@ -216,6 +215,8 @@ export const MultipageModal = Object.assign(Root, { Page });
  *
  * Pages are NOT components in normal sense.
  * They are "route slots".
+ * The modal panel owns the outer surface and padding. Page content should
+ * not add a second outer padding or surface; use spacing inside its sections.
  *
  * Required structure:
  *

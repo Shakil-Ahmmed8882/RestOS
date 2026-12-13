@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import { AuthInput } from "@/modules/auth/components/AuthInput";
 import { useFoodFilter } from "@/modules/food/providers/FoodFilterProvider";
+import { Container } from "@/components/layouts/Container";
 
 type Props = {
   onOpenFilters?: () => void;
@@ -64,7 +65,7 @@ export function FoodSearchBar({ onOpenFilters, showFilterTrigger }: Props) {
         hidden ? "-translate-y-[120%]" : "translate-y-0"
       }`}
     >
-      <div className="flex w-full items-center justify-end gap-3 px-4 py-3 sm:px-6 lg:px-8 2xl:px-10">
+      <Container className="flex items-center justify-end gap-3 py-3">
         {showFilterTrigger && (
           <button
             type="button"
@@ -96,7 +97,7 @@ export function FoodSearchBar({ onOpenFilters, showFilterTrigger }: Props) {
             className="h-11 rounded-full border-0 bg-card pl-11 pr-4 text-sm shadow-sm focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           />
         </div>
-      </div>
+      </Container>
     </div>
   );
 }

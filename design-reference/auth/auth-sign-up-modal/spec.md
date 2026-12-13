@@ -1,26 +1,33 @@
-# Auth modal: create account
+# RestOS sign up
 
-## Screen and source data
+Three full-screen compositions for the account creation step of the public multipage auth modal.
 
-SignUpForm source-owned labels, policy links, photo upload, and account switch are retained. Source sample name/photo examples are replaced with blank placeholders. 10 variants address the taller modal form and narrow widths.
+## Screen and source content
 
 - Source definition: `design-reference/source/auth-sign-up-modal-variants.mjs`
-- Existing composite preview: [sheet-r1.png](../../lab/auth-sign-up-modal/sheet-r1.png)
-- Reference frame: 1040 × 500px.
-- Status: open for owner selection.
+- The complete RestOS food discovery page forms the dimmed backdrop, reflecting where the auth modal opens.
+- Existing account creation content: Full Name, Email, optional Profile Photo, Password, Terms, Privacy Policy, Create account, and Sign in.
+- Food photography and brand assets use existing local files in `design-reference/assets`.
+- Reference frame: 1440 × 960 pixels.
+- Status: open for selection.
 
 ## Variants
 
-- **v1 — Split photo and form**. Preserve the exact layout, copy, and states in [v1.html](v1.html).
-- **v2 — Compact centered form**. Preserve the exact layout, copy, and states in [v2.html](v2.html).
-- **v3 — Actions on lower rail**. Preserve the exact layout, copy, and states in [v3.html](v3.html).
+- **v1: Kitchen portrait**. Tall image and form split, sized for the full account creation flow.
+- **v2: Gathered center**. Centered form with a photo masthead and two-column fields.
+- **v3: Open welcome**. Wide editorial image and compact single-column form pairing.
 
-## Implementation instructions
+## Files
 
-Use the selected variant HTML as the layout and visual source of truth. Keep the existing route, data flow, interactions, validation, and loading/error/empty states. Replace only neutral preview placeholders with values supplied by the live application or its source data; do not invent names, prices, counts, or actions. Reuse the project's Geist font, pink primary token, official logos, and existing icon set. Preserve full image proportions. Keep light/dark theme behavior if the live route already supports it. Do not add decorative borders, gradients, glows, or content that is absent from the source screen.
+- [Contact sheet HTML](contact-sheet.html)
+- [v1](v1.html)
+- [v2](v2.html)
+- [v3](v3.html)
 
-Implementation targets are the route and components listed in [design-reference/INDEX.md](../../INDEX.md). The source module and composite sheet above document the exact data and variant markup.
+## Design rules
+
+Keep the pink RestOS accent, charcoal dark theme, local food photography, and existing field labels and actions. Use soft surface fills and spacing instead of persistent borders around the auth surface, buttons, photo upload, or fields. The mockups are visual references only and do not alter app code or auth behavior.
 
 ## Review status
 
-The individual HTML variants are available at full reference size. The existing PNG is a composite sheet showing the source variation set. Individual PNG renders and a live base capture were not produced in this pass because Playwriter is turned off at the owner's request.
+The three variants and all referenced local assets are present. PNG rendering and visual quality review remain pending attachment of the RestOS tab to Playwriter in the user's existing Chrome.

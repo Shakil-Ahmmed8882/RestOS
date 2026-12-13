@@ -25,10 +25,11 @@ export function BlogFilterBar(props: Props) {
               key={f}
               type="button"
               onClick={() => onSelect(f)}
-              className={`shrink-0 inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+              aria-pressed={isActive}
+              className={`shrink-0 inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                 isActive
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-silk-with-hover text-foreground hover:text-primary"
+                  ? "border-primary/25 bg-primary/10 font-semibold text-primary"
+                  : "border-border bg-card text-muted-foreground hover:border-primary/30 hover:text-primary"
               }`}
             >
               {f === ALL_FILTER && (
@@ -43,7 +44,7 @@ export function BlogFilterBar(props: Props) {
         })}
       </div>
 
-      <div className="flex h-12 w-full shrink-0 items-center rounded-full bg-card px-3.5 ring-1 ring-zinc-200/60 transition-shadow focus-within:ring-2 focus-within:ring-primary/40 dark:ring-white/[0.04] sm:w-72">
+      <div className="flex h-11 w-full shrink-0 items-center rounded-lg border border-border bg-card px-3 transition-colors focus-within:border-primary/50 sm:w-[320px]">
         <Icon
           icon="solar:magnifer-linear"
           className="size-5 shrink-0 text-muted-foreground"
@@ -52,7 +53,7 @@ export function BlogFilterBar(props: Props) {
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search articles..."
-          className="h-10 w-full rounded-full border-0 bg-transparent pr-3 text-sm text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-0 focus-visible:ring-offset-0"
+          className="h-10 w-full rounded-md border-0 bg-transparent pr-2 text-sm text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-0 focus-visible:ring-offset-0"
         />
       </div>
     </div>

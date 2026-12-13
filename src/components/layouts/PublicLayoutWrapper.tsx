@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
@@ -110,13 +111,15 @@ function AuthModalPortal() {
 // Creates the single controller and provides it to the entire layout tree
 export function PublicLayoutWrapper({ children }: { children: ReactNode }) {
   const controller = useMultipageModalContextHelper({ initialPageId: "sign-in" });
+  const pathname = usePathname();
+  const isBlogHome = pathname === "/blog";
 
   return (
     <MultipageModalProvider value={controller}>
       <GlobalSearchProvider>
         <div className="flex min-h-screen flex-col bg-theme text-foreground">
           <PublicHeader />
-          <main className="flex-1 bg-[#f4f4f5] pt-6 dark:bg-background">{children}</main>
+          <main className={`flex-1 ${isBlogHome ? "bg-background pt-0" : "bg-[#f4f4f5] pt-6 dark:bg-background"}`}>{children}</main>
           <PublicFooter />
         </div>
         {/* Portal lives inside provider — shares the same controller via context */}

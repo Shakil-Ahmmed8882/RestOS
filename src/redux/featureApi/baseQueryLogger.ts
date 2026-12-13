@@ -54,6 +54,40 @@ function redactSensitive(value: unknown): unknown {
   );
 }
 
+function describeError(error: FetchBaseQueryError): Record<string, unknown> {
+  if (error instanceof Error) {
+    return { type: error.name || "Error", message: error.message || "Request failed" };
+  }
+
+  const details = error as unknown as Record<string, unknown>;
+  const status = details.status;
+  const summary: Record<string, unknown> = {
+    type: typeof status === "number" ? "HTTP_ERROR" : String(status ?? "UNKNOWN_ERROR"),
+  };
+
+  if (status !== undefined) summary.status = status;
+  if (typeof details.originalStatus === "number") summary.originalStatus = details.originalStatus;
+  if (typeof details.error === "string") summary.message = details.error;
+  else if (typeof details.message === "string") summary.message = details.message;
+  if (details.data !== undefined) summary.data = redactSensitive(details.data);
+
+  return summary;
+}
+
+function redactUrl(url: string): string {
+  try {
+    const parsed = new URL(url, typeof window === "undefined" ? "http://localhost" : window.location.origin);
+    parsed.searchParams.forEach((value, key) => {
+      if (/password|token|authorization|secret|cookie/i.test(key)) {
+        parsed.searchParams.set(key, "[redacted]");
+      }
+    });
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
 export const baseQueryWithLogger: BaseQueryFn<
   string | FetchArgs,
   unknown,
@@ -85,6 +119,7 @@ export const baseQueryWithLogger: BaseQueryFn<
     typeof args === "string"
       ? args
       : `${process.env.NEXT_PUBLIC_API_BASE_URL ?? ""}${args.url}`;
+  const safeUrl = redactUrl(url);
 
   const requestBody = typeof args === "object" ? args.body : undefined;
   const requestParams = typeof args === "object" ? args.params : undefined;
@@ -110,7 +145,7 @@ export const baseQueryWithLogger: BaseQueryFn<
   });
 
   // ── Build the log group ─────────────────────────────────────────────────
-  const groupLabel = `%c[API] ${method} ${url}  ${statusIcon} ${statusCode}  (${durationMs}ms)`;
+  const groupLabel = `%c[API] ${method} ${safeUrl}  ${statusIcon} ${statusCode}  (${durationMs}ms)`;
 
   console.groupCollapsed(groupLabel, labelColor);
 
@@ -123,9 +158,9 @@ export const baseQueryWithLogger: BaseQueryFn<
   // — Request —
   console.group("📤 Request");
   console.log("Method :", method);
-  console.log("URL    :", url);
-  if (requestParams) console.log("Params :", requestParams);
-  if (requestBody !== undefined) console.log("Body   :", requestBody);
+  console.log("URL    :", safeUrl);
+  if (requestParams) console.log("Params :", redactSensitive(requestParams));
+  if (requestBody !== undefined) console.log("Body   :", redactSensitive(requestBody));
   console.groupEnd();
 
   // — Response —
@@ -136,8 +171,9 @@ export const baseQueryWithLogger: BaseQueryFn<
     console.log("Headers:", redactSensitive(responseHeaders));
   }
   if (result.data !== undefined) console.log("Data   :", redactSensitive(result.data));
+  const safeError = result.error ? describeError(result.error) : null;
   if (result.error) {
-    console.error("Error  :", result.error);
+    console.warn("Request failed:", safeError);
   }
   console.groupEnd();
 
@@ -147,8 +183,8 @@ export const baseQueryWithLogger: BaseQueryFn<
       timestamp: new Date().toISOString(),
       request: {
         method,
-        url,
-        params: requestParams ?? null,
+        url: safeUrl,
+        params: redactSensitive(requestParams ?? null),
         body: redactSensitive(requestBody ?? null),
         tokenPresent: !!token,
         userId: user?.id ?? null,
@@ -157,9 +193,9 @@ export const baseQueryWithLogger: BaseQueryFn<
       response: {
         status: statusCode,
         durationMs: Number(durationMs),
-        headers: responseHeaders,
+        headers: redactSensitive(responseHeaders),
         data: redactSensitive(result.data ?? null),
-        error: result.error ?? null,
+        error: safeError,
       },
     },
     null,

@@ -66,6 +66,7 @@
 
 @layer base {
   :root {
+    --blog-hero: #f7fafb;
     --background: #fff;
     --foreground: #1a1a1a;
     --card: #fff;
@@ -102,6 +103,7 @@
   }
 
   .dark {
+    --blog-hero: #15181e;
     --background: #101012;
     --foreground: #f7f5f6;
     --card: #17171a;
@@ -138,6 +140,42 @@
 
   body {
     @apply antialiased bg-background text-foreground;
+  }
+
+  .blog-home {
+    background: var(--background);
+  }
+  .blog-hero {
+    --blog-hero: #f1f8fc;
+    background: var(--blog-hero);
+  }
+  .dark .blog-hero {
+    --blog-hero: #121e29;
+  }
+  .blog-hero-image {
+    object-position: center;
+  }
+  .dark .blog-hero-image {
+    filter: brightness(0.76) saturate(0.82);
+  }
+  .blog-hero-rule {
+    height: 1px;
+    background: var(--border);
+    opacity: 0.7;
+  }
+  .blog-post-card {
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+  .blog-post-card:hover {
+    border-color: color-mix(in srgb, hsl(var(--primary)) 28%, var(--border));
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  }
+  .dark .blog-post-card {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+  .dark .blog-post-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
   }
   .theme {
     --font-heading: var(--font-sans);

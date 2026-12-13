@@ -19,7 +19,6 @@ export function GlobalSearchLayout() {
       open={isOpen}
       onOpenChange={handleOpenChange}
       initialPageId="search"
-      className="!p-0"
     >
       <MultipageModal.Page id="search" maxWidth="max-w-2xl">
         {/* No inner shell — the MultipageModal panel already provides

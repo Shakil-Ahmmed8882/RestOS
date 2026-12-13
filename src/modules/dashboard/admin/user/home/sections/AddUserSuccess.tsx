@@ -8,7 +8,7 @@ export function AddUserSuccess() {
   const { close } = useMultipageModalSelector();
 
   return (
-    <div className="bg-theme rounded-2xl px-10 py-14 flex flex-col items-center text-center">
+    <div className="flex flex-col items-center text-center">
       <div className="relative mb-7">
         <div className="absolute inset-0 rounded-full bg-green-500/20 blur-2xl scale-[1.6]" />
         <div className="relative h-24 w-24 rounded-full bg-green-50 dark:bg-green-500/10 flex items-center justify-center">

@@ -102,7 +102,7 @@ export function ShareSection(props: Props) {
   };
 
   return (
-    <div className="p-5 space-y-4">
+    <div className="space-y-4">
       <div className="text-center space-y-1">
         <div className="mx-auto h-11 w-11 rounded-full bg-primary/10 text-primary flex items-center justify-center">
           <Icon icon="solar:share-bold-duotone" className="h-5 w-5" />

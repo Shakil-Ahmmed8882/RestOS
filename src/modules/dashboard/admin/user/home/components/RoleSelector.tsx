@@ -54,7 +54,7 @@ function RoleSelectPage({
   };
 
   return (
-    <div className="bg-theme rounded-2xl p-10">
+    <div>
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
         <div className="h-11 w-11 rounded-2xl bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -173,7 +173,7 @@ function RoleSuccessPage({ newRole }: { newRole: Role }) {
   const role = ROLES.find((r) => r.value === newRole)!;
 
   return (
-    <div className="bg-theme rounded-2xl px-10 py-14 flex overflow-hidden flex-col items-center text-center">
+    <div className="flex overflow-hidden flex-col items-center text-center">
       {/* Icon */}
       <div className="relative mb-7">
         <div className="absolute inset-0 rounded-full bg-green-500/20 blur-xl scale-[1.4]" />

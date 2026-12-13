@@ -15,7 +15,7 @@ const primaryPlaceholder =
 // 
 =========================================================*/
 export const BaseImage = (props: BaseImageProps) => {
-	const { src, fallback, alt, className, imgClass, ...rest } = props;
+	const { src, fallback, alt, className, imgClass, loadingClassName, ...rest } = props;
 
 	// ── State ─────────────────────────────────────────────
 	const [hasError, setHasError] = useState(false);
@@ -30,8 +30,7 @@ export const BaseImage = (props: BaseImageProps) => {
 			{/* ── Loader ── */}
 			<ShowIf condition={isLoading}>
 				<div
-					className="absolute inset-0 animate-pulse skeletonAnimation 
-					bg-gradient-to-r from-primary/[0.04] via-primary/[0.10] to-primary/[0.04] dark:from-primary/[0.08] dark:via-primary/[0.16] dark:to-primary/[0.08]"
+					className={`absolute inset-0 animate-pulse bg-gray-200 dark:bg-gray-800 ${loadingClassName ?? ""}`}
 				/>
 			</ShowIf>
 

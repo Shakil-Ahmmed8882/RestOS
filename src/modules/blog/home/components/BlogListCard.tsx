@@ -1,7 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Icon } from "@iconify/react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { BaseImage } from "@/components/rest-os-ui/images/BaseImage";
 import { SaveButton } from "@/modules/saves";
 import type { BlogItem } from "@/modules/blog/types/blog.types";
@@ -13,107 +14,72 @@ type Props = {
 
 function formatDate(iso?: string) {
   if (!iso) return "";
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime())
+    ? ""
+    : date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
-export function BlogListCard(props: Props) {
-  const { blog, onOpenComments } = props;
-  const router = useRouter();
+export function BlogListCard({ blog, onOpenComments }: Props) {
+  if (!blog?._id) return null;
 
-  if (!blog) return null;
-
-  const title = blog?.title ?? "Untitled";
-  const image = blog?.image;
-  const category = blog?.category;
-  const excerpt = blog?.excerpt ?? blog?.description ?? blog?.content;
-  const comments = blog?.commentsCount ?? 0;
-
-  const handleCardClick = () => {
-    if (!blog?._id) return;
-    router.push(`/blog/${blog._id}`);
-  };
+  const excerpt = blog.excerpt ?? blog.description ?? blog.content;
+  const author = blog.author?.name ?? "Anonymous";
 
   return (
-    <article className="group relative overflow-hidden rounded-2xl bg-card ring-1 ring-zinc-200/60 shadow-sm shadow-zinc-900/5 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md hover:shadow-zinc-900/10 dark:ring-white/[0.04] dark:shadow-black/20 dark:hover:shadow-black/30">
-      <div className="relative">
-        <button
-          type="button"
-          onClick={handleCardClick}
-          className="relative block h-48 w-full overflow-hidden text-left ring-1 ring-inset ring-zinc-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60 dark:ring-white/10 sm:h-52"
-        >
+    <article className="blog-post-card group flex min-h-full flex-col overflow-hidden rounded-xl border border-border bg-card">
+      <div className="relative aspect-[2.2/1] overflow-hidden">
+        <Link href={`/blog/${blog._id}`} aria-label={`Read ${blog.title}`} className="absolute inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
           <BaseImage
-            src={image}
-            alt={title}
+            src={blog.image ?? null}
+            alt={blog.title}
             className="h-full w-full"
-            imgClass="transition-transform duration-300 group-hover:scale-105"
+            imgClass="transition-transform duration-200 group-hover:scale-[1.02]"
+            loadingClassName="bg-gray-200 dark:bg-gray-800"
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           />
-        </button>
-        {blog?._id ? (
-          <div className="absolute right-3 top-3 z-10">
-            <SaveButton type="blog" itemId={blog._id} variant="icon" size="md" />
-          </div>
-        ) : null}
+        </Link>
+        <div className="absolute right-3 top-3">
+          <SaveButton type="blog" itemId={blog._id} variant="icon" size="sm" />
+        </div>
       </div>
 
-      <div className="space-y-3 p-4 sm:p-5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            {category && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 text-primary px-2.5 py-1 font-semibold">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                {category}
-              </span>
-            )}
-            <span>·</span>
-            <span>{formatDate(blog?.createdAt)}</span>
+      <div className="flex flex-1 flex-col p-5">
+        {blog.category ? (
+          <span className="mb-3 w-fit rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
+            {blog.category}
+          </span>
+        ) : null}
+        <Link href={`/blog/${blog._id}`} className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <h3 className="line-clamp-2 text-lg font-semibold leading-[1.4] tracking-[-0.025em] text-foreground transition-colors group-hover:text-primary">
+            {blog.title}
+          </h3>
+        </Link>
+        {excerpt ? (
+          <p className="mt-2 line-clamp-2 text-sm leading-[1.65] text-muted-foreground">{excerpt}</p>
+        ) : null}
+
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-border/70 pt-4 mt-5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Avatar className="h-7 w-7 shrink-0">
+              <AvatarImage src={blog.author?.photo ?? undefined} alt="" />
+              <AvatarFallback className="text-[11px]">{author[0]?.toUpperCase() ?? "A"}</AvatarFallback>
+            </Avatar>
+            <div className="min-w-0">
+              <p className="truncate text-xs font-medium text-foreground">{author}</p>
+              <p className="text-xs text-muted-foreground">{formatDate(blog.createdAt)}</p>
+            </div>
           </div>
           <button
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onOpenComments(blog);
-            }}
-            aria-label="Open comments"
-            className="group/comments inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            onClick={() => onOpenComments(blog)}
+            aria-label={`Read ${blog.commentsCount ?? 0} comments on ${blog.title}`}
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <span className="relative inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover/comments:bg-primary group-hover/comments:text-white">
-              <Icon
-                icon="solar:chat-round-dots-bold"
-                className="h-3.5 w-3.5"
-              />
-            </span>
-            {comments}
+            <Icon icon="solar:chat-round-line-linear" className="h-4 w-4" aria-hidden="true" />
+            {blog.commentsCount ?? 0}
           </button>
         </div>
-
-        <button
-          type="button"
-          onClick={handleCardClick}
-          className="block w-full rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-        >
-          <h3 className="text-base sm:text-lg font-bold leading-snug text-foreground line-clamp-2 group-hover:text-primary transition-colors">
-            {title}
-          </h3>
-          {excerpt && (
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-2">
-              {excerpt}
-            </p>
-          )}
-        </button>
-
-        <button
-          type="button"
-          onClick={handleCardClick}
-          className="inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-        >
-          Learn More
-          <Icon icon="solar:arrow-right-linear" className="h-4 w-4" />
-        </button>
       </div>
     </article>
   );

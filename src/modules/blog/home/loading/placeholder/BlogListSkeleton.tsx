@@ -2,17 +2,17 @@ import { BaseSkeleton } from "@/components/rest-os-ui/placeholder/skeletons/Base
 
 export function BlogListCardSkeleton() {
   return (
-    <div className="rounded-2xl overflow-hidden bg-white dark:bg-zinc-900/60 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
-      <BaseSkeleton className="h-44 sm:h-48 w-full rounded-none" />
-      <div className="p-4 sm:p-5 space-y-3">
-        <div className="flex items-center justify-between">
-          <BaseSkeleton className="h-5 w-24 rounded-full" />
-          <BaseSkeleton className="h-5 w-10 rounded-full" />
+    <div aria-hidden="true" className="overflow-hidden rounded-xl border border-border bg-card">
+      <BaseSkeleton className="aspect-[2.2/1] w-full rounded-none bg-gray-200 dark:bg-gray-800" />
+      <div className="space-y-3 p-5">
+        <BaseSkeleton className="h-5 w-24 rounded-full bg-gray-200 dark:bg-gray-800" />
+        <BaseSkeleton className="h-6 w-4/5 bg-gray-200 dark:bg-gray-800" />
+        <BaseSkeleton className="h-4 w-full bg-gray-200 dark:bg-gray-800" />
+        <BaseSkeleton className="h-4 w-3/4 bg-gray-200 dark:bg-gray-800" />
+        <div className="mt-5 flex items-center gap-2 border-t border-border/70 pt-4">
+          <BaseSkeleton className="h-7 w-7 rounded-full bg-gray-200 dark:bg-gray-800" />
+          <BaseSkeleton className="h-4 w-24 bg-gray-200 dark:bg-gray-800" />
         </div>
-        <BaseSkeleton className="h-4 w-4/5" />
-        <BaseSkeleton className="h-3 w-full" />
-        <BaseSkeleton className="h-3 w-3/4" />
-        <BaseSkeleton className="h-3 w-20" />
       </div>
     </div>
   );
@@ -20,7 +20,7 @@ export function BlogListCardSkeleton() {
 
 export function BlogListSkeleton({ count = 6 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+    <div role="status" aria-label="Loading stories" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {Array.from({ length: count }).map((_, i) => (
         <BlogListCardSkeleton key={i} />
       ))}
