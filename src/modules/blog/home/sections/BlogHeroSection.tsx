@@ -34,21 +34,14 @@ export function BlogHeroSection() {
           <p className="mt-6 max-w-[560px] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-[1.65]">
             Discover recipes, kitchen advice, and thoughtful stories from people who love making and sharing good food.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-7">
             <button
               type="button"
               onClick={handleWrite}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex h-12 w-full max-w-[280px] items-center justify-center gap-2 rounded-lg bg-primary px-7 text-base font-semibold text-primary-foreground shadow-sm shadow-primary/20 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <Icon icon="solar:pen-new-square-linear" className="h-[18px] w-[18px]" />
               Write a story
-            </button>
-            <button
-              type="button"
-              onClick={() => goTo("sign-up")}
-              className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-background px-5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              Join the community
             </button>
           </div>
           <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground sm:mt-11">

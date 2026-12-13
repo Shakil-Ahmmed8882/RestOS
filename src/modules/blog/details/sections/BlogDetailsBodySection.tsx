@@ -16,27 +16,27 @@ export function BlogDetailsBodySection(props: Props) {
   const instructions = ((blog as any)?.instructions ?? []) as string[];
 
   return (
-    <section className="space-y-8">
-      {description && <TruncatedDescription text={description} limit={420} />}
+    <section className="space-y-8 sm:space-y-10">
+      {description && <TruncatedDescription text={description} limit={560} />}
 
       {instructions.length > 0 && (
-        <div className="space-y-4 rounded-2xl bg-muted/50 p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
+        <div className="space-y-5 rounded-2xl border border-black/[0.06] bg-card p-5 sm:p-7 dark:border-white/[0.06]">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <Icon icon="solar:checklist-minimalistic-linear" className="h-4 w-4" />
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <Icon icon="solar:checklist-minimalistic-linear" className="h-5 w-5" />
             </span>
-            <h3 className="text-sm font-semibold text-foreground">
+            <h3 className="text-base font-semibold text-foreground sm:text-lg">
               Step-by-step
             </h3>
           </div>
-          <ol className="space-y-3">
+          <ol className="space-y-4">
             {instructions.map((step, i) =>
               step ? (
                 <li
                   key={`${i}-${step.slice(0, 12)}`}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-foreground/90"
+                  className="flex items-start gap-3 text-sm leading-7 text-foreground/90 sm:text-base"
                 >
-                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-[11px] font-bold">
+                  <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
                     {i + 1}
                   </span>
                   <span>{step}</span>

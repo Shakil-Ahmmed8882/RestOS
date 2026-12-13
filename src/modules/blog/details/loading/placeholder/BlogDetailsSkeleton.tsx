@@ -2,7 +2,7 @@ import { BaseSkeleton } from "@/components/rest-os-ui/placeholder/skeletons/Base
 
 export function BlogDetailsSkeleton() {
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <div className="mx-auto max-w-4xl space-y-7 rounded-3xl bg-card px-5 py-7 shadow-sm ring-1 ring-black/[0.05] sm:px-9 sm:py-9 dark:ring-white/[0.05]">
       <div className="flex items-center gap-3">
         <BaseSkeleton className="h-6 w-20 rounded-full" />
         <BaseSkeleton className="h-3 w-24" />
@@ -10,7 +10,7 @@ export function BlogDetailsSkeleton() {
       <BaseSkeleton className="h-10 w-3/4" />
       <BaseSkeleton className="h-3 w-2/4" />
 
-      <BaseSkeleton className="h-72 w-full rounded-2xl" />
+      <BaseSkeleton className="aspect-[16/9] w-full rounded-3xl" />
 
       <div className="space-y-2.5 pt-2">
         <BaseSkeleton className="h-3 w-full" />

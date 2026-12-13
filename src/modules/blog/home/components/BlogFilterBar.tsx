@@ -16,8 +16,8 @@ export function BlogFilterBar(props: Props) {
   const { search, onSearchChange, filters, active, onSelect } = props;
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+      <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto py-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         {filters.map((f) => {
           const isActive = f === active;
           return (
@@ -26,16 +26,16 @@ export function BlogFilterBar(props: Props) {
               type="button"
               onClick={() => onSelect(f)}
               aria-pressed={isActive}
-              className={`shrink-0 inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+              className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-black/[0.06] px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-white/[0.06] ${
                 isActive
-                  ? "border-primary/25 bg-primary/10 font-semibold text-primary"
-                  : "border-border bg-card text-muted-foreground hover:border-primary/30 hover:text-primary"
+                  ? "bg-primary/10 font-semibold text-primary"
+                  : "bg-card text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-800"
               }`}
             >
               {f === ALL_FILTER && (
                 <Icon
                   icon="solar:widget-5-linear"
-                  className="h-3.5 w-3.5"
+                  className="h-4 w-4"
                 />
               )}
               {f}
@@ -44,7 +44,7 @@ export function BlogFilterBar(props: Props) {
         })}
       </div>
 
-      <div className="flex h-11 w-full shrink-0 items-center rounded-lg border border-border bg-card px-3 transition-colors focus-within:border-primary/50 sm:w-[320px]">
+      <div className="flex h-12 w-full shrink-0 items-center rounded-xl border border-black/[0.06] bg-background px-3.5 transition-colors focus-within:border-primary/25 dark:border-white/[0.06] sm:w-[340px]">
         <Icon
           icon="solar:magnifer-linear"
           className="size-5 shrink-0 text-muted-foreground"
@@ -53,7 +53,7 @@ export function BlogFilterBar(props: Props) {
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search articles..."
-          className="h-10 w-full rounded-md border-0 bg-transparent pr-2 text-sm text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-0 focus-visible:ring-offset-0"
+          className="h-11 w-full rounded-md border-0 bg-transparent pr-2 text-sm text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-0 focus-visible:ring-offset-0"
         />
       </div>
     </div>

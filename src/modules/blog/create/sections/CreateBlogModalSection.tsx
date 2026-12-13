@@ -26,7 +26,7 @@ export function CreateBlogModalSection(props: Props) {
   });
 
   return (
-    <div className="space-y-5 text-foreground bg-theme p-6 rounded-2xl ">
+    <div className="space-y-5 text-zinc-900 dark:text-zinc-100">
       <div>
         <h2 className="text-xl sm:text-2xl font-bold text-foreground">
           Write a story
@@ -39,7 +39,7 @@ export function CreateBlogModalSection(props: Props) {
       {/* Cover image */}
       <div
         onClick={() => fileInputRef.current?.click()}
-        className="rounded-2xl bg-silk-with-hover overflow-hidden cursor-pointer transition-colors"
+        className="cursor-pointer overflow-hidden rounded-2xl bg-zinc-50 transition-colors dark:bg-[#242428]"
       >
         {state.preview ? (
           <div className="relative">
@@ -90,6 +90,7 @@ export function CreateBlogModalSection(props: Props) {
             value={state.title}
             onChange={(e) => update({ title: e.target.value })}
             placeholder="A clear, compelling headline"
+            className="bg-zinc-50 dark:bg-[#242428]"
           />
         </Field>
 
@@ -98,6 +99,7 @@ export function CreateBlogModalSection(props: Props) {
             <BaseInput
               value={state.category}
               onChange={(e) => update({ category: e.target.value })}
+              className="bg-zinc-50 dark:bg-[#242428]"
               placeholder="Recipes, Reviews, Stories…"
             />
           </Field>
@@ -105,6 +107,7 @@ export function CreateBlogModalSection(props: Props) {
             <BaseInput
               value={state.tagsCSV}
               onChange={(e) => update({ tagsCSV: e.target.value })}
+              className="bg-zinc-50 dark:bg-[#242428]"
               placeholder="italian, dinner, easy"
             />
           </Field>
@@ -115,6 +118,7 @@ export function CreateBlogModalSection(props: Props) {
             value={state.description}
             onChange={(e) => update({ description: e.target.value })}
             rows={4}
+            className="bg-zinc-50 dark:bg-[#242428]"
             placeholder="What's the post about?"
           />
         </Field>
@@ -124,6 +128,7 @@ export function CreateBlogModalSection(props: Props) {
             value={state.instructionsLines}
             onChange={(e) => update({ instructionsLines: e.target.value })}
             rows={4}
+            className="bg-zinc-50 dark:bg-[#242428]"
             placeholder={"Boil water\nAdd pasta\nServe hot"}
           />
         </Field>

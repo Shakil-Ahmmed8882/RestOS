@@ -106,7 +106,7 @@ export function ReplyItem(props: Props) {
         >
           {!editing && (
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[12.5px] font-semibold leading-tight text-foreground hover:underline cursor-pointer">
+              <span className="cursor-pointer text-[13px] font-semibold leading-tight text-foreground hover:underline">
                 {author?.name}
               </span>
             </div>
@@ -125,7 +125,7 @@ export function ReplyItem(props: Props) {
                   type="button"
                   onClick={handleSave}
                   disabled={saving}
-                  className="h-8 rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60"
+                  className="h-8 rounded-full bg-zinc-200 px-3 text-xs font-semibold text-foreground transition-colors hover:bg-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60 dark:bg-zinc-700 dark:hover:bg-zinc-600"
                 >
                   {saving ? "Saving…" : "Save"}
                 </button>
@@ -135,21 +135,21 @@ export function ReplyItem(props: Props) {
                     setEditing(false);
                     setDraft(initialText);
                   }}
-                  className="h-8 rounded-full px-3 text-xs font-medium text-muted-foreground hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                  className="h-8 rounded-full px-3 text-xs font-medium text-muted-foreground hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:hover:bg-zinc-800"
                 >
                   Cancel
                 </button>
               </div>
             </div>
           ) : (
-            <p className="mt-0.5 text-[13px] leading-snug text-foreground whitespace-pre-wrap break-words">
+            <p className="mt-1 text-sm leading-relaxed text-foreground whitespace-pre-wrap break-words">
               {reply?.comment ?? reply?.replyText}
             </p>
           )}
         </div>
 
         {!editing && (
-          <div className="flex items-center gap-2.5 mt-0.5 pl-3 text-[11px] text-muted-foreground">
+        <div className="mt-2 flex items-center gap-2.5 pl-3 text-[11px] text-muted-foreground">
             {isPending ? (
               <span className="font-semibold text-primary">Posting…</span>
             ) : (

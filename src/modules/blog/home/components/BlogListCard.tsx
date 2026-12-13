@@ -27,9 +27,9 @@ export function BlogListCard({ blog, onOpenComments }: Props) {
   const author = blog.author?.name ?? "Anonymous";
 
   return (
-    <article className="blog-post-card group flex min-h-full flex-col overflow-hidden rounded-xl border border-border bg-card">
+    <article className="blog-post-card group flex min-h-full flex-col overflow-hidden rounded-2xl border border-black/[0.06] bg-card shadow-sm dark:border-white/[0.06]">
       <div className="relative aspect-[2.2/1] overflow-hidden">
-        <Link href={`/blog/${blog._id}`} aria-label={`Read ${blog.title}`} className="absolute inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+        <Link href={`/blog/${blog._id}`} aria-label={`Read ${blog.title}`} className="absolute inset-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
           <BaseImage
             src={blog.image ?? null}
             alt={blog.title}
@@ -46,35 +46,35 @@ export function BlogListCard({ blog, onOpenComments }: Props) {
 
       <div className="flex flex-1 flex-col p-5">
         {blog.category ? (
-          <span className="mb-3 w-fit rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
+          <span className="mb-3 w-fit rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-medium text-muted-foreground dark:bg-zinc-800">
             {blog.category}
           </span>
         ) : null}
         <Link href={`/blog/${blog._id}`} className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <h3 className="line-clamp-2 text-lg font-semibold leading-[1.4] tracking-[-0.025em] text-foreground transition-colors group-hover:text-primary">
+          <h3 className="line-clamp-2 text-xl font-semibold leading-snug tracking-[-0.02em] text-foreground transition-colors group-hover:text-primary">
             {blog.title}
           </h3>
         </Link>
         {excerpt ? (
-          <p className="mt-2 line-clamp-2 text-sm leading-[1.65] text-muted-foreground">{excerpt}</p>
+          <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted-foreground">{excerpt}</p>
         ) : null}
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-border/70 pt-4 mt-5">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-black/[0.06] pt-4 dark:border-white/[0.06]">
           <div className="flex min-w-0 items-center gap-2.5">
             <Avatar className="h-7 w-7 shrink-0">
               <AvatarImage src={blog.author?.photo ?? undefined} alt="" />
               <AvatarFallback className="text-[11px]">{author[0]?.toUpperCase() ?? "A"}</AvatarFallback>
             </Avatar>
             <div className="min-w-0">
-              <p className="truncate text-xs font-medium text-foreground">{author}</p>
-              <p className="text-xs text-muted-foreground">{formatDate(blog.createdAt)}</p>
+              <p className="truncate text-sm font-medium text-foreground">{author}</p>
+              <p className="text-xs leading-5 text-muted-foreground">{formatDate(blog.createdAt)}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => onOpenComments(blog)}
             aria-label={`Read ${blog.commentsCount ?? 0} comments on ${blog.title}`}
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-sm text-muted-foreground transition-colors hover:bg-zinc-100 hover:text-foreground dark:hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <Icon icon="solar:chat-round-line-linear" className="h-4 w-4" aria-hidden="true" />
             {blog.commentsCount ?? 0}

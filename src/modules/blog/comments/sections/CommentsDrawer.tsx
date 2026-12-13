@@ -108,7 +108,7 @@ export function CommentsDrawer(props: Props) {
             onClick={() => setExpanded(true)}
             aria-label="Open comments in full view"
             title="Expand · F"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-zinc-100 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:hover:bg-zinc-800"
           >
             <Icon icon="solar:maximize-square-3-linear" className="h-5 w-5" />
           </button>
@@ -146,7 +146,7 @@ export function CommentsDrawer(props: Props) {
                   onClick={collapseToDrawer}
                   aria-label="Collapse to sidebar"
                   title="Collapse to sidebar · F"
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-zinc-100 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:hover:bg-zinc-800"
                 >
                   <Icon
                     icon="solar:minimize-square-3-linear"
@@ -158,7 +158,7 @@ export function CommentsDrawer(props: Props) {
                   onClick={closeEverything}
                   aria-label="Close comments"
                   title="Close"
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-zinc-100 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:hover:bg-zinc-800"
                 >
                   <Icon icon="solar:close-circle-linear" className="h-5 w-5" />
                 </button>

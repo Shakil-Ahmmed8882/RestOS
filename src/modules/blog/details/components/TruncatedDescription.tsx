@@ -25,7 +25,7 @@ export function TruncatedDescription(props: Props) {
   const visible = expanded || !isLong ? text : `${text.slice(0, limit).trimEnd()}…`;
 
   return (
-    <p className="text-sm sm:text-base leading-relaxed text-foreground/85 whitespace-pre-wrap">
+    <p className="max-w-[72ch] whitespace-pre-wrap text-base leading-8 text-foreground/90 sm:text-lg sm:leading-8">
       {visible}
       {isLong && (
         <>

@@ -55,11 +55,11 @@ export function BlogDetailsHeroSection(props: Props) {
   const tags = blog?.tags ?? [];
 
   return (
-    <section className="space-y-6">
-      <div className="flex flex-wrap items-center gap-2 text-[11px]">
+    <section className="space-y-6 sm:space-y-7">
+      <div className="flex flex-wrap items-center gap-2.5 text-sm">
         {category && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 text-primary px-2.5 py-0.5 font-semibold">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+          <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 font-semibold text-primary">
+            <span className="h-2 w-2 rounded-full bg-primary" />
             {category}
           </span>
         )}
@@ -68,23 +68,23 @@ export function BlogDetailsHeroSection(props: Props) {
         </span>
       </div>
 
-      <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+      <h1 className="max-w-[20ch] text-3xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
         {blog?.title ?? "Untitled"}
       </h1>
 
-      <div className="flex items-center justify-between gap-3 flex-wrap">
-        <div className="flex items-center gap-3">
-          <Avatar className="h-10 w-10">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-black/[0.06] bg-background p-4 sm:p-5 dark:border-white/[0.06]">
+        <div className="flex min-w-0 items-center gap-3">
+          <Avatar className="h-11 w-11 shrink-0">
             <AvatarImage src={author?.photo ?? undefined} alt={author?.name} />
             <AvatarFallback className="bg-primary/10 text-primary text-sm font-semibold">
               {author?.name?.[0]?.toUpperCase() ?? "U"}
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-foreground truncate">
+            <p className="truncate text-sm font-semibold text-foreground sm:text-base">
               {author?.name}
             </p>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
               {(blog?.upvotes ?? 0).toLocaleString()} upvotes ·{" "}
               {commentCount === null ? "Comments" : `${commentCount.toLocaleString()} comments`}
             </p>
@@ -95,7 +95,7 @@ export function BlogDetailsHeroSection(props: Props) {
           <button
             type="button"
             onClick={() => setShareOpen(true)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-silk-with-hover px-3.5 text-xs font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-zinc-100 px-4 text-sm font-medium text-foreground transition-colors hover:bg-zinc-200 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:bg-zinc-800 dark:hover:bg-zinc-700"
           >
             <Icon icon="solar:share-linear" className="h-3.5 w-3.5" />
             Share
@@ -106,13 +106,13 @@ export function BlogDetailsHeroSection(props: Props) {
             variant="ghost"
             size="sm"
             itemName={blog?.title}
-            className="h-9 px-3.5 rounded-full bg-silk-with-hover"
+            className="h-9 rounded-full bg-zinc-100 px-3.5 dark:bg-zinc-800"
           />
         </div>
       </div>
 
       {image && (
-        <div className="relative h-64 overflow-hidden rounded-3xl bg-muted sm:h-80 lg:h-96">
+        <div className="relative aspect-[16/9] max-h-[34rem] overflow-hidden rounded-3xl bg-muted">
           <BaseImage
             src={image}
             alt={blog?.title}
@@ -141,7 +141,7 @@ export function BlogDetailsHeroSection(props: Props) {
             t ? (
               <span
                 key={t}
-                className="inline-flex items-center gap-1 rounded-full bg-silk-with-hover px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
+                className="inline-flex items-center gap-1.5 rounded-full bg-silk-with-hover px-3 py-1 text-xs font-medium text-muted-foreground"
               >
                 <Icon icon="solar:hashtag-linear" className="h-3 w-3" />
                 {t}

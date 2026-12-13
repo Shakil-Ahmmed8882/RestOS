@@ -36,104 +36,110 @@ export function AllBlogsSection() {
   const isEmpty = !showSkeleton && items.length === 0 && !error;
 
   return (
-    <section id="latest" className="mx-auto max-w-[1280px] scroll-mt-24 px-4 pb-16 pt-12 sm:px-6 sm:pt-14 lg:px-8 lg:pb-20">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-bold leading-[1.35] tracking-[-0.025em] text-foreground sm:text-[26px]">
-            Latest stories
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-            Fresh ideas, useful kitchen know-how, and stories from the RestOS community.
-          </p>
-        </div>
-        <span className="border-b-2 border-primary pb-2 text-sm font-semibold text-foreground">Newest first</span>
-      </div>
-
-      <BlogFilterBar
-        search={search}
-        onSearchChange={setSearch}
-        filters={filters}
-        active={filter}
-        onSelect={setFilter}
-      />
-
-      <PendingBlogsStripSection search={search} />
-
-      <div className="mt-7 border-t border-border/70 pt-7">
-        {showSkeleton && <BlogListSkeleton count={6} />}
-
-        {Boolean(error) && (
-          <div className="flex items-center justify-between rounded-xl border border-border bg-card px-5 py-4">
-            <div className="text-sm text-muted-foreground">
-              {(error as { data?: { message?: string } })?.data?.message ?? "Couldn't load articles."}
+    <section id="latest" className="scroll-mt-24 bg-zinc-50 dark:bg-background">
+      <div className="mx-auto max-w-[1280px] px-4 pb-16 pt-12 sm:px-6 sm:pt-14 lg:px-8 lg:pb-20">
+        <div className="mb-5 w-full rounded-2xl bg-card p-5 shadow-sm sm:p-6">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-bold leading-[1.35] tracking-[-0.025em] text-foreground sm:text-[26px]">
+                Latest stories
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+                Fresh ideas, useful kitchen know-how, and stories from the RestOS community.
+              </p>
             </div>
-            <button
-              type="button"
-              onClick={() => refetch()}
-              className="text-xs font-semibold text-primary hover:underline"
+            <span className="rounded-full bg-zinc-100 px-3.5 py-2 text-sm font-medium text-muted-foreground dark:bg-zinc-800">
+              Newest first
+            </span>
+          </div>
+
+          <BlogFilterBar
+            search={search}
+            onSearchChange={setSearch}
+            filters={filters}
+            active={filter}
+            onSelect={setFilter}
+          />
+        </div>
+
+        <PendingBlogsStripSection search={search} />
+
+        <div className="mt-5 w-full rounded-2xl bg-zinc-100/80 p-4 dark:bg-zinc-900/70 sm:p-5">
+          {showSkeleton && <BlogListSkeleton count={6} />}
+
+          {Boolean(error) && (
+            <div className="flex items-center justify-between rounded-xl bg-card px-5 py-4 shadow-sm">
+              <div className="text-sm text-muted-foreground">
+                {(error as { data?: { message?: string } })?.data?.message ?? "Couldn't load articles."}
+              </div>
+              <button
+                type="button"
+                onClick={() => refetch()}
+                className="text-xs font-semibold text-primary hover:underline"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+
+          {isEmpty && (
+            <div className="rounded-xl bg-card p-12 text-center shadow-sm">
+              <Icon
+                icon="solar:document-text-linear"
+                className="h-10 w-10 mx-auto mb-3 text-muted-foreground/40"
+              />
+              <p className="text-sm font-semibold text-foreground">
+                No articles found
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">
+                {search
+                  ? `No results for "${search}"`
+                  : "Check back soon — new posts land here often."}
+              </p>
+            </div>
+          )}
+
+          {!showSkeleton && items.length > 0 && (
+            <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((b) =>
+                b?._id ? (
+                  <BlogListCard
+                    key={b._id}
+                    blog={b}
+                    onOpenComments={(blog) => setDrawerBlog(blog)}
+                  />
+                ) : null,
+              )}
+            </div>
+          )}
+
+          {items.length > 0 && (
+            <InfiniteScrollSentinel
+              onIntersect={loadMore}
+              enabled={hasMore && listStatus === "idle"}
+              className="flex min-h-12 items-center justify-center py-4 text-xs text-muted-foreground"
             >
-              Retry
-            </button>
-          </div>
-        )}
+              {listStatus === "loading" || isFetching ? "Loading more articles…" : null}
+            </InfiniteScrollSentinel>
+          )}
+          {listStatus === "error" && items.length > 0 && (
+            <div className="py-4 text-center">
+              <button type="button" onClick={retry} className="text-xs font-semibold text-primary hover:underline">
+                Couldn’t load more articles. Retry
+              </button>
+            </div>
+          )}
+        </div>
 
-        {isEmpty && (
-          <div className="rounded-xl border border-border bg-card p-12 text-center">
-            <Icon
-              icon="solar:document-text-linear"
-              className="h-10 w-10 mx-auto mb-3 text-muted-foreground/40"
-            />
-            <p className="text-sm font-semibold text-foreground">
-              No articles found
-            </p>
-            <p className="text-xs text-muted-foreground mt-1">
-              {search
-                ? `No results for "${search}"`
-                : "Check back soon — new posts land here often."}
-            </p>
-          </div>
-        )}
-
-        {!showSkeleton && items.length > 0 && (
-          <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((b) =>
-              b?._id ? (
-                <BlogListCard
-                  key={b._id}
-                  blog={b}
-                  onOpenComments={(blog) => setDrawerBlog(blog)}
-                />
-              ) : null,
-            )}
-          </div>
-        )}
-
-        {items.length > 0 && (
-          <InfiniteScrollSentinel
-            onIntersect={loadMore}
-            enabled={hasMore && listStatus === "idle"}
-            className="flex min-h-12 items-center justify-center py-4 text-xs text-muted-foreground"
-          >
-            {listStatus === "loading" || isFetching ? "Loading more articles…" : null}
-          </InfiniteScrollSentinel>
-        )}
-        {listStatus === "error" && items.length > 0 && (
-          <div className="py-4 text-center">
-            <button type="button" onClick={retry} className="text-xs font-semibold text-primary hover:underline">
-              Couldn’t load more articles. Retry
-            </button>
-          </div>
-        )}
+        <CommentsDrawer
+          open={Boolean(drawerBlog?._id)}
+          onOpenChange={(next) => {
+            if (!next) setDrawerBlog(null);
+          }}
+          blogId={drawerBlog?._id ?? null}
+          blogTitle={drawerBlog?.title}
+        />
       </div>
-
-      <CommentsDrawer
-        open={Boolean(drawerBlog?._id)}
-        onOpenChange={(next) => {
-          if (!next) setDrawerBlog(null);
-        }}
-        blogId={drawerBlog?._id ?? null}
-        blogTitle={drawerBlog?.title}
-      />
     </section>
   );
 }

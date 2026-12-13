@@ -235,7 +235,7 @@ export function CommentItem(props: Props) {
         >
           {!editing && (
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[13px] font-semibold leading-tight text-foreground hover:underline cursor-pointer">
+              <span className="cursor-pointer text-sm font-semibold leading-tight text-foreground hover:underline">
                 {author?.name}
               </span>
             </div>
@@ -272,7 +272,7 @@ export function CommentItem(props: Props) {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary/10 px-3 text-xs font-medium text-primary ring-1 ring-primary/30 transition-colors hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-zinc-100 px-3 text-xs font-medium text-foreground transition-colors hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:bg-zinc-800 dark:hover:bg-zinc-700"
                 >
                   <Icon icon="solar:gallery-add-linear" className="h-4 w-4" />
                   {editImageSrc ? "Change photo" : "Add photo"}
@@ -290,7 +290,7 @@ export function CommentItem(props: Props) {
                     type="button"
                     onClick={handleSave}
                     disabled={saving}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-zinc-200 px-4 text-xs font-semibold text-foreground transition-colors hover:bg-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60 dark:bg-zinc-700 dark:hover:bg-zinc-600"
                   >
                     {saving ? (
                       <>
@@ -308,7 +308,7 @@ export function CommentItem(props: Props) {
                     type="button"
                     onClick={resetEditState}
                     disabled={saving}
-                    className="h-9 rounded-full px-4 text-xs font-medium text-muted-foreground hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                    className="h-9 rounded-full px-4 text-xs font-medium text-muted-foreground hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:hover:bg-zinc-800"
                   >
                     Cancel
                   </button>
@@ -316,7 +316,7 @@ export function CommentItem(props: Props) {
               </div>
             </div>
           ) : (
-            <p className="mt-0.5 text-[14px] leading-snug text-foreground whitespace-pre-wrap break-words">
+            <p className="mt-1 text-[15px] leading-relaxed text-foreground whitespace-pre-wrap break-words">
               {comment?.comment}
             </p>
           )}
@@ -327,7 +327,7 @@ export function CommentItem(props: Props) {
             href={comment.image}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/img relative mt-1.5 inline-block aspect-[4/3] w-full max-w-[300px] overflow-hidden rounded-2xl ring-1 ring-zinc-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.06]"
+            className="group/img relative mt-3 block aspect-[4/3] w-full max-w-[360px] overflow-hidden rounded-2xl ring-1 ring-black/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.06]"
           >
             <BaseImage
               src={comment.image}
@@ -341,7 +341,7 @@ export function CommentItem(props: Props) {
 
         {/* Action row — Facebook style: bold mini-links, then a dot, then the time */}
         {!editing && (
-          <div className="flex items-center gap-3 mt-1 pl-3.5 text-[12px] text-muted-foreground">
+          <div className="mt-4 flex items-center gap-3 pl-3.5 text-[13px] text-muted-foreground">
             {isPending ? (
               <span className="font-semibold text-primary">Posting…</span>
             ) : (
@@ -398,11 +398,11 @@ export function CommentItem(props: Props) {
             //     trunk at the reply avatar's center, on the same vertical
             //   • trunk fades into transparent at the bottom of the last reply
             //     so it doesn't dangle past the content
-            className="relative mt-2 pl-8 sm:pl-9 before:pointer-events-none before:absolute before:left-5 before:top-0 before:bottom-7 before:w-px before:bg-zinc-300/70 dark:before:bg-white/[0.10]"
+            className="relative mt-5 pl-8 sm:pl-9 before:pointer-events-none before:absolute before:left-5 before:top-0 before:bottom-7 before:w-px before:bg-zinc-300/30 dark:before:bg-white/[0.06]"
           >
             <ul
               id={`replies-${comment._id}`}
-              className="space-y-2.5"
+              className="space-y-5"
               role="list"
               aria-label={`${replies.length} ${replies.length === 1 ? "reply" : "replies"}`}
             >
@@ -414,7 +414,7 @@ export function CommentItem(props: Props) {
                     // trunk on its right edge and curves down+right toward the
                     // reply avatar. Positioned at top-4 so it lines up with
                     // the reply avatar's vertical center (h-8 avatar → 16px).
-                    className="relative before:pointer-events-none before:absolute before:left-[-12px] before:sm:left-[-16px] before:top-0 before:h-4 before:w-3 before:sm:w-4 before:rounded-bl-2xl before:border-b before:border-l before:border-zinc-300/70 dark:before:border-white/[0.10] animate-in fade-in slide-in-from-top-1 duration-200"
+                    className="relative before:pointer-events-none before:absolute before:left-[-12px] before:sm:left-[-16px] before:top-0 before:h-4 before:w-3 before:sm:w-4 before:rounded-bl-2xl before:border-b before:border-l before:border-zinc-300/30 dark:before:border-white/[0.06] animate-in fade-in slide-in-from-top-1 duration-200"
                   >
                     <ReplyItem reply={r} commentId={comment._id} />
                   </li>

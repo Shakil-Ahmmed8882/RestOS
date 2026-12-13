@@ -105,7 +105,7 @@ export function CommentComposer(props: Props) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-3 rounded-2xl bg-card p-3 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-4"
+      className="space-y-4 rounded-2xl bg-card p-4 shadow-sm sm:p-5"
     >
       <div className="flex items-start gap-3">
         <Avatar className="h-10 w-10 flex-shrink-0">
@@ -131,7 +131,7 @@ export function CommentComposer(props: Props) {
       </div>
 
       {preview && (
-        <div className="relative ml-[52px] aspect-[4/3] w-full max-w-[300px] overflow-hidden rounded-2xl ring-1 ring-zinc-200/60 dark:ring-white/[0.06]">
+        <div className="relative ml-[52px] aspect-[4/3] w-full max-w-[300px] overflow-hidden rounded-2xl ring-1 ring-black/[0.06] dark:ring-white/[0.06]">
           <BaseImage
             src={preview}
             alt="attachment preview"
@@ -152,7 +152,7 @@ export function CommentComposer(props: Props) {
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary/10 px-3.5 text-xs font-medium text-primary transition-colors hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-zinc-100 px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:bg-zinc-800 dark:hover:bg-zinc-700"
           title="Attach image"
         >
           <Icon icon="solar:gallery-add-linear" className="h-4 w-4" />
@@ -169,7 +169,7 @@ export function CommentComposer(props: Props) {
         <button
           type="submit"
           disabled={submitting || (!value.trim() && !file)}
-          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm shadow-primary/20 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60"
+          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-zinc-200 px-5 text-sm font-semibold text-foreground transition-colors hover:bg-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60 dark:bg-zinc-700 dark:hover:bg-zinc-600"
         >
           {submitting ? (
             <>
