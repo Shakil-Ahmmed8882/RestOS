@@ -1,6 +1,7 @@
 # Design reference index
 
 Home-first standalone variants and implementation notes: [ALL-PAGE-VARIANTS.md](ALL-PAGE-VARIANTS.md).
+Route-by-route full-page contact sheets: [PAGE-ROUTES.md](PAGE-ROUTES.md).
 
 The older sheets below remain source-driven references. The current payment variation run has three HTML layouts and a full implementation spec per screen. The owner selected five variants for implementation.
 
