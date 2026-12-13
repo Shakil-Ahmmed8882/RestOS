@@ -5,13 +5,11 @@ import { usePathname } from "next/navigation";
 import { Icon } from "@iconify/react";
 import { cn } from "@/lib/utils";
 import { Logo } from "./PublicHeader";
-import { useOptionalChat } from "@/modules/dashboard/user/chat/ChatProvider";
 
 export interface DashboardNavItem {
   label: string;
   href: string;
   icon: string;
-  unreadBadge?: boolean;
 }
 
 export interface DashboardNavGroup {
@@ -29,7 +27,6 @@ export function DashboardSidebar({
   variant: "admin" | "user";
 }) {
   const pathname = usePathname();
-  const chat = useOptionalChat();
 
   return (
     <aside
@@ -58,14 +55,6 @@ export function DashboardSidebar({
                 >
                   <Icon icon={item.icon} className="h-4 w-4" />
                   {item.label}
-                  {item.unreadBadge && (chat?.unreadCount ?? 0) > 0 ? (
-                    <span
-                      aria-label={`${chat?.unreadCount ?? 0} unread messages`}
-                      className="ml-auto inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground"
-                    >
-                      {chat?.unreadCount ?? 0}
-                    </span>
-                  ) : null}
                 </Link>
               );
             })}

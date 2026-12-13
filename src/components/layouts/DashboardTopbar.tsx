@@ -28,7 +28,7 @@ export function DashboardTopbar({ title }: { title?: string }) {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const pathname = usePathname();
-  const resolvedTitle = pathname === "/user/dashboard/chat" ? "Chat" : title ?? "Dashboard";
+  const resolvedTitle = title ?? "Dashboard";
 
   useEffect(() => {
     setMounted(true);
@@ -48,18 +48,18 @@ export function DashboardTopbar({ title }: { title?: string }) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-10 flex h-16 items-center justify-between gap-4 px-6 backdrop-blur",
+        "sticky top-0 z-10 flex h-16 items-center justify-between gap-2 px-4 backdrop-blur sm:gap-4 sm:px-6",
         "rounded-2xl bg-background/90",
         pathname === "/user/dashboard"
           ? "shadow-none"
           : "shadow-sm ring-1 ring-zinc-200/60 dark:ring-white/[0.04]",
       )}
     >
-      <h1 className="text-lg font-semibold tracking-tight">{resolvedTitle}</h1>
-      <div className="flex flex-1 justify-center px-4">
+      <h1 className="shrink-0 whitespace-nowrap text-sm font-semibold tracking-tight sm:text-lg">{resolvedTitle}</h1>
+      <div className="hidden flex-1 justify-center px-4 md:flex">
         <SearchTriggerButton variant="pill" />
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
         <span className="md:hidden">
           <SearchTriggerButton variant="icon" />
         </span>
@@ -94,7 +94,7 @@ export function DashboardTopbar({ title }: { title?: string }) {
                   <AvatarImage src={user?.photoURL ?? undefined} />
                   <AvatarFallback>{user?.name?.[0]?.toUpperCase() ?? "U"}</AvatarFallback>
                 </Avatar>
-                <span className="max-w-32 truncate text-xs font-semibold">
+                <span className="hidden max-w-32 truncate text-xs font-semibold sm:inline">
                   {user?.name ?? "Guest"}
                 </span>
               </Button>

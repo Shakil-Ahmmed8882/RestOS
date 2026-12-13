@@ -37,16 +37,16 @@ export function DataTable<TData, TValue>({
     });
 
   return (
-    <Card className="overflow-hidden border dark:border-gray-800">
+    <Card className="dash-card overflow-hidden border-0">
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-muted/40">
+          <thead className="bg-zinc-50/80 dark:bg-white/[0.025]">
             {table.getHeaderGroups().map((hg) => (
               <tr key={hg.id}>
                 {hg.headers.map((header) => (
                   <th
                     key={header.id}
-                    className="px-4 py-3 text-left font-semibold text-muted-foreground"
+                    className="px-4 py-4 text-left text-xs font-semibold text-muted-foreground"
                   >
                     {flexRender(header.column.columnDef.header, header.getContext())}
                   </th>
@@ -75,10 +75,10 @@ export function DataTable<TData, TValue>({
                 {table.getRowModel().rows.map((row) => (
                   <tr
                     key={row.id}
-                    className="border-t border-gray-200 dark:border-gray-800 hover:bg-primary/[0.05] dark:hover:bg-primary/[0.10] transition-colors"
+                    className="border-t border-zinc-950/[0.045] transition-colors hover:bg-zinc-950/[0.02] dark:border-white/[0.035] dark:hover:bg-white/[0.025]"
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <td key={cell.id} className="px-4 py-3">
+                      <td key={cell.id} className="px-4 py-4">
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>
                     ))}

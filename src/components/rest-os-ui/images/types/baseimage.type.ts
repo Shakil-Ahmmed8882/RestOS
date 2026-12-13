@@ -7,4 +7,5 @@ export interface BaseImageProps extends Omit<ImageProps, "src" | "alt"> {
 	className?: string;
 	imgClass?: string;
 	loadingClassName?: string;
+	objectFit?: "cover" | "contain";
 }

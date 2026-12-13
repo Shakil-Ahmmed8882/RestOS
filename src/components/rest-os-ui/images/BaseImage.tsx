@@ -15,7 +15,7 @@ const primaryPlaceholder =
 // 
 =========================================================*/
 export const BaseImage = (props: BaseImageProps) => {
-	const { src, fallback, alt, className, imgClass, loadingClassName, ...rest } = props;
+	const { src, fallback, alt, className, imgClass, loadingClassName, objectFit = "cover", ...rest } = props;
 
 	// ── State ─────────────────────────────────────────────
 	const [hasError, setHasError] = useState(false);
@@ -44,7 +44,7 @@ export const BaseImage = (props: BaseImageProps) => {
 				{...rest}
 				className={`
                ${imgClass}
-				${isFallback ? "object-contain p-6 bg-primary/[0.05] dark:bg-primary/[0.12]" : "object-cover"}
+				${isFallback ? "object-contain p-6 bg-primary/[0.05] dark:bg-primary/[0.12]" : objectFit === "contain" ? "object-contain" : "object-cover"}
 				${hasError ? "opacity-75" : "opacity-100"}
         `}
 				onError={() => setHasError(true)}

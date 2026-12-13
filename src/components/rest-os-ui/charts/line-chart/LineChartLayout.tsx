@@ -92,17 +92,30 @@ export function LineChartLayout<
 		Array.isArray(series) &&
 		series.length > 0 &&
 		series.some((s) => Array.isArray(s.data) && s.data.length > 0);
-
-	if (!hasData) {
-		return (
-			<LineChartError
-				title="No data to display"
-				message="There are no values to chart yet."
-				height={mergedDimensions.height}
-				className={className}
-			/>
-		);
-	}
+	const hasNonZeroValue = series.some((item) =>
+		item.data.some((point) => point.y !== 0),
+	);
+	const emptyXValues = ["", " ", "  ", "   ", "    ", "     ", "      "] as unknown as TX[];
+	const chartSeries = hasData
+		? series
+		: series.length > 0
+			? series.map((item) => ({
+					...item,
+					data: emptyXValues.map((x) => ({ x, y: 0 })),
+				}))
+			: [{ id: "empty" as TId, label: "", data: emptyXValues.map((x) => ({ x, y: 0 })) }];
+	const chartStyles = { ...styles } as Record<string, (typeof styles)[TId]>;
+	chartSeries.forEach((item) => {
+		if (!chartStyles[item.id]) {
+			chartStyles[item.id] = {
+				color: "color-mix(in srgb, var(--muted-foreground) 70%, var(--card))",
+				strokeWidth: 2,
+			};
+		}
+	});
+	const allZeroDomain = !hasNonZeroValue
+		? ([0, 1] as [number, number])
+		: mergedYAxis.domain;
 
 	return (
 		<LineChartBoundary
@@ -110,10 +123,10 @@ export function LineChartLayout<
 		>
 			<div className={`w-full ${className ?? ""}`}>
 				<LineChartPlot
-					series={series}
-					styles={styles}
+					series={chartSeries}
+					styles={chartStyles as typeof styles}
 					xAxis={mergedXAxis}
-					yAxis={mergedYAxis}
+					yAxis={{ ...mergedYAxis, domain: allZeroDomain }}
 					grid={mergedGrid}
 					tooltip={mergedTooltip}
 					dimensions={mergedDimensions}
@@ -259,7 +272,7 @@ NOTES
 
 - Width is always 100% of the parent — set the height via `dimensions.height`.
 - Gradient SVG ids are scoped per chart instance, safe to render many.
-- Empty data → graceful "No data" placeholder; render crashes → error fallback.
+- Empty data → a neutral zero-value chart; render crashes → error fallback.
 - Loading skeleton matches the final layout's footprint (no shift on resolve).
 
 */

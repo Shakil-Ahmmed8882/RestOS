@@ -19,12 +19,12 @@ const TONES: Record<NonNullable<StatCardProps["tone"]>, string> = {
 
 export function StatCard({ label, value, icon, trend, tone = "primary" }: StatCardProps) {
   return (
-    <Card className="flex items-center gap-4 p-5">
+    <Card className="dash-card flex items-center gap-4 rounded-2xl p-5">
       <div className={cn("grid h-12 w-12 place-items-center rounded-lg", TONES[tone])}>
         <Icon icon={icon} className="h-6 w-6" />
       </div>
       <div>
-        <p className="text-xs uppercase tracking-wider text-muted-foreground">{label}</p>
+        <p className="text-sm font-medium text-muted-foreground">{label}</p>
         <p className="mt-1 text-2xl font-bold tracking-tight">{value}</p>
         {trend ? <p className="mt-0.5 text-xs text-muted-foreground">{trend}</p> : null}
       </div>

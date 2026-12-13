@@ -13,7 +13,7 @@
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   }
   .dark .dash-card {
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
   }
 
   .bg-theme {
@@ -25,17 +25,29 @@
      inputs, chips, list rows). No border in any mode; separation comes
      purely from the tint. Light: faint warm-zinc; Dark: faint white-on-dark. */
   .bg-silk {
-    background-color: color-mix(in srgb, hsl(var(--primary)) 5%, var(--background));
+    background-color: color-mix(in srgb, #111827 4%, var(--background));
+  }
+  .dark .bg-silk {
+    background-color: color-mix(in srgb, #fff 5.5%, var(--background));
   }
   .bg-silk-with-hover {
-    background-color: color-mix(in srgb, hsl(var(--primary)) 5%, var(--background));
+    background-color: color-mix(in srgb, #111827 4%, var(--background));
     transition: background-color 150ms ease;
   }
   .bg-silk-with-hover:hover {
-    background-color: color-mix(in srgb, hsl(var(--primary)) 10%, var(--background));
+    background-color: color-mix(in srgb, #111827 7%, var(--background));
+  }
+  .dark .bg-silk-with-hover {
+    background-color: color-mix(in srgb, #fff 5.5%, var(--background));
+  }
+  .dark .bg-silk-with-hover:hover {
+    background-color: color-mix(in srgb, #fff 8%, var(--background));
   }
   .hover\:bg-silk-with-hover:hover {
-    background-color: color-mix(in srgb, hsl(var(--primary)) 10%, var(--background));
+    background-color: color-mix(in srgb, #111827 7%, var(--background));
+  }
+  .dark .hover\:bg-silk-with-hover:hover {
+    background-color: color-mix(in srgb, #fff 8%, var(--background));
   }
   .scrollbar-hidden::-webkit-scrollbar {
     display: none;

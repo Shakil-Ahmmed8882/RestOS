@@ -5,7 +5,7 @@
 // The chart itself is always rendered; the side columns are opt-in.
 
 import { useId } from "react";
-import type { DonutBreakdownChartProps } from "./types";
+import type { DonutBreakdownChartProps, SliceStyleMap } from "./types";
 import { defaultDollarFormatter } from "./defaultFormatter";
 import { DonutPie } from "./DonutPie";
 import { LabelsColumn } from "./LabelsColumn";
@@ -60,26 +60,29 @@ export function DonutBreakdownChartLayout<TId extends string = string>(
 		);
 	}
 
-	// Empty / invalid data — nothing to draw, fall back gracefully.
-	if (!Array.isArray(data) || data.length === 0) {
-		return (
-			<DonutChartError
-				title="No data to display"
-				message="There are no values to chart yet."
-				className={className}
-			/>
-		);
-	}
+	// Empty / zero data keeps the donut shape with a quiet neutral ring.
+	const hasValues = Array.isArray(data) && data.some((slice) => slice.value > 0);
+	const chartData = hasValues
+		? data
+		: [{ id: "empty" as TId, label: "No activity", value: 1 }];
+	const chartStyles = {
+		...styles,
+		empty: {
+			color: "color-mix(in srgb, var(--muted-foreground) 24%, var(--card))",
+		},
+	} as SliceStyleMap<TId>;
 
 	return (
 		<DonutChartBoundary fallback={<DonutChartError className={className} />}>
-			<div className={`flex items-center justify-center gap-10 w-full ${className ?? ""}`}>
-				<DonutPie
-					data={data}
-					styles={styles}
-					dimensions={mergedDimensions}
-					chartId={resolvedChartId}
-				/>
+			<div className={`flex w-full items-center justify-center gap-10 ${className ?? ""}`}>
+				<div role="img" aria-label={hasValues ? "Donut chart" : "Donut chart showing zero values"}>
+					<DonutPie
+						data={chartData}
+						styles={chartStyles}
+						dimensions={mergedDimensions}
+						chartId={resolvedChartId}
+					/>
+				</div>
 
 				{(mergedColumns.showLabels || mergedColumns.showValues) && (
 					<div className="flex items-start gap-4 flex-1 min-w-0">

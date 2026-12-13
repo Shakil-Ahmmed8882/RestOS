@@ -68,7 +68,7 @@ export function DataTableSkeleton({ columnConfig, rows = 8 }: DataTableSkeletonP
       {Array.from({ length: rows }).map((_, rowIdx) => (
         <tr
           key={rowIdx}
-          className="border-t border-gray-200 dark:border-gray-800"
+          className="border-t border-zinc-950/[0.045] dark:border-white/[0.035]"
         >
           {columnConfig.map((config, colIdx) => (
             <td key={colIdx} className="px-4 py-4 align-middle">
