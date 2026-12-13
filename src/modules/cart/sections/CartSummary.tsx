@@ -15,22 +15,22 @@ export function CartSummary() {
 
   return (
     <>
-      <Card className="space-y-4 border-0 bg-card p-5 ring-1 ring-zinc-200/60 dark:ring-white/[0.04] sm:p-6">
-        <h2 className="text-lg font-semibold">Order summary</h2>
-        <div className="space-y-2 text-sm">
+      <Card className="space-y-5 rounded-2xl border-0 bg-card p-5 shadow-sm sm:p-6 lg:sticky lg:top-24">
+        <h2 className="text-xl font-semibold tracking-tight">Order summary</h2>
+        <div className="space-y-3 text-sm">
           <div className="flex justify-between">
             <span className="text-muted-foreground">Subtotal</span>
             <span>৳{subtotal.toFixed(2)}</span>
           </div>
         </div>
-        <Separator />
-        <div className="flex justify-between text-base font-bold">
+        <Separator className="bg-black/[0.07] dark:bg-white/[0.06]" />
+        <div className="flex items-baseline justify-between text-lg font-bold">
           <span>Total</span>
           <span>৳{subtotal.toFixed(2)}</span>
         </div>
         <Button
           size="lg"
-          className="w-full"
+          className="mt-1 h-12 w-full text-base font-semibold"
           disabled={items.length === 0}
           onClick={() => setOpen(true)}
         >
