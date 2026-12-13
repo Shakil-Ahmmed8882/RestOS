@@ -75,7 +75,7 @@ export function FoodSidebarContent({ onApply }: { onApply?: () => void }) {
   };
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-7 font-sans">
       {/* Header */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -309,7 +309,7 @@ function Section({
         <span className="grid h-6 w-6 place-items-center rounded-lg bg-primary/10 text-primary">
           <Icon icon={icon} className="h-3.5 w-3.5" />
         </span>
-        <h4 className="text-xs font-bold uppercase tracking-wider text-foreground/80">
+        <h4 className="text-sm font-semibold tracking-normal text-foreground">
           {title}
         </h4>
       </div>

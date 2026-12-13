@@ -45,7 +45,7 @@ export function FoodDetailsMain({ id }: { id: string }) {
     <CustomSuspense isLoading={isLoading} fallback={<FoodDetailsSkeleton />}>
       {food ? (
         <>
-          <nav aria-label="Breadcrumb" className="mb-[18px] flex items-center gap-[10px] text-[11px] text-muted-foreground">
+          <nav aria-label="Breadcrumb" className="mb-2.5 flex min-h-14 items-center gap-3 rounded-[18px] bg-card px-5 py-4 text-sm text-muted-foreground shadow-sm sm:px-6">
             <Link href="/" className="hover:text-primary">Home</Link>
             <span aria-hidden="true" className="text-muted-foreground/60">/</span>
             <Link href="/food" className="hover:text-primary">Food</Link>
@@ -111,12 +111,12 @@ export function FoodDetailsMain({ id }: { id: string }) {
             </div>
           </section>
 
-          <section aria-label="Food details" className="mt-4 rounded-[18px] bg-card px-5 py-[17px] shadow-[0_10px_28px_rgba(34,22,29,0.045)]">
-            <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="grid gap-1"><dt className="text-[9px] text-muted-foreground">Category</dt><dd className="text-[10px] font-semibold">{category}</dd></div>
-              <div className="grid gap-1"><dt className="text-[9px] text-muted-foreground">Origin</dt><dd className="text-[10px] font-semibold">{food.food_origin || "—"}</dd></div>
-              <div className="grid gap-1"><dt className="text-[9px] text-muted-foreground">Made by</dt><dd className="text-[10px] font-semibold">{food.made_by || "RestOS Kitchen"}</dd></div>
-              <div className="grid gap-1"><dt className="text-[9px] text-muted-foreground">Preparation</dt><dd className="text-[10px] font-semibold">{prepTime ? `${prepTime} min` : "—"}</dd></div>
+          <section aria-label="Food details" className="mt-2 rounded-[18px] bg-card px-5 py-5 shadow-[0_10px_28px_rgba(34,22,29,0.045)] sm:px-6 sm:py-6">
+            <dl className="grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-4">
+              <div className="grid gap-1.5"><dt className="text-sm text-muted-foreground">Category</dt><dd className="text-base font-semibold">{category}</dd></div>
+              <div className="grid gap-1.5"><dt className="text-sm text-muted-foreground">Origin</dt><dd className="text-base font-semibold">{food.food_origin || "—"}</dd></div>
+              <div className="grid gap-1.5"><dt className="text-sm text-muted-foreground">Made by</dt><dd className="text-base font-semibold">{food.made_by || "RestOS Kitchen"}</dd></div>
+              <div className="grid gap-1.5"><dt className="text-sm text-muted-foreground">Preparation</dt><dd className="text-base font-semibold">{prepTime ? `${prepTime} min` : "—"}</dd></div>
             </dl>
           </section>
 

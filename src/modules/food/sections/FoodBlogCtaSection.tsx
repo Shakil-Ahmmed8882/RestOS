@@ -37,7 +37,7 @@ export function FoodBlogCtaSection({
 
     return (
       <>
-        <section className="grid min-w-0 gap-5 rounded-2xl bg-card p-5 shadow-sm lg:hidden sm:p-6">
+        <section className="grid min-w-0 gap-5 rounded-2xl bg-card p-5 font-sans shadow-sm lg:hidden sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
@@ -77,13 +77,14 @@ export function FoodBlogCtaSection({
           </DragScrollRow>
         </section>
 
-        <section className="hidden min-w-0 overflow-hidden rounded-2xl bg-card shadow-sm lg:block">
+        <section className="hidden min-w-0 overflow-hidden rounded-2xl bg-card font-sans shadow-sm lg:block">
           <div className="relative aspect-[1.55] w-full overflow-hidden bg-silk-with-hover">
             {isLoading ? (
               <div className="h-full w-full animate-pulse bg-muted" />
             ) : featured ? (
               <BaseImage
                 src={featured.image}
+                fallback="/images/restos-blog-workspace.png"
                 alt={featured.title}
                 className="h-full w-full"
                 imgClass="object-cover"
@@ -119,7 +120,7 @@ export function FoodBlogCtaSection({
   }
 
   return (
-    <section className="grid min-w-0 gap-5 rounded-2xl bg-silk p-5 sm:p-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] lg:items-center lg:gap-8">
+    <section className="grid min-w-0 gap-5 rounded-2xl bg-silk p-5 font-sans sm:p-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] lg:items-center lg:gap-8">
       <div className="mb-0 flex flex-wrap items-start justify-between gap-4 lg:flex-col lg:items-start">
         <div className="min-w-0">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
@@ -178,6 +179,7 @@ function CtaPreviewCard({
       <div className="relative h-[120px] overflow-hidden">
         <BaseImage
           src={blog?.image}
+          fallback="/images/restos-blog-workspace.png"
           alt={blog?.title}
           className="h-full w-full"
           imgClass="transition-transform duration-300 group-hover:scale-105"

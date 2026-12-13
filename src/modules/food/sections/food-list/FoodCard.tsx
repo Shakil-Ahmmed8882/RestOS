@@ -35,13 +35,13 @@ export function FoodCard({ food }: { food: FoodItem }) {
       />
 
       <div className="relative flex h-full flex-col">
-        <div className="relative h-40 w-full overflow-hidden sm:h-44 2xl:h-48">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
           <BaseImage
             src={displayImage}
             alt={displayName}
             fill
-            containerClassName="h-full w-full"
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            containerClassName="h-full w-full bg-muted"
+            className="object-contain"
           />
 
           {discountPercent > 0 && (

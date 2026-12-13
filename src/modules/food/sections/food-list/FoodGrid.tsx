@@ -10,19 +10,11 @@ import { useFoods } from "@/modules/food/hooks/useFoods";
 import { useFoodFilter } from "@/modules/food/providers/FoodFilterProvider";
 import { CardSkeletonV2List } from "@/components/rest-os-ui/placeholder/skeletons/CardSkeletons";
 import { useGetFoodFilterOptionsQuery } from "@/redux/featureApi/foodApi";
-import type { FoodSortValue } from "@/modules/food/types/food.types";
-
-const SORT_OPTIONS: { label: string; value: FoodSortValue }[] = [
-  { label: "Newest", value: "newest" },
-  { label: "Price: Low to High", value: "price-asc" },
-  { label: "Price: High to Low", value: "price-desc" },
-  { label: "Top rated", value: "rating" },
-  { label: "Fastest prep", value: "fastest" },
-];
+import { FoodSearchBar } from "@/modules/food/sections/food-list/FoodSearchBar";
 
 export function FoodGrid() {
   const { isLoading, isFetching, accumulate } = useFoods();
-  const { filters, setCategory, setSort } = useFoodFilter();
+  const { filters, setCategory } = useFoodFilter();
   const { data: filterOptions } = useGetFoodFilterOptionsQuery();
 
   const gridRef = useRef<HTMLDivElement>(null);
@@ -31,48 +23,32 @@ export function FoodGrid() {
 
   return (
     <section className="min-w-0 rounded-2xl bg-card p-4 shadow-sm sm:p-6" aria-labelledby="food-results-heading">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-            Discover
-          </p>
           <h2
             id="food-results-heading"
-            className="mt-1 text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+            className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
           >
             Find your next favourite dish
           </h2>
         </div>
-        <label className="inline-flex h-9 items-center gap-2 rounded-full bg-silk-with-hover px-3 text-xs text-muted-foreground">
-          <span className="sr-only">Sort foods</span>
-          <Icon icon="solar:sort-by-time-linear" className="h-4 w-4" />
-          <select
-            value={filters.sort}
-            onChange={(event) => setSort(event.target.value as FoodSortValue)}
-            className="max-w-[10rem] appearance-none border-0 bg-transparent pr-1 text-xs font-medium text-foreground outline-none"
-          >
-            {SORT_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="w-full min-w-0 sm:w-[clamp(16rem,35vw,36rem)]">
+          <FoodSearchBar className="w-full" />
+        </div>
       </div>
 
       {categories.length > 0 && (
-        <div className="mb-5 flex min-w-0 gap-2 overflow-x-auto pb-1 scrollbar-hidden" aria-label="Filter by food category">
+        <div className="mb-6 flex min-w-0 gap-2.5 overflow-x-auto pb-2 scrollbar-hidden" aria-label="Filter by food category">
           <button
             type="button"
             onClick={() => setCategory("all")}
             aria-pressed={filters.category === "all"}
-            className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors ${
+            className={`inline-flex h-10 shrink-0 items-center justify-center rounded-full px-5 text-sm font-semibold transition-colors ${
               filters.category === "all"
                 ? "bg-primary text-primary-foreground"
                 : "bg-silk-with-hover text-foreground hover:text-primary"
             }`}
           >
-            <Icon icon="solar:widget-linear" className="h-3.5 w-3.5" />
             All
           </button>
           {categories.map((category) => (
@@ -81,13 +57,12 @@ export function FoodGrid() {
               type="button"
               onClick={() => setCategory(category)}
               aria-pressed={filters.category === category}
-              className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors ${
+              className={`inline-flex h-10 shrink-0 items-center justify-center rounded-full px-5 text-sm font-semibold transition-colors ${
                 filters.category === category
                   ? "bg-primary text-primary-foreground"
                   : "bg-silk-with-hover text-foreground hover:text-primary"
               }`}
             >
-              <Icon icon="solar:hamburger-menu-linear" className="h-3.5 w-3.5" />
               {category}
             </button>
           ))}
