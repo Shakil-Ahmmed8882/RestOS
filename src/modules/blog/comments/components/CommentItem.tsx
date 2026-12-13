@@ -327,7 +327,7 @@ export function CommentItem(props: Props) {
             href={comment.image}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/img relative mt-3 block aspect-[4/3] w-full max-w-[360px] overflow-hidden rounded-2xl ring-1 ring-black/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.06]"
+            className="group/img relative mt-3 block aspect-[4/3] w-full max-w-[360px] overflow-hidden rounded-2xl ring-1 ring-black/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:ring-white/[0.04]"
           >
             <BaseImage
               src={comment.image}
@@ -398,7 +398,7 @@ export function CommentItem(props: Props) {
             //     trunk at the reply avatar's center, on the same vertical
             //   • trunk fades into transparent at the bottom of the last reply
             //     so it doesn't dangle past the content
-            className="relative mt-5 pl-8 sm:pl-9 before:pointer-events-none before:absolute before:left-5 before:top-0 before:bottom-7 before:w-px before:bg-zinc-300/30 dark:before:bg-white/[0.06]"
+            className="relative mt-5 pl-8 sm:pl-9 before:pointer-events-none before:absolute before:left-5 before:top-0 before:bottom-7 before:w-px before:bg-zinc-300/15 dark:before:bg-white/[0.05]"
           >
             <ul
               id={`replies-${comment._id}`}
@@ -414,7 +414,7 @@ export function CommentItem(props: Props) {
                     // trunk on its right edge and curves down+right toward the
                     // reply avatar. Positioned at top-4 so it lines up with
                     // the reply avatar's vertical center (h-8 avatar → 16px).
-                    className="relative before:pointer-events-none before:absolute before:left-[-12px] before:sm:left-[-16px] before:top-0 before:h-4 before:w-3 before:sm:w-4 before:rounded-bl-2xl before:border-b before:border-l before:border-zinc-300/30 dark:before:border-white/[0.06] animate-in fade-in slide-in-from-top-1 duration-200"
+                    className="relative before:pointer-events-none before:absolute before:left-[-12px] before:sm:left-[-16px] before:top-0 before:h-4 before:w-3 before:sm:w-4 before:rounded-bl-2xl before:border-b before:border-l before:border-zinc-300/15 dark:before:border-white/[0.05] animate-in fade-in slide-in-from-top-1 duration-200"
                   >
                     <ReplyItem reply={r} commentId={comment._id} />
                   </li>

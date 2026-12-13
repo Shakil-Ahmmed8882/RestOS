@@ -59,7 +59,7 @@ export function BlogDetailsHomeLayout(props: Props) {
   return (
     <ErrorBoundary>
       <CommentsProvider blogId={blogId}>
-      <article className="mx-auto max-w-4xl space-y-8 rounded-3xl bg-card px-5 py-7 font-sans shadow-sm ring-1 ring-black/[0.05] dark:ring-white/[0.05] sm:px-9 sm:py-9 lg:my-8">
+      <article className="mx-auto max-w-4xl space-y-8 rounded-3xl bg-card px-5 py-7 font-sans shadow-sm sm:px-9 sm:py-9 lg:my-8">
         <button
           type="button"
           onClick={() => router.push("/blog")}
@@ -72,7 +72,7 @@ export function BlogDetailsHomeLayout(props: Props) {
         <BlogDetailsHeroSection blog={blog} />
         <BlogDetailsBodySection blog={blog} />
 
-        <hr className="border-0 border-t border-zinc-500/10" />
+        <hr className="border-0 border-t border-zinc-500/[0.07] dark:border-white/[0.05]" />
 
         <CommentsSection />
       </article>

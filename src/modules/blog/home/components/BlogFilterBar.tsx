@@ -26,10 +26,10 @@ export function BlogFilterBar(props: Props) {
               type="button"
               onClick={() => onSelect(f)}
               aria-pressed={isActive}
-              className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-black/[0.06] px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-white/[0.06] ${
+              className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                 isActive
                   ? "bg-primary/10 font-semibold text-primary"
-                  : "bg-card text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  : "bg-zinc-100 text-foreground hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700"
               }`}
             >
               {f === ALL_FILTER && (
@@ -44,7 +44,7 @@ export function BlogFilterBar(props: Props) {
         })}
       </div>
 
-      <div className="flex h-12 w-full shrink-0 items-center rounded-xl border border-black/[0.06] bg-background px-3.5 transition-colors focus-within:border-primary/25 dark:border-white/[0.06] sm:w-[340px]">
+      <div className="flex h-12 w-full shrink-0 items-center rounded-xl bg-zinc-100 px-3.5 transition-colors focus-within:ring-2 focus-within:ring-primary/20 dark:bg-zinc-800 sm:w-[340px]">
         <Icon
           icon="solar:magnifer-linear"
           className="size-5 shrink-0 text-muted-foreground"

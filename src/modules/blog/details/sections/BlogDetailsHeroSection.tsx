@@ -72,7 +72,7 @@ export function BlogDetailsHeroSection(props: Props) {
         {blog?.title ?? "Untitled"}
       </h1>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-black/[0.06] bg-background p-4 sm:p-5 dark:border-white/[0.06]">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-card p-4 shadow-sm sm:p-5">
         <div className="flex min-w-0 items-center gap-3">
           <Avatar className="h-11 w-11 shrink-0">
             <AvatarImage src={author?.photo ?? undefined} alt={author?.name} />
