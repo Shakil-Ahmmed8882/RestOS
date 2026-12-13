@@ -25,6 +25,7 @@ import {
   GlobalSearchProvider,
   GlobalSearchLayout,
 } from "@/modules/shared/global-search";
+import { FoodFilterProvider } from "@/modules/food/providers/FoodFilterProvider";
 
 // Auth + cross-feature pages defined once — passed to getActivePage for matching
 const AUTH_PAGES = (
@@ -83,7 +84,7 @@ function AuthModalPortal() {
                   animate="center"
                   exit="exit"
                   tabIndex={-1}
-                  className={`relative w-full rounded-3xl bg-white text-zinc-900 p-5 shadow-2xl ring-1 ring-zinc-200/60 pointer-events-auto my-auto outline-none dark:bg-[#1a1a1a] dark:text-zinc-100 dark:ring-white/[0.05] sm:p-7 ${activePage.props.maxWidth ?? "max-w-[750px]"}`}
+                  className={`relative w-full pointer-events-auto my-auto outline-none rounded-3xl bg-white p-5 text-zinc-900 shadow-2xl ring-1 ring-zinc-200/60 dark:bg-[#1a1a1a] dark:text-zinc-100 dark:ring-white/[0.05] sm:p-7 ${activePage.props.maxWidth ?? "max-w-[750px]"}`}
                   onClick={(e: React.MouseEvent) => e.stopPropagation()}
                 >
                   {canGoBack && activePage.props.backTitle && (
@@ -117,11 +118,15 @@ export function PublicLayoutWrapper({ children }: { children: ReactNode }) {
   return (
     <MultipageModalProvider value={controller}>
       <GlobalSearchProvider>
-        <div className="flex min-h-screen flex-col bg-theme text-foreground">
-          <PublicHeader />
-          <main className={`flex-1 ${isBlogHome ? "bg-background pt-0" : "bg-[#f4f4f5] pt-6 dark:bg-background"}`}>{children}</main>
-          <PublicFooter />
-        </div>
+        <FoodFilterProvider>
+          <div className="flex min-h-screen flex-col bg-theme text-foreground">
+            <PublicHeader />
+            <main className={`flex-1 ${isBlogHome ? "bg-background" : "bg-[#f4f4f5] dark:bg-background"}`}>
+              {children}
+            </main>
+            <PublicFooter />
+          </div>
+        </FoodFilterProvider>
         {/* Portal lives inside provider — shares the same controller via context */}
         <AuthModalPortal />
         <GlobalSearchLayout />

@@ -10,10 +10,10 @@
     border: none !important;
     border-radius: 0.875rem;
     background-color: var(--card);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   }
   .dark .dash-card {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
   }
 
   .bg-theme {
@@ -66,7 +66,7 @@
 
 @layer base {
   :root {
-    --blog-hero: #f7fafb;
+    --blog-hero: var(--background);
     --background: #fff;
     --foreground: #1a1a1a;
     --card: #fff;
@@ -103,7 +103,7 @@
   }
 
   .dark {
-    --blog-hero: #15181e;
+    --blog-hero: var(--background);
     --background: #101012;
     --foreground: #f7f5f6;
     --card: #17171a;
@@ -146,11 +146,7 @@
     background: var(--background);
   }
   .blog-hero {
-    --blog-hero: #f1f8fc;
     background: var(--blog-hero);
-  }
-  .dark .blog-hero {
-    --blog-hero: #121e29;
   }
   .blog-hero-image {
     object-position: center;
@@ -165,17 +161,16 @@
   }
   .blog-post-card {
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-    transition: border-color 180ms ease, box-shadow 180ms ease;
+    transition: box-shadow 180ms ease;
   }
   .blog-post-card:hover {
-    border-color: color-mix(in srgb, hsl(var(--primary)) 28%, var(--border));
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
   }
   .dark .blog-post-card {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   }
   .dark .blog-post-card:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
   }
   .theme {
     --font-heading: var(--font-sans);

@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
-import { useTheme } from "next-themes";
 import { Container } from "@/components/layouts/Container";
 import { Logo } from "./PublicHeader";
 
@@ -38,13 +36,8 @@ const SECTIONS = [
 ];
 
 export function PublicFooter() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
   return (
-    <footer className="mt-0 border-t border-border bg-background text-foreground">
+    <footer className="mt-0 bg-background text-foreground">
       <Container className="grid gap-10 py-12 md:grid-cols-[1.35fr_repeat(3,minmax(0,1fr))]">
         <div className="space-y-4 md:pr-6">
           <Logo/>
@@ -80,33 +73,6 @@ export function PublicFooter() {
           </div>
         ))}
       </Container>
-      <div className="border-t border-border/70">
-        <Container className="flex flex-col gap-4 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} RestOS. All rights reserved.</p>
-          {mounted ? (
-            <div className="inline-flex w-fit items-center rounded-lg border border-border bg-card p-1" aria-label="Choose theme">
-              <button
-                type="button"
-                onClick={() => setTheme("light")}
-                aria-pressed={theme === "light"}
-                className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${theme === "light" ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
-              >
-                <Icon icon="solar:sun-linear" className="h-4 w-4" aria-hidden="true" />
-                Light
-              </button>
-              <button
-                type="button"
-                onClick={() => setTheme("dark")}
-                aria-pressed={theme === "dark"}
-                className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${theme === "dark" ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
-              >
-                <Icon icon="solar:moon-linear" className="h-4 w-4" aria-hidden="true" />
-                Dark
-              </button>
-            </div>
-          ) : <span className="h-10 w-32" aria-hidden="true" />}
-        </Container>
-      </div>
     </footer>
   );
 }

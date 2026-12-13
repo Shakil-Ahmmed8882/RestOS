@@ -102,42 +102,44 @@ export function ShareSection(props: Props) {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="text-center space-y-1">
-        <div className="mx-auto h-11 w-11 rounded-full bg-primary/10 text-primary flex items-center justify-center">
-          <Icon icon="solar:share-bold-duotone" className="h-5 w-5" />
+    <div className="space-y-6">
+      <div className="space-y-2.5 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <Icon icon="solar:share-bold-duotone" className="h-6 w-6" />
         </div>
-        <h2 className="text-base font-bold tracking-tight text-foreground">
+        <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
           Share this post
         </h2>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm leading-6 text-muted-foreground">
           Send it to a friend or post it to your network.
         </p>
       </div>
 
-      <div className="grid grid-cols-4 gap-2.5">
-        {networks.map((n) => (
-          <button
-            key={n.id}
-            type="button"
-            onClick={() => openNetwork(n)}
-            title={n.label}
-            aria-label={`Share to ${n.label}`}
-            className="group inline-flex items-center justify-center h-14 rounded-xl bg-silk-with-hover transition-colors hover:bg-primary/10"
-          >
-            <Icon
-              icon={n.icon}
-              className="h-7 w-7 transition-transform group-hover:scale-110"
-            />
-          </button>
-        ))}
+      <div className="py-1">
+        <div className="grid grid-cols-4 gap-2.5">
+          {networks.map((n) => (
+            <button
+              key={n.id}
+              type="button"
+              onClick={() => openNetwork(n)}
+              title={n.label}
+              aria-label={`Share to ${n.label}`}
+              className="group inline-flex h-16 items-center justify-center rounded-xl bg-zinc-100 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+            >
+              <Icon
+                icon={n.icon}
+                className="h-7 w-7 transition-transform group-hover:scale-110"
+              />
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="space-y-1.5">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           Or copy link
         </p>
-        <div className="flex items-center gap-2 rounded-2xl bg-silk-with-hover p-1.5 pl-3">
+        <div className="flex items-center gap-2 rounded-2xl bg-zinc-100 p-1.5 pl-3 dark:bg-zinc-800">
           <input
             value={resolvedUrl}
             readOnly
@@ -149,7 +151,7 @@ export function ShareSection(props: Props) {
             type="button"
             onClick={handleCopy}
             disabled={!resolvedUrl}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-primary text-white text-xs font-semibold hover:bg-primary/90 disabled:opacity-60 transition-colors"
+          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-zinc-200 px-4 text-sm font-semibold text-foreground transition-colors hover:bg-zinc-300 disabled:opacity-60 dark:bg-zinc-700 dark:hover:bg-zinc-600"
           >
             <Icon
               icon={copied ? "solar:check-circle-bold" : "solar:copy-bold"}
@@ -164,7 +166,7 @@ export function ShareSection(props: Props) {
         <button
           type="button"
           onClick={onClose}
-          className="w-full h-10 rounded-full bg-silk-with-hover text-xs font-semibold text-foreground hover:bg-primary/10 hover:text-primary transition-colors"
+          className="h-12 w-full rounded-full bg-zinc-100 text-sm font-semibold text-foreground transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700"
         >
           Close
         </button>
